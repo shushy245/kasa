@@ -234,8 +234,8 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **drill:** make the hook miss a crossroads, then find out why it let the change through.
 - **i write:** the hook's matcher: the function that maps a code change to its crossroads and its adr.
 - **numbers:** ci duration. the hook's own run time per change.
-- **involvement gate:** a second hook makes `/story-done` refuse to close a phase until its notes record the explain-back, shalev's drill result, the phase-end review, and the "i write" piece committed under shalev's name. this way the involvement stages hold even when claude's context is heavy.
-- **done when:** the involvement gate refuses a phase with a missing stage and names the stage. the hook blocks a test change tied to a `proposed` adr and names that adr. it passes the same change once the adr is `accepted`. ci runs both languages' lint, types and tests.
+- **involvement gate:** a second hook makes `/story-done` refuse to close a phase until its notes record the explain-back, shalev's drill result, the phase-end review, and the "i write" piece in a commit signed with shalev's own ssh key, which carries a passphrase claude can't use. a third hook blocks every claude edit to the files the phase notes list as the "i write" piece. this way the involvement stages hold even when claude's context is heavy. what no hook can prove (that shalev ran the drill and did the explain-back himself) rests on shalev: a finished stage handed to him by claude is the signal to stop claude.
+- **done when:** the involvement gate refuses a phase with a missing stage and names the stage. it refuses an unsigned "i write" commit. the edit block refuses a claude edit to a listed "i write" file. the hook blocks a test change tied to a `proposed` adr and names that adr. it passes the same change once the adr is `accepted`. ci runs both languages' lint, types and tests.
 
 #### 0.2 docker compose, observability, feature flags
 
