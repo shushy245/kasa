@@ -46,7 +46,7 @@ example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1
 
 ### index
 
-(empty until the first adr)
+- [0001](0001-the-monorepo-layout-and-tooling.md) · the monorepo layout and package tooling · proposed · - · phase 0.1
 
 ## the hook
 
