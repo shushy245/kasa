@@ -1,0 +1,716 @@
+# kasa - the workplan
+
+- **status:** approved by shalev, 24 november 2026.
+- **the first rule:** shalev's technical practice matters more than the project or the code. claude never skips a stage of his involvement (`CLAUDE.md`, "my practice comes first"), and phase 0.1's hook enforces it.
+- **date:** 24 november 2026
+- **sources:** `docs/goals.md`, `docs/product/bible.md` v3.1, `docs/product/mvp-screens-spec.md`, `docs/product/mvp-journey-map.md`, `docs/product/working-state.md` §2c and §4.11, `docs/design/README.md`
+
+this file is the thing to follow. if you're ever lost, come back here: §1 says where we are, the phase card says what to do, §3 says what was already agreed.
+
+---
+
+## 0. how to use this file
+
+**every session starts the same way.**
+
+1. read §1, the status board. the next phase is the first one not `done`.
+2. read that phase's card in §8 or §9.
+3. run `/story-start` with the phase name. claude creates the phase notes file, `docs/phases/{id}-{name}.md`, from §6's shape.
+4. take the phase's crossroads with shalev, one at a time, as adrs. no code for a crossroads until its adr is `accepted`.
+
+**every session ends the same way.**
+
+1. the phase's done criteria are met, including the shared definition of done (§7).
+2. the phase notes hold the numbers, the drill result, the explain-back gaps and the phase-end review: every decision claude made without an adr, so shalev can promote any of them.
+3. the interview story for the phase is drafted in `docs/stories/` and rewritten by shalev (§7).
+4. §1 is updated, and `CLAUDE.md` points at the next phase.
+5. `/story-done` with the phase name.
+
+**one phase per session.** a phase that doesn't fit one session is split into two phases here, and the board is updated, before the work continues.
+
+**what a phase card holds: the eight fields.** the kickoff asked every phase to name the same seven things, and an eighth was added on 24 november 2026 (i write), so each card has them in this order:
+
+| field | what it answers |
+| --- | --- |
+| covers | which bible sections and screens this phase builds |
+| exercises | which technologies it practises |
+| crossroads | the decisions it raises. each one is an adr, decided by shalev before its code |
+| interview | the classic interview questions it prepares (goals §6) |
+| drill | the one thing shalev breaks and debugs himself, without ai |
+| i write | the one core piece shalev writes by hand. claude reviews it and writes none of it |
+| numbers | what gets measured and written down (goals §6) |
+| done when | how we know the phase is finished |
+
+---
+
+## 1. the status board
+
+| phase | name | milestone | status | adrs |
+| --- | --- | --- | --- | --- |
+| 0.1 | repo, tooling, ci, the decision-log hook | m0 | not started | - |
+| 0.2 | docker compose, observability, feature flags | m0 | not started | - |
+| 0.3 | backend framework, orm, ids | m0 | not started | - |
+| 0.4 | the domain model and data boundaries | m0 | not started | - |
+| 0.5 | events, the outbox and privacy by design | m0 | not started | - |
+| 0.6 | the broker and the walking skeleton | m0 | not started | - |
+| 0.7 | the synthetic cast | m0 | not started | - |
+| 0.8 | geo ingestion | m0 | not started | - |
+| 0.9 | routing and derived distances | m0 | not started | - |
+| 0.10 | the llm foundation and the allergy check | m0 | not started | - |
+| 0.11 | the frontend foundation | m0 | not started | - |
+| 1.1 | entry and sign-in | m1 | not started | - |
+| 1.2 | whatsapp, for real | m1 | not started | - |
+| 1.3 | the conversation engine and host onboarding | m1 | not started | - |
+| 1.4 | the host link, the intake and the host match screen | m1 | not started | - |
+| 1.5 | the listing wizard and media | m1 | not started | - |
+| 1.6 | the room checks | m1 | not started | - |
+| 2.1 | finder onboarding | m2 | not started | - |
+| 2.2 | matching rag, part 1: ingestion and retrieval | m2 | not started | - |
+| 2.3 | matching rag, part 2: re-rank, reasons, evals | m2 | not started | - |
+| 2.4 | the reveal and the first session | m2 | not started | - |
+| 2.5 | the shortlist, the swap, the passed list, the cluster ask | m2 | not started | - |
+| 2.6 | listing detail, the scout report, profile, anchors | m2 | not started | - |
+| 3.1 | mutual match and real-time chat | m3 | not started | - |
+| 3.2 | booking viewings | m3 | not started | - |
+| 3.3 | the viewing lifecycle and strikes | m3 | not started | - |
+| 3.4 | reviews, verdicts and nudges | m3 | not started | - |
+| 3.5 | the handoff, the close and the check-ins | m3 | not started | - |
+| 4.1 | report, block, settings, consent and deletion | m4 | not started | - |
+| 4.2 | the founder's tool and the measures | m4 | not started | - |
+| 4.3 | the case desk: rag and an agent with approval | m4 | not started | - |
+| 4.4 | the in-chat call and live video | m4 | not started | - |
+| 5.1 | load, the slo and capacity | m5 | not started | - |
+| 5.2 | failure drills, security and the zero-downtime migration | m5 | not started | - |
+| p1 | temporal for the viewing lifecycle | post | not started | - |
+| p2 | aws and terraform | post | not started | - |
+| p3 | the real-launch gate | post | not started | - |
+| p4 | [traffic] pull-forwards, as proposals | post | not started | - |
+| p5 | the articles | post | not started | - |
+
+**milestones, each ending on a demo against the journey map:**
+
+- **m0 - foundations and the engines.** one thin request crosses every layer, traced end to end. the parts that need no screen (geo, routing, the llm check) run on the synthetic cast.
+- **m1 - the host side.** yuval and maya's lanes, from the post to sorted link applicants with listing facts computed. this is the v0 slice's host half.
+- **m2 - the finder side.** lena's lane, from the invite to tapping interested on vitruv.
+- **m3 - courtship to handoff.** all three lanes, a to z, as one end-to-end test.
+- **m4 - trust, the founder, the call.** what the mvp needs before anyone real could use it.
+- **m5 - hardening.** the numbers, the drills, the incident stories.
+
+---
+
+## 2. how this plan was built, and why it's shaped this way
+
+checked against standard industry planning practice, as a product lead and a tech lead would.
+
+1. **a walking skeleton first.** phase 0.6 sends one thin request through every layer (http, postgres, the outbox, the broker, a python worker, whatsapp, the ui) before any feature exists. every later phase adds depth to a path that already works, so integration never comes as a surprise at the end.
+2. **vertical slices after that.** from m1 on, every phase ends with something a person can do, from the screen down to the database. no phase builds a layer nobody uses yet. the exceptions are 0.8, 0.9 and 0.10 (geo, routing, the llm check), which run with no screen on the synthetic cast. their output reaches screens in 1.5, 2.1 and 2.6. that's the price of principle 10.
+3. **risk first.** the product's biggest risk is the host side (working state §6, r2), so m1 is the host side. the biggest technical unknowns (the routing engine, llm quality, whatsapp webhooks) all land by phase 1.2, early enough to change course.
+4. **decisions at the last responsible moment.** each crossroads sits in the phase that needs it, not earlier. deciding the embedding model in phase 0 would mean deciding blind.
+5. **milestones you can demo.** every milestone ends on a journey-map lane run as an end-to-end test. "done" means the story works, not just that the code exists.
+6. **shift left on quality.** tdd, security and observability start in phase 0 and are part of every phase's definition of done (§7). they aren't a cleanup phase at the end. m5 measures and drills them; it doesn't introduce them.
+7. **no real users: a synthetic cast.** goals §2 says no real users for now. phase 0.7 builds the journey map's cast plus a generator for load, so every flow is tested against realistic fake people in hebrew and english.
+8. **one session per phase.** each phase is sized to fit, and is split if it doesn't. 34 mvp phases means about 34 sessions before post-mvp.
+9. **a technology appears only where a bible feature forces it** (goals §0.3). §3 lists each target's home.
+10. **the target technologies come early.** redis, the broker, postgis and the llm check each get a real home in the first third of the mvp phases (0.1 to 0.11), before any feature ui: the broker in 0.6, postgis in 0.8, redis in 0.9 (the routing cache, then the rate limiter in 1.1) and the llm check in 0.10. the bible allows this order: geo and routing serve tier-1 listing facts (§9.2), the allergy check serves finder onboarding (§7), and none of them needs its screen first. it costs three phases with no screen (principle 2), and the allergy check's interface is set before the conversation that calls it (principle 4). that interface is small, text in and a validated result out, so the risk is low. set on 24 november 2026 at shalev's request.
+
+---
+
+## 3. agreed direction
+
+decided in conversation on 24 november 2026. these are directions, not adrs: each one still gets its adr in the phase that builds it.
+
+- **an llm wherever the bible allows one.** it's the main practice target. the uses: the allergy check (0.10, asked in 2.1), room-by-room photo and video checks (1.6), turning free text into structured answers (2.1), a matching re-ranker (2.3), an llm judge for matcher quality in ci (2.3), choosing which curated fact-base line to show, choosing and never writing (2.1), and the founder's case desk with suggestions only (4.3).
+- **what stays out, because the bible bans it:** an llm writing anything in the friend's voice (§4.1, §21), reading chats (§11.5), or inferring outcomes from behaviour (§12.6, §21).
+- **rag in matching, as the main rag** (2.2, 2.3). a second rag for the founder's case desk (4.3).
+- **the matcher lives in python.** it's pure scoring, and its weights are later tuned against outcomes (§8.7), which is data work where python is genuinely stronger.
+- **the founder makes every call.** software sorts and suggests; it never approves, strikes, suspends or sends on its own.
+- **every real event is stored, thoroughly, with infrastructure that makes it automatic** (0.5). no click or session tracking (§13, §21).
+- **street view is dropped from the mvp.** it's free up to 5,000 views a month, but only with a billing account and a card.
+- **five emphases carried through the plan:** real-time chat (3.1), deletion and consent alongside "every event stored" (0.5, 4.1), security basics (0.1, 1.1, 5.2, plus every phase's done criteria), ci/cd and feature flags (0.1, 0.2), and cost tracking on every llm call (0.10).
+
+### each target's home
+
+| target (goals §5) | phases | home in the bible |
+| --- | --- | --- |
+| postgres, in depth | 0.4, 0.5, 3.2, 5.2 | the verdict, cap and slot rules (§8.1, §9.1, §11.5). the outbox for every event. one zero-downtime migration |
+| postgis and the geo stack | 0.8, 0.9, 2.2 | tier-1 derived facts (§9.2), anchors (§7.3), neighbourhoods (§15) |
+| pgvector | 2.2 | matching rag |
+| redis | 0.9, 0.10, 1.1, 1.2, 1.4, 2.2, 2.3, 2.4, 3.1 | the routing cache, the llm quota limiter and result cache, phone codes and sessions with expiry, the rate limiter on phone codes and the link intake, idempotency keys for webhooks and taps, the burst cache on the public link page, the embedding and re-rank caches, the reveal queue as a sorted set, chat fan-out and the connection registry |
+| the broker | 0.6, 0.9, then every m1-m3 phase | derived distances, re-embedding, timed sends, whatsapp |
+| llm, rag, agent, mcp | 0.10, 1.6, 2.1, 2.2, 2.3, 4.3 | the uses in the list above. the agent and the mcp server live in the case desk (4.3), with approval before any action |
+| operations | 0.2, 0.6, 5.1, 5.2 | traces across every hop, one slo, k6, the drills |
+| authorization and rls | 0.4, every phase after | the boundaries in §6 below |
+| ai-native workflow | 0.1 and every phase | the hook, the adrs, the eval harness |
+| whatsapp | 1.2 | §17, §22.10 |
+| i18n | 0.11 and every ui phase | §14 |
+| temporal | p1 | the viewing lifecycle (§11.2, §12.3) |
+| aws and terraform | p2 | the mandatory videos in s3 (§8.3), then the deploy |
+
+**where a home is thin, said plainly:** redis has many honest jobs, but little load at mvp traffic (about 19 applicants per host over 5 days, well under one request per second). its hit rates and limits are proven by k6 in 5.1, not by real users. temporal re-implements work the broker already does in 3.3, which is the comparison p1 exists to make.
+
+---
+
+## 4. how this differs from the v0 slice and the 8-week plan (working state §2c)
+
+- **same priority: the host side first.** v0 slice items 1-3 and 5 are m1. item 4 (finder onboarding) opens m2.
+- **wider: the full [mvp], not just the slice.** the slice tests two business assumptions with real people. this plan builds every [mvp] screen, because the goal is technical practice (goals §0.2).
+- **no real hosts in week 3.** the 8-week plan recruits real hosts from week 3. goals §2 says no real users for now, and goals §9 puts real cloud at the end. so the mvp runs on the synthetic cast, and real people arrive only through p3, the launch gate, when shalev decides.
+- **the four before-v0 items gate p3, not the build:** the city fact base (3 neighbourhoods × 10 lines, hebrew and english), the whatsapp opt-in legal wording and templates, the matcher's launch weights, and the guarantee partner conversation. until then the fact base holds clearly marked development lines in development only, the guarantee promise copy stays off behind a flag, and the matcher's weights are hypotheses.
+- **no payments,** the same as the slice. the abroad service is recorded by hand in the founder's tool (4.2).
+
+---
+
+## 5. open items and where each becomes a crossroads
+
+| open item (kickoff §5) | phase |
+| --- | --- |
+| the broker: kafka or rabbitmq | 0.6 |
+| where an llm, rag, agent or mcp server belongs | the direction in §3. each use is its own adr in 0.10, 1.6, 2.1, 2.2, 2.3 and 4.3 |
+| the routing engine | 0.9 |
+| the whatsapp number setup | 1.2 |
+| the order of work | this file, approved by shalev |
+
+---
+
+## 6. registers
+
+### the contradictions, raised and not resolved
+
+each one is raised again in the phase where it bites.
+
+| # | contradiction | where it bites |
+| --- | --- | --- |
+| 1 | load-ready engineering (goals §2) against "build for the traffic you have" (§18.21): founder jobs stay manual | 4.2, 4.3 |
+| 2 | an llm near the friend's voice or the fact base (§4.1, §21) | 2.1, 2.3 |
+| 3 | product analytics against the ban on engagement metrics (§21) | 0.5, 4.2 |
+| 4 | real whatsapp templates against §22.10 still being open | 1.2, p3 |
+| 5 | free-tier llm prompts against real members' privacy: allergies are health data, and host videos show homes | 0.10, 1.6, p3 |
+| 6 | street view against $0: dropped from the mvp | 2.6 |
+| 7 | phone verification for every account against $0 (about $0.005 per whatsapp authentication message in israel, medium confidence) | 1.1, p3 |
+| 8 | the in-chat call and live video are [mvp], with no target technology in goals §5 | 4.4 |
+| 9 | the north star needs real hosts, and there are none for now: days to fill can only be simulated | 4.2, p3 |
+| 10 | gap: the bible gives the founder jobs, and no screen | 4.2 |
+
+### the data boundaries, each enforced by row-level security and proven by a test
+
+sealed reviews, which nobody sees (§12.1) · a report never reaches its subject (§13) · one stayer never sees another's answers (6c) · the address appears only at booking (§11.1) · full names appear only at the handoff (§11.5) · a member sees exactly one city (§15) · the household's chats and schedule are shared, the leaver's included until match-confirmed (§10.1) · each viewer gets their own slice (§8.4) · a link applicant is not a member (§9.4).
+
+### the phase notes shape
+
+`docs/phases/{id}-{name}.md`: goal · adrs raised and their status · what was built · the hand-written piece and what review found · the numbers · the drill (what broke, how it was found) · the explain-back gaps · the phase-end review (decisions made without an adr) · what's next.
+
+---
+
+## 7. the definition of done, shared by every phase
+
+- tdd, red-green-refactor. vitest for typescript, pytest for python. typed with strict typescript and mypy or pyright, pydantic at python boundaries, zod at typescript boundaries
+- lint and typecheck clean. ci green
+- every crossroads in the phase has an `accepted` adr with its explain-back answers
+- every new boundary has an rls test. every new input is validated at entry. no secret anywhere but `.env`
+- every new flow is traced end to end and logs with correlation ids
+- every new llm call has a schema, an eval in ci, cost and latency tracing, and a prompt-injection test
+- every new event goes through the outbox and is stored
+- ui phases: hebrew and english with rtl, light and dark, both design checks pass, `sha256sum -c SHA256SUMS` passes, and the independent visual review at 390, 768 and 1280
+- docs updated in the same commit
+- the phase's hand-written piece (the card's "i write") is written by shalev and reviewed by claude, who wrote none of it
+- a 10-minute explain-back: shalev explains the phase's design out loud without the repo open, then claude asks 3 drill-down questions an interviewer would ask. shalev puts the gaps in the phase notes
+- a one-page interview story in `docs/stories/{id}-{name}.md`: the problem, the constraints, the options, shalev's decision and why, the numbers, what broke in the drill and how he debugged it, what he'd change at 10x. claude drafts it from the adr, the phase notes and the explain-back; shalev rewrites it in his own words. `docs/stories/` stays out of git until shalev decides what's public
+- §10's engineering practices hold. anything that bends one is flagged in the phase notes, never bent silently
+- the phase notes are complete: the hand-written piece, numbers, drill, explain-back gaps, phase-end review
+- §1 is updated and `CLAUDE.md` points at the next phase
+
+---
+
+## 8. part 1 - the technical mvp
+
+### m0 - foundations
+
+#### 0.1 repo, tooling, ci, the decision-log hook
+
+- **covers:** goals §5.7, §6. `docs/decisions/README.md`, "the hook".
+- **exercises:** `/project-init` for the standard tooling, a monorepo for typescript and python, eslint with the house rules, ruff and mypy or pyright, vitest and pytest, commit hooks, ci, secret and dependency scanning, both design checks and the sha256 check in ci.
+- **crossroads:** the monorepo layout and package tooling for two languages. how the hook maps a code change to a crossroads. the ci provider. the python house rules (§10, meeting point 5). where adrs live (§10, meeting point 2).
+- **interview:** how do you make architecture decisions stick on a team?
+- **drill:** make the hook miss a crossroads, then find out why it let the change through.
+- **i write:** the hook's matcher: the function that maps a code change to its crossroads and its adr.
+- **numbers:** ci duration. the hook's own run time per change.
+- **involvement gate:** a second hook makes `/story-done` refuse to close a phase until its notes record the explain-back, shalev's drill result, the phase-end review, and the "i write" piece committed under shalev's name. this way the involvement stages hold even when claude's context is heavy.
+- **done when:** the involvement gate refuses a phase with a missing stage and names the stage. the hook blocks a test change tied to a `proposed` adr and names that adr. it passes the same change once the adr is `accepted`. ci runs both languages' lint, types and tests.
+
+#### 0.2 docker compose, observability, feature flags
+
+- **covers:** goals §5.5, §9. product signals (feature flags).
+- **exercises:** docker compose, postgres with postgis, redis or valkey, the opentelemetry collector, grafana, feature flags.
+- **crossroads:** the observability stack. how feature flags work.
+- **interview:** how do you observe a system before it has users?
+- **drill:** break the collector's config so traces silently vanish, then find where they stop.
+- **i write:** the feature-flag evaluation: given a flag and a request, on or off.
+- **numbers:** cold start time of the whole stack. memory use per service.
+- **done when:** `docker compose up` starts everything from zero, with health checks. a sample trace and log reach grafana. a flag flips behaviour without a deploy.
+
+#### 0.3 backend framework, orm, ids
+
+- **covers:** goals §4.
+- **exercises:** typescript on node, the chosen framework and orm, migrations, prefixed sortable ids.
+- **crossroads:** the backend framework (goals §4 says nestjs, and shalev's default is express). the orm and migration tool. the full dilemma is laid out when this phase starts. ids follow the global rule (prefixed, sortable, from `generateUniqueId`), so they are not a crossroads.
+- **interview:** why not microservices?
+- **drill:** a migration applied out of order. find it and recover by moving forward only.
+- **i write:** the validation middleware and the `{ error }` shape.
+- **numbers:** request p95 for a hello-world route through the full middleware stack.
+- **done when:** an api boots with validation middleware, the error shape, logging context and a health route, all tested.
+
+#### 0.4 the domain model and data boundaries
+
+- **covers:** bible §20 ([mvp] objects only), the boundaries in §6.
+- **exercises:** postgres schema design, row-level security, discriminated unions in the model, optimistic locking with `updatedAt` tokens on every entity a person edits (profile, anchors, household, listing, availability).
+- **crossroads:** the schema shape for member, household, listing and their roles. the rls model (how a request carries who you are, and through which roles). how the city is scoped.
+- **interview:** data modelling at scale. authorization and isolation.
+- **drill:** an rls policy that leaks a sealed review. find the leak.
+- **i write:** the rls policies and their test for one boundary: sealed reviews.
+- **numbers:** query plans for the household-scoped reads. the cost of rls on those queries.
+- **done when:** the schema is migrated, and an rls test proves every boundary in §6.
+
+#### 0.5 events, the outbox and privacy by design
+
+- **covers:** bible §12.6 (outcomes are review-sourced only), §13 (minimization, consent), §21 (no engagement metrics). direction: every event stored.
+- **exercises:** the transactional outbox, an append-only event store, versioned event schemas shared by typescript and python, crypto-shredding.
+- **crossroads:** the event schema format and where schemas live. how deletion works when events are permanent. which events exist and which never will.
+- **interview:** the dual-write problem. erasure in an event-sourced system.
+- **drill:** kill the process between the write and the publish. prove nothing is lost or doubled.
+- **i write:** **the outbox:** the entity write and its event in one transaction, and the relay that publishes it.
+- **numbers:** outbox lag p95. write overhead per event.
+- **done when:** writing an entity records its event in the same transaction, with no extra code in the handler. a deleted member's personal data in old events can no longer be read.
+
+#### 0.6 the broker and the walking skeleton
+
+- **covers:** goals §5.3. the first thin path through every layer.
+- **exercises:** the broker, competing consumers or consumer groups, retries, the dead-letter queue, idempotent consumers, a python worker, end-to-end tracing.
+- **crossroads:** **the broker: kafka or rabbitmq**, chosen from kasa's requirements (ordering per viewing, delayed sends, replays when the routing engine changes, mvp volume). the python service's shape (fastapi, the worker runtime).
+- **interview:** message bus semantics: delivery guarantees, ordering, replays.
+- **drill:** kill a consumer mid-batch.
+- **i write:** **the idempotent consumer with retries and the dead-letter queue,** including the consumer that stores dead events.
+- **numbers:** end-to-end latency. throughput on a k6 smoke run. redelivery counts.
+- **done when:** one request goes from a page through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table.
+
+#### 0.7 the synthetic cast
+
+- **covers:** `docs/product/mvp-journey-map.md` (yuval, maya, omer, lena, daniel, noa, the founder). goals §2 (no real users).
+- **exercises:** python data generation, realistic hebrew and english fake people, seed scripts by scenario.
+- **crossroads:** none expected. a small call goes in a commit message.
+- **interview:** how do you test realistically without users?
+- **drill:** a seed that isn't repeatable. find the hidden randomness.
+- **i write:** the seeded, repeatable generator core.
+- **numbers:** time to seed 1,000 members and 200 listings.
+- **done when:** one command seeds the journey map's cast. a second command generates load-test volume. both are development-only and can't run against anything else.
+
+#### 0.8 geo ingestion
+
+- **covers:** §9.2 tier 1, §13 (the protected space), §14 (hebrew and english geocoding), §15.
+- **exercises:** python with shapely, geopandas and pyproj. postgis geometry and geography, gist indexes, geojson at the api edge.
+- **crossroads:** the geocoder. data sources: the municipal shelter map, transit stops, supermarkets, neighbourhood polygons. h3 or geohash, if it has a job.
+- **interview:** proximity search.
+- **drill:** drop the gist index and find the slow query.
+- **i write:** **one python geo ingestion: the municipal shelter map,** from source to postgis, re-runnable.
+- **numbers:** nearest-shelter query time with and without the index, under explain analyze.
+- **done when:** every source loads repeatably, and re-ingesting a changed source updates only what changed.
+
+#### 0.9 routing and derived distances
+
+- **covers:** §9.2 (real routing, walking, door to door), §8.3, §3 (a generous number is a lie).
+- **exercises:** a self-hosted routing engine, a distance worker on the broker, a redis cache-aside with invalidation and stampede protection.
+- **crossroads:** **the routing engine.** what a cache key is (place or bucket). what "can't be computed" means.
+- **interview:** caching. fan-out work.
+- **drill:** the routing engine goes down. no distance may appear rather than a wrong one.
+- **i write:** **cache-aside with stampede protection** for routes.
+- **numbers:** route p95. cache hit rate. time to compute one listing's full set.
+- **done when:** a seeded listing's address (0.7) produces exact walking times to shelter, rail, bus and supermarket. an anchor change recomputes only what it affects.
+
+#### 0.10 the llm foundation and the allergy check
+
+- **covers:** goals §5.4. bible §7 and §13 for the allergy check: what a finder types about allergies, and what may be kept. the conversation that asks it comes in 2.1.
+- **exercises:** a swappable provider (gemini free tier, ollama locally), structured outputs validated with pydantic, an eval harness in ci, tracing of tokens, latency and cost, prompt-injection tests. two redis jobs: a limiter that keeps outbound calls under the provider's free-tier quota, and a cache of llm results keyed by a hash of the input, so the same text never costs twice.
+- **crossroads:** the provider abstraction and the first model. how the outbound limiter shares one quota across workers. how the eval set is built. what the allergy classifier may store (allergies are health data, contradiction 5).
+- **interview:** llms in production: evals, cost, failure. llm classification with untrusted input.
+- **drill:** the llm returns malformed output, then times out. the check says it couldn't decide, never a made-up answer.
+- **i write:** **the pydantic-validated llm allergy check,** malformed output and timeouts included.
+- **numbers:** allergy-check eval accuracy. cost per check. p95.
+- **done when:** the check classifies the cast's typed allergy answers against a labelled set in ci, every call is traced with its cost, and malformed or late output is refused loudly.
+
+#### 0.11 the frontend foundation
+
+- **covers:** `docs/design/` (tokens, system laws, the capitalised components), bible §4.3, §14, working state §4.11.
+- **exercises:** react with typescript, tokens from `tokens.json`, the layout primitives, the design components, hebrew and english with full rtl, both design checks as lint.
+- **crossroads:** how copy is stored per language (written per language, never translated). the frontend build tool.
+- **interview:** building rtl and i18n so they don't break later.
+- **drill:** break the rtl mirroring in one component, then find it.
+- **i write:** the layout primitives' rtl mirroring.
+- **numbers:** bundle size. largest contentful paint at 390 on a throttled phone profile.
+- **done when:** every design component renders at 390, 768 and 1280, light and dark, hebrew and english, with the checks green and the visual review passed. §4.11's two fixes are applied: real data instead of the fixed dana and florentin, and the real device's status bar instead of 9:41.
+
+**m0 demo:** the walking skeleton's trace in grafana, every hop named. the seeded vitruv listing's walking times, computed with no screen, and the allergy check's eval run in ci.
+
+### m1 - the host side
+
+#### 1.1 entry and sign-in
+
+- **covers:** §5, §5.1, §13. screens 1, 2, 2b, 4, 10.
+- **exercises:** phone verification behind a fake sender, phone codes and sessions held in redis with expiry, invite codes, the vouch graph, the redis token-bucket rate limiter.
+- **crossroads:** the sign-in and session model (phone codes for members, the founder's sign-in). whether the rate limiter fails open or closed when redis is down. how the vouch graph is stored.
+- **interview:** design a rate limiter. sessions done right.
+- **drill:** take redis down during a phone-code burst.
+- **i write:** **the token-bucket rate limiter** in redis, including the fail-open or fail-closed path.
+- **numbers:** limiter overhead p95. codes blocked in an abuse run.
+- **done when:** all three entry paths work (code, vouch, plain application), pending and decline included, and acceptance lands "you're in" once.
+
+#### 1.2 whatsapp, for real
+
+- **covers:** §17, §22.10. screen 28. the five opt-in capture points.
+- **exercises:** the whatsapp cloud api, webhook signature checks, idempotency keys, delivery statuses, inbound replies, a hard send cap.
+- **crossroads:** **the whatsapp number setup.** how the send cap enforces $0. how inbound replies are routed (check-in replies, "reply here" appeals).
+- **interview:** reliable webhooks. idempotency.
+- **drill:** fail the webhooks, then replay a burst of duplicates.
+- **i write:** the webhook signature check and the idempotency-key dedupe.
+- **numbers:** webhook acknowledgement p95. duplicates absorbed. sends against the cap.
+- **done when:** a real message reaches the test number and its delivery status comes back. opt-in is recorded at each capture point. the cap refuses a send loudly.
+
+#### 1.3 the conversation engine and host onboarding
+
+- **covers:** §9.1, §10.1. screens 6, 6b, 6c, 43, and 10's stayer version.
+- **exercises:** a conversation engine defined as data (shared later by finder onboarding and the link intake), the household card, stayer links.
+- **crossroads:** the conversation engine's design: how scripts, branches and saved answers are stored.
+- **interview:** state machines for long, resumable flows.
+- **drill:** crash mid-conversation. resume exactly where the person was.
+- **i write:** the conversation engine's step interpreter, including resume from a saved answer.
+- **numbers:** completion per act (bible §7), from events.
+- **done when:** yuval's fork, his acts 1-3, the last-fill tap and the dealbreaker set work. maya joins by her link and answers her own taps. the household read confirms.
+
+#### 1.4 the host link, the intake and the host match screen
+
+- **covers:** §9.4, §9.1's consent gate. screens 48b, 48c, 49, 50. the strong-applicant ping.
+- **exercises:** the python matcher's first version (deterministic: dealbreakers, then habits), the typescript-python boundary, the scout-report slice. a redis cache in front of the public link page, because one post in a big group can send hundreds of clicks in an hour, and k6 replays that burst.
+- **crossroads:** how the matcher's first version scores. how typescript and python talk for ranking (a request or events). how the link page cache is invalidated when the household changes.
+- **interview:** ranking design.
+- **drill:** an applicant sorted above a dealbreaker clash. find why.
+- **i write:** the matcher's first scoring function: dealbreakers, then habits.
+- **numbers:** sort latency per applicant. newcomer share per host (a bible measure).
+- **done when:** the m1 host-half demo: yuval and maya's lanes up to sorting link applicants, as an end-to-end test.
+
+#### 1.5 the listing wizard and media
+
+- **covers:** §9.2, §8.3. screens 45, 47, and 46's states.
+- **exercises:** in-browser recording, resumable uploads to s3 (the aws emulator locally), a video processing worker.
+- **crossroads:** the upload design (pre-signed urls, resumable). how video is processed and stored.
+- **interview:** design large-file uploads.
+- **drill:** cut an upload at 80%.
+- **i write:** the resumable upload's chunk and resume logic.
+- **numbers:** upload throughput. time from upload to processed.
+- **done when:** all five wizard steps work, "i'll ask the landlord" holds the listing, a published address gets its distances through 0.9's worker, and a finished listing enters matching (48).
+
+#### 1.6 the room checks
+
+- **covers:** §9.2 tier 2 and screen 46, §8.3 (photos validated at upload).
+- **exercises:** vision models on 0.10's provider layer, frame sampling from video, room-type evals in 0.10's harness.
+- **crossroads:** the vision model. how video frames are sampled per room. what the founder spot-checks.
+- **interview:** multimodal llms in production.
+- **drill:** force llm timeouts. the host sees an honest wait, never a fake pass.
+- **i write:** the frame sampler: which frames of a video stand for each room.
+- **numbers:** cost per check. p95. eval accuracy per room type.
+- **done when:** a photo of the wrong room is named at upload. a balcony missing from the video gives 46's private line. every call is traced with its cost.
+
+**m1 demo:** yuval and maya's lanes, with the vitruv listing live and its facts computed.
+
+### m2 - the finder side
+
+#### 2.1 finder onboarding
+
+- **covers:** §7, §6.2, §8.7, §13. screens 5, 8, 8c.
+- **exercises:** the conversation engine for the five acts, 0.10's allergy check wired into its act, free text turned into structured answers, retrieval that picks a fact-base line.
+- **crossroads:** how the fact base is stored and versioned. how a "not quite" correction becomes a preference change.
+- **interview:** llm classification with untrusted input.
+- **drill:** the llm returns malformed output mid-conversation.
+- **i write:** turning a "not quite" correction into a preference change.
+- **numbers:** completion per act. allergy-check accuracy on whole conversations.
+- **done when:** lena's lane from the invite to the parking line, in english and hebrew.
+
+#### 2.2 matching rag, part 1: ingestion and retrieval
+
+- **covers:** §8.1 (the invisible queue), §8.7, §9.4.
+- **exercises:** embeddings, pgvector with hnsw, hybrid search with postgres full text, scope and dealbreaker filters, a postgis filter on anchors, re-ingestion through the broker.
+- **crossroads:** the embedding model and its size. what text is embedded and what never is (sensitive fields). how the result lists are fused. re-embedding without downtime.
+- **interview:** vector and hybrid search.
+- **drill:** stale embeddings after a profile edit.
+- **i write:** the hybrid search query and its result fusion.
+- **numbers:** recall@k. query p95 with and without hnsw.
+- **done when:** a profile change re-embeds through the broker, and retrieval returns only candidates that pass every hard filter.
+
+#### 2.3 matching rag, part 2: re-rank, reasons, evals
+
+- **covers:** §8.4 (why it fits, worth knowing), §8.7, §13.
+- **exercises:** an llm re-ranker with a token budget, reason codes mapped to curated lines, a golden set, mrr, faithfulness (every reason traced to a source field), an llm judge, a counterfactual fairness eval, a redis cache, latency and cost per query.
+- **crossroads:** the re-ranker's design. what happens when the llm is down (the matcher's first version is real, not fake, data, and the switch to it is explicit and logged).
+- **interview:** agent and llm design. evaluating ranking.
+- **drill:** a listing description carrying a prompt injection.
+- **i write:** the faithfulness check: every reason traced to a source field.
+- **numbers:** mrr against the first version. cost per ranking. p95.
+- **done when:** the rag beats the first version on the golden set, and the fairness eval holds in ci.
+
+#### 2.4 the reveal and the first session
+
+- **covers:** §8.1. screens 14, 14b, 17, 19. the fresh-reveal ping and the morning digest.
+- **exercises:** a queue that fills when supply arrives, sequencing, the undo.
+- **crossroads:** the queue model: a redis sorted set per member, rebuilt from postgres as the source of truth, or computed when read.
+- **interview:** designing a feed that is deliberately not a feed.
+- **drill:** a redelivered event reveals the same card twice.
+- **i write:** the queue fill when a new listing arrives.
+- **numbers:** time from a listing publishing to its first reveal.
+- **done when:** lena's first session plays out exactly as the journey map tells it.
+
+#### 2.5 the shortlist, the swap, the passed list, the cluster ask
+
+- **covers:** §8.1. screens 15b, 16, 18, 26b.
+- **exercises:** the card lifecycle as a state machine, the cap under concurrency, 7-day restores.
+- **crossroads:** how the lifecycle and its locks are stored.
+- **interview:** keeping invariants correct under concurrency.
+- **drill:** two taps race for the last slot.
+- **i write:** the card lifecycle state machine and the cap under concurrency.
+- **numbers:** invariant violations under a k6 race run (zero is the target).
+- **done when:** every rule in spec §3.2 holds under test.
+
+#### 2.6 listing detail, the scout report, profile, anchors
+
+- **covers:** §8.2-§8.4. screens 22, 23, 24, 25, 26. street view is dropped.
+- **exercises:** per-viewer slices, derived distances on screen, recomputing when an anchor changes.
+- **crossroads:** how a slice is computed per viewer.
+- **interview:** privacy by design at the api layer.
+- **drill:** a slice leaks a stayer who hasn't joined yet.
+- **i write:** the per-viewer slice function.
+- **numbers:** listing detail p95.
+- **done when:** the m2 demo: lena's lane up to interested on vitruv, as an end-to-end test.
+
+### m3 - courtship to handoff
+
+#### 3.1 mutual match and real-time chat
+
+- **covers:** §11.1. panels p1 and p2. screens 31, 32, 34.
+- **exercises:** websockets, fan-out to the whole household, redis pub/sub across nodes, a redis registry of who is connected to which node.
+- **crossroads:** the real-time transport and the fan-out design.
+- **interview:** design a chat system.
+- **drill:** kill a websocket node mid-conversation.
+- **i write:** the household fan-out over redis pub/sub.
+- **numbers:** message delivery p95. concurrent connections under k6.
+- **done when:** chat opens at mutual match for everyone in the household, and a typed phone number sends like any other text.
+
+#### 3.2 booking viewings
+
+- **covers:** §11.1. panel p3. screens 33, 33b.
+- **exercises:** postgres isolation levels and exclusion constraints on time ranges, the address reveal, scout visits booked by the team.
+- **crossroads:** concurrency control for slots.
+- **interview:** design a booking system.
+- **drill:** 50 concurrent taps on one slot.
+- **i write:** the slot booking: the exclusion constraint and its transaction.
+- **numbers:** conflicts resolved. booking p95.
+- **done when:** no double booking under the race test, and the address and the call unlock at booking.
+
+#### 3.3 the viewing lifecycle and strikes
+
+- **covers:** §11.2, §11.4, §12.3. panel p4. screens 35, 36.
+- **exercises:** timers on the broker (reminders, the confirmation prompt), two-sided state, strike attribution.
+- **crossroads:** the timer mechanism (the broker's delayed delivery or a database scheduler). this sets up p1's comparison with temporal.
+- **interview:** workflows and timers.
+- **drill:** a timer fires twice.
+- **i write:** the timer handler that is safe when it fires twice.
+- **numbers:** timer precision. missed timers (zero is the target).
+- **done when:** happened, didn't, dispute and silence all behave as spec p4 says.
+
+#### 3.4 reviews, verdicts and nudges
+
+- **covers:** §11.3, §12.1, §12.3, §9.1. panel p5. screens 37, 39, 40, 51, 52, 53.
+- **exercises:** sealed reviews feeding the habit profile (which triggers re-embedding), the tray, grace windows.
+- **crossroads:** how a sealed review changes a profile.
+- **interview:** consistency across services.
+- **drill:** a review applied twice to a habit profile.
+- **i write:** applying a sealed review to a habit profile, exactly once.
+- **numbers:** time from review to re-embedding.
+- **done when:** the tray shows every true answer, and the nudges fire on their windows.
+
+#### 3.5 the handoff, the close and the check-ins
+
+- **covers:** §11.5, §12.4, §12.6. panel p6. screens 41, 42, 54, 55.
+- **exercises:** full names encrypted for crypto-shredding, per-slot capacity, the tripwire, the 30 and 90 day check-ins with inbound replies recorded as outcomes.
+- **crossroads:** none new expected. if one appears, it gets its adr.
+- **interview:** exactly-once effects.
+- **drill:** match-confirmed fires twice.
+- **i write:** crypto-shredding of full names.
+- **numbers:** days to fill against the last fill, simulated on the cast.
+- **done when:** the m3 demo: all three lanes, a to z, as one end-to-end test.
+
+### m4 - trust, the founder, the call
+
+#### 4.1 report, block, settings, consent and deletion
+
+- **covers:** §5.2, §13, §14, §15. screens 29, 30b, 59.
+- **exercises:** deletion carried out across the event store, embeddings, caches and media. consent withdrawal.
+- **crossroads:** what deletion keeps (the vouch graph's shape, strikes) and what it destroys.
+- **interview:** privacy engineering.
+- **drill:** delete a member, then prove nothing about them can be read anywhere.
+- **i write:** the deletion proof: the sweep that shows nothing about a deleted member can be read.
+- **numbers:** time to complete a deletion.
+- **done when:** settings and report and block work, and the deletion proof passes.
+
+#### 4.2 the founder's tool and the measures
+
+- **covers:** the founder's jobs in §5.1, §5.3, §11.2, §12.3, §13, §16.4. the bible's measures: days to fill against the last fill (§1), confirmed matches per week, completion per act (§7), newcomer share per host (§2).
+- **exercises:** an admin area behind the founder's role, a strong founder sign-in, every action audited, measures computed from the event store.
+- **crossroads:** the founder's tool as part of the same app or separate. the founder's sign-in.
+- **interview:** internal tools and admin security.
+- **drill:** a non-founder session reaches an admin route.
+- **i write:** one measure from the event store: days to fill against the last fill.
+- **numbers:** each measure on the cast.
+- **done when:** every founder job in the bible is doable from the tool, and the measures show.
+
+#### 4.3 the case desk: rag and an agent with approval
+
+- **covers:** §12.3, §13 (reviews of reports and strikes), §5.1 (applications). direction: the founder makes every call.
+- **exercises:** a second rag (the guidelines and past cases, with citations), an agent with tools, approval before any action that changes data, an mcp server so the founder can use it from claude, scope isolation inside retrieval.
+- **crossroads:** what the agent may read and do. how approval works. how the mcp server is secured.
+- **interview:** agent design with a human in the loop.
+- **drill:** a report's text tries to instruct the agent.
+- **i write:** the approval gate around the agent's tools.
+- **numbers:** suggestion agreement with the founder's decisions. cost per case.
+- **done when:** a case opens with the guidelines and similar past cases cited, and nothing changes until the founder approves.
+
+#### 4.4 the in-chat call and live video
+
+- **covers:** §11.1. screen 32b. live video viewings.
+- **exercises:** webrtc, signalling over the existing websockets, a relay server in docker compose.
+- **crossroads:** peer to peer or a media server.
+- **interview:** real-time media.
+- **drill:** block the direct route so the call must use the relay.
+- **i write:** the webrtc signalling handshake.
+- **numbers:** call setup time. relay usage.
+- **done when:** a call unlocks at booking, and a live video viewing runs through it.
+
+### m5 - hardening
+
+#### 5.1 load, the slo and capacity
+
+- **covers:** goals §5.5, §2 (scale numbers come from load tests).
+- **exercises:** k6 scenarios built from the journey map, one slo with its error budget, dashboards.
+- **crossroads:** which slo, and on what.
+- **interview:** capacity planning.
+- **drill:** find the first bottleneck from the dashboards alone.
+- **i write:** the k6 scenario for lena's first session.
+- **numbers:** requests per second at the slo, p95 per key route, cache hit rate, cost per ai request.
+- **done when:** a capacity table exists, and the first bottleneck is named.
+
+#### 5.2 failure drills, security and the zero-downtime migration
+
+- **covers:** goals §5.5, security basics.
+- **exercises:** the drill set (kill a consumer, force llm timeouts, fill the dead-letter queue, fail the whatsapp webhooks), an owasp top 10 pass, the prompt-injection suite, one expand-and-contract migration under load.
+- **crossroads:** which column gets the zero-downtime migration.
+- **interview:** incident stories. zero-downtime change.
+- **drill:** shalev runs the whole drill set.
+- **i write:** the expand-and-contract migration.
+- **numbers:** time to detect and time to recover, per drill.
+- **done when:** every drill is written up as an incident story.
+
+---
+
+## 9. part 2 - post-mvp
+
+- **p1 - temporal for the viewing lifecycle.** rebuild 3.3 as one workflow, behind a flag, beside the broker version. it's the "orchestration vs choreography" story, measured. crossroads: whether temporal stays. i write: the viewing workflow.
+- **p2 - aws and terraform.** a new account on the aws free plan, everything in terraform, rebuilt from zero. crossroads: the deploy shape and the cost guard. i write: the cost guard.
+- **p3 - the real-launch gate.** nothing real ships until shalev decides, with all of these done: the city fact base written and reviewed, the whatsapp legal wording and templates, the matcher's launch weights, the guarantee partner conversation, an llm provider that is safe for real member data (contradiction 5), and phone verification costs within the cap.
+- **p4 - [traffic] pull-forwards, as proposals.** each one waits on an adr shalev signs (goals §0.4). none is approved by this plan.
+  - **the map view (§23.8):** maplibre with free tiles, more gis practice.
+  - **the flexibility coach (§23.7):** elimination analysis is a strong query and counting problem.
+  - **live-guided filming (§23.20):** real-time vision, the hardest llm problem in kasa.
+  - **the relist detector (§23.19):** anomaly detection in python.
+  - **the elo (§23.1):** a reputation model with decay and appeals.
+- **p5 - the articles.** one or two "keep it ___" pieces from real adrs (goals §7).
+
+---
+
+## 10. the engineering practices
+
+the rules themselves live in shalev's global `CLAUDE.md` and its docs. this section doesn't copy them, so each rule keeps one home. it says where each one lands in kasa, and where one meets a decision kasa still has to make.
+
+| practice | where it lands in kasa |
+| --- | --- |
+| tdd, outside-in, the driver first, fakes over mocks, builders for test data | every phase. every outside dependency gets a port and a `Fake*`: the llm provider, the whatsapp sender, the phone sender, the routing engine, the geocoder, storage, the clock |
+| vitest for unit and integration tests. cypress only when the real stack is needed | cypress runs the milestone demos, which need real http, the database and the broker. everything else is vitest or pytest |
+| functional core, imperative shell. hexagonal ports. one composition root | pure functions: matcher scoring, per-viewer slices, the card lifecycle, the grace windows, the cluster ask's detection. handlers and consumers stay thin. each service (the api and each python service) has one composition root |
+| outbox, idempotent consumers, stale-update guards | 0.5 and 0.6, then every consumer after. a redelivered event or an old event never changes state twice |
+| a dead-letter queue on every queue: at most 10 redeliveries, a `{queue}.dead` key, the redelivery count logged, a `dlq_event` table, replay only by hand | 0.6, enforced by the broker wrapper's types |
+| optimistic locking with `updatedAt` tokens, `409` on a conflict, rollback on the client | 0.4, then every edit: profile, anchors, household, listing, availability |
+| one write per entity per flow. transform, then write | every handler. for example, the handoff computes the closed slot, the leaver leaving and the capacity before one write |
+| choreography over orchestration, with versioned event schemas | 0.5. p1's temporal workflow is the deliberate, measured exception (meeting point 4) |
+| structured logs with correlation ids, a log at every branch, the function name as prefix. prefixed sortable ids | 0.2 and 0.3, then everywhere |
+| true status codes, `{ error }`, validation in middleware, commands return only what the client can't know, no envelopes | 0.3, then every endpoint |
+| the list contract (pagination, server-side sort and filter) ships with the first list endpoint | the founder's application queue (1.1) is likely the first. no sorting or filtering in the browser, ever |
+| business logic in the backend | the backend chooses the friend's lines from reason codes and computes every count. the frontend displays |
+| discriminated unions with `is*` selectors, no casts, `undefined` not `null` (normalised at the boundary), command-query separation | kasa is full of real unions: the card lifecycle, viewing type, approval path, household role, protected space, the landlord's ask |
+| per-entity model folders, axios with hand-written hooks, the layout primitives, `.module.scss`, mobile-first css only, no prop drilling, optimistic updates with rollback, the `.tsx` / `.utils.ts` boundary | 0.11, then every ui phase |
+| responsive, checked in a real browser, measured, by the independent visual reviewer | every ui phase, at 390, 768 and 1280 (hard rule 5) |
+| wrap borrowed code once. the standard library first | the llm sdk, the whatsapp client, the routing client, the geocoder, the s3 client and the webrtc library each get one wrapper |
+| error messages as on-call docs. yagni. delete aggressively | everywhere |
+| the alignment gate, `/story-start` and `/story-done` per phase, trunk-based on main, a commit after every green, the commit format with its `Story:` trailer | every session (§0) |
+| lint is law. an untooled repo gets `/project-init` | 0.1 |
+
+### where a global practice meets a kasa decision
+
+raised here, decided in the phase named.
+
+1. **the backend framework.** goals §4 says nestjs; the global default is express with drizzle. → 0.3.
+2. **where adrs live.** the global rule and `/deliberate` write to `docs/adr/`; this project uses `docs/decisions/`. the project's folder should win, with `/deliberate`'s output saved there. → 0.1.
+3. **the dead-letter enforcement is written for amqplib, which means rabbitmq.** if the broker adr picks kafka, the same rule needs its own wrapper that enforces it by type. → 0.6.
+4. **choreography is the doctrine, and temporal is orchestration.** p1 exists to compare the two, so its adr decides whether temporal stays. → p1.
+5. **the global rules are written for typescript.** python needs its own house rules on the same principles: schema-first pydantic, strict pyright, `Protocol` ports with `Fake*`, builders, a functional core, no `Any`, no casts, and an explicit answer on `None` (python's idiom) against "never null". → 0.1.
+
+---
+
+## 11. what this project does for you before interviews
+
+measured against the gaps in goals §1 and the market count in goals §3.
+
+| skill (postings out of 16) | what you'll have built, and can defend line by line | phases |
+| --- | --- | --- |
+| postgres depth (9) | schema design, rls on real boundaries, isolation levels and exclusion constraints, the outbox, explain analyze before and after indexes, one zero-downtime migration | 0.4, 0.5, 3.2, 5.2 |
+| llm features (9, required in 6) | seven llm uses, two rags, an agent with human approval, an mcp server, evals in ci, cost per call, prompt-injection tests, a fairness eval | 0.10, 1.6, 2.1-2.3, 4.3 |
+| aws (7) | terraform, the free plan, s3, a rebuild from zero | p2 |
+| queues and events (6) | ordering, consumer groups or competing consumers, retries, the dead-letter queue, replays, idempotency, a consumer killed mid-batch | 0.6 onward |
+| ai coding tools (6) | the decision hook, adrs, claude.md, skills, the eval harness, visible in the repo | 0.1 onward |
+| docker (6) | a compose stack of about ten services | 0.2 |
+| redis (5) | a token-bucket rate limiter, an outbound quota limiter, cache-aside with stampede protection, keys with expiry, idempotency keys, a sorted-set queue, pub/sub fan-out | 0.9, 0.10, 1.1, 1.2, 1.4, 2.4, 3.1 |
+| python backend (5, plus 3) | fastapi services, the geo pipeline, the matcher, the llm layer, all tdd'd and strictly typed | 0.6-0.10, 1.4, 2.2, 2.3 |
+| temporal (2) | one workflow against choreography, measured | p1 |
+| owning an architecture end to end (goals §1) | every adr written by you, explained back, and turned into a one-page story | every phase |
+
+**the design-round questions, each with a phase behind it:** caching (0.9), the rate limiter (1.1), message bus semantics (0.6), workflows and timers (3.3, p1), agent design (4.3), proximity search (0.8), data modelling (0.4), authorization and isolation (0.4), plus four classics kasa forces: a chat system (3.1), a booking system (3.2), large-file uploads (1.5) and a feed (2.4).
+
+**what makes it hold up in a drill-down:** the "i write" pieces are code you wrote yourself, so you can whiteboard them. the drills are real incident stories you debugged without ai. the numbers come from your own load tests. cost and operations, which 2026 design rounds grade explicitly (goals §3), are measured: cost per llm call, the $0 send cap, one slo.
+
+---
+
+## 12. what kasa doesn't honestly force: the compromises
+
+goals §0.3: no shoehorning. these are the places where something you wanted is thin, late or absent, and why.
+
+| area | what you get | what you don't, and why |
+| --- | --- | --- |
+| redis under real load | nine honest jobs, from the limiters to the reveal queue | no real users, so every hit rate and limit comes from k6 |
+| the broker | one of kafka or rabbitmq, hands-on | the one the adr doesn't pick. kasa needs one broker, not two |
+| broker ops at scale | ordering, the dead-letter queue, replays | rebalancing and partition pressure appear only under synthetic load |
+| agents | one internal agent, for the founder, with approval | no agent that faces members. the friend never improvises (§4.1), so there is no member-facing agent to build |
+| generative llm features | classification, ranking, vision, retrieval | the llm never writes product copy (§4.1, §21). chat assistants and generated text, common in ai postings, stay out of the product |
+| rag over a large corpus | rag over member and listing profiles, and over founder cases | the fact base (60 lines) is too small to be rag. the corpora grow only with synthetic data |
+| product analytics | the bible's measures, computed from every stored event | no click, session or retention analytics (§21) |
+| aws | a real deploy at the end | no real traffic, and the local emulator doesn't simulate throttling or outages |
+| temporal | one workflow, as a comparison | a second implementation of work the broker already does, after the mvp |
+| map ui (maplibre) | none in the mvp | the bible's mvp has no map. it's a p4 proposal (§23.8) |
+| street view | none | dropped for cost |
+| real users and real incidents | a synthetic cast and failure drills | no production incidents until p3, if shalev opens the launch gate |
+| payments and billing (your domain background) | none | the mvp has no payment surface (§16.1). the rails vertical is frozen (§23.3) |
+| security as a domain | security basics, owasp, llm security | kasa isn't a security product, and the domain can't be faked |
+| native mobile | none | web first (§17) |
+| kubernetes, microservices, graphql, mongodb, fine-tuning, heavy llm frameworks | none | on the skip list in goals §5 |
