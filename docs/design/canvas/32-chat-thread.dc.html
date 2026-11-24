@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 32 chat thread</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="florentin, just opened" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">32 · florentin, just opened - slots ride inline, one tap books</span>
+<div data-screen-label="32 florentin just opened" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="florentin · tomer &amp; rotem" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 0 12px; font-size: 13px; line-height: 1.4; color: {{c.muted}}; text-align: center">numbers swap when you both say yes. until then, everything's here.</p>
+<span style="align-self: center; font-size: 11px; color: {{c.muted}}">chat opened - it's mutual</span>
+<dc-import name="ChatBubble" from="them" text="hey dana - come see the room. the balcony is the whole show" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="can't wait - i cook, fair warning" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+<dc-import name="InlineScheduling" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="florentin, booked" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">32 · florentin, booked - the call bar moves into the header</span>
+<div data-screen-label="32 florentin booked" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="CallBar" state="header" person="tomer" slot-id="ct32-tomer" theme="{{ theme }}" hint-size="390px,72px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 0 12px; font-size: 13px; line-height: 1.4; color: {{c.muted}}; text-align: center">numbers swap when you both say yes. until then, everything's here.</p>
+<span style="align-self: center; font-size: 11px; color: {{c.muted}}">chat opened - it's mutual</span>
+<dc-import name="ChatBubble" from="them" text="hey dana - come see the room. the balcony is the whole show" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="can't wait - i cook, fair warning" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+<dc-import name="InlineScheduling" selected="wed 2 · 19:00" booked="{{ true }}" theme="{{ theme }}" hint-size="360px,240px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="see you wednesday" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="old north, rebooked" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">32 · old north, viewing set - moved to thursday in the chat</span>
+<div data-screen-label="32 old north rebooked" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="CallBar" state="header" slot-id="ct32-shira" theme="{{ theme }}" hint-size="390px,72px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<dc-import name="ChatBubble" from="them" text="wednesday 18:30 still good? the elevator's finally fixed" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="can we do thursday instead? my class runs late on wednesdays" theme="{{ theme }}" hint-size="360px,68px"></dc-import>
+<dc-import name="ChatBubble" from="them" text="perfect - yuval's up early anyway, evening suits us" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="InlineScheduling" slots="{{ oldNorthSlots }}" selected="thu 3 · 18:30" booked="{{ true }}" booked-line="booked - thursday 18:30 · old north, near basel square" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="thank you! see you thursday" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="a typed phone number" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">32 · a typed number goes through like any message</span>
+<div data-screen-label="32 typed number" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="florentin · tomer &amp; rotem" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 0 12px; font-size: 13px; line-height: 1.4; color: {{c.muted}}; text-align: center">numbers swap when you both say yes. until then, everything's here.</p>
+<span style="align-self: center; font-size: 11px; color: {{c.muted}}">chat opened - it's mutual</span>
+<dc-import name="ChatBubble" from="them" text="hey dana - come see the room. the balcony is the whole show" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="can't wait - i cook, fair warning" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="here's my number - 050-000-0000" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","opening","booked-with-call"],"default":"all"},"$preview":{"width":1680,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('opening');
+    s.k2 = on('booked-with-call');
+    s.k3 = show === 'all';
+    s.k4 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 1680 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme], oldNorthSlots: ['thu 3 · 18:30', 'fri 4 · 17:00'] };
+  }
+}
+</script>
+</body>
+</html>

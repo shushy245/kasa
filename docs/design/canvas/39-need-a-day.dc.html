@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 39 need a day, 48 hours on</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="39 need a day" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">39 · need a day, 48 hours on</span>
+<div data-screen-label="39 need a day" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 0 15px 40px">
+<dc-import name="FriendLineCard" line="you said you needed a day on vitruv, and it&#39;s been two. they&#39;re waiting on you. want it, or should i tell them you&#39;re out?" answer-a="want it" answer-b="tell them i&#39;m out" selected="none" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "$preview": {"width": 390, "height": 872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

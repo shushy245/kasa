@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 31 chat list</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="chat list" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">31 · chat list - kasa pinned on top, always · no unread counts</span>
+<div data-screen-label="31 chat list" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">chats</h1>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 12px">
+<div style="border-radius: 16px; overflow: hidden; display: flex">
+<dc-import name="ChatListRow" kind="friend" title="kasa" time="9:12" preview="this just opened near dizengoff - it's very you." slot-id="cl31-kasa" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+<div style="border: 1px solid {{c.hairline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="ChatListRow" kind="member" title="florentin · tomer &amp; rotem" time="10:02" preview="it's mutual - pick a time" slot-id="cl31-florentin" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<div style="height: 1px; background: {{c.hairline}}"></div>
+<dc-import name="ChatListRow" kind="member" title="old north · shira &amp; yuval" time="yesterday" preview="see you thursday at 18:30" slot-id="cl31-oldnorth" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="finder" active="chats" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

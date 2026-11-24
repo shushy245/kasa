@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · contact row</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px 12px 12px 14px; min-height: 72px; display: flex; align-items: center; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<image-slot id="{{ slotId }}" shape="circle" placeholder="" style="width: 44px; height: 44px; display: block; flex: none"></image-slot>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ fullName }}</span>
+<span dir="ltr" style="font-size: 13px; color: {{c.muted}}">{{ phone }}</span>
+</span>
+<span style="display: flex; gap: 6px; flex: none">
+<a href="{{ telHref }}" aria-label="{{ callLabel }}" style="font-size: 13px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; text-decoration: none">call</a>
+<a href="{{ waHref }}" aria-label="{{ waLabel }}" style="font-size: 13px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; text-decoration: none">whatsapp</a>
+</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"name":{"editor":"text","default":"shira levi"},"phone":{"editor":"text","default":"050-000-0000"},"slotId":{"editor":"text","default":"contact-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const fullName = this.props.fullName ?? this.props.name ?? 'shira levi';
+    const phone = this.props.phone ?? '050-000-0000';
+    const digits = String(phone).replace(/[^0-9+]/g, '');
+    const intl = digits.startsWith('+') ? digits.slice(1) : (digits.startsWith('0') ? '972' + digits.slice(1) : digits);
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      fullName, phone,
+      slotId: this.props.slotId ?? 'contact-face',
+      telHref: 'tel:' + digits,
+      waHref: 'https://wa.me/' + intl,
+      callLabel: 'call ' + fullName,
+      waLabel: 'whatsapp ' + fullName
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · settings row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<a href="{{ href }}" style="width: 100%; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 14px; min-height: 52px; display: flex; justify-content: space-between; align-items: center; text-decoration: none; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px">{{ label }}</span><sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: {{c.muted}}">{{ caption }}</span></sc-if></span>
+<span style="font-size: 15px; color: {{c.muted}}; display: flex; align-items: center; gap: 6px">{{ value }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ flip }}"><path d="M9 5 L16 12 L9 19"></path></svg></span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"language"},"value":{"editor":"text","default":"english"},"caption":{"editor":"text","default":""},"href":{"editor":"text","default":"#"},"rtl":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":52}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      label: this.props.label ?? 'language', value: this.props.value ?? 'english', href: this.props.href ?? '#',
+      caption: this.props.caption ?? '', hasCaption: (this.props.caption ?? '') !== '',
+      flip: this.props.rtl ? 'scaleX(-1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

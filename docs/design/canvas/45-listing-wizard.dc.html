@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 45 the listing wizard</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 2110px; height: 1900px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="step 1, photos" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">45 · step 1 - photos by room · full scroll</span>
+<div data-screen-label="45 step 1 photos" style="width: 390px; min-height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ s0 }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="TextField" label="address" value="vitruv st, florentin" placeholder="street and number" helper="i work out the walk to the beach myself, from the address." theme="{{ theme }}" hint-size="360px,110px"></dc-import>
+<dc-import name="PhotoSlot" room="living room" count="4" state="filled" theme="{{ theme }}" hint-size="360px,250px"></dc-import>
+<dc-import name="PhotoSlot" room="kitchen" count="3" state="filled" theme="{{ theme }}" hint-size="360px,250px"></dc-import>
+<dc-import name="PhotoSlot" room="room" count="5" state="filled" theme="{{ theme }}" hint-size="360px,250px"></dc-import>
+<dc-import name="PhotoSlot" room="shower" count="0" state="error" theme="{{ theme }}" hint-size="360px,280px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="next - rent &amp; bills" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="step 2, rent and bills" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">45 · step 2 - rent &amp; bills, one honest number</span>
+<div data-screen-label="45 step 2 rent and bills" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ s1 }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 13px; line-height: 1.35; color: {{c.muted}}">build it line by line - finders see one number, no surprises at the door.</p>
+<dc-import name="BreakdownBuilder" rows="{{ rentRows }}" theme="{{ theme }}" hint-size="360px,260px"></dc-import>
+<dc-import name="Button" variant="quiet" label="add a line" theme="{{ theme }}" hint-size="120px,44px"></dc-import>
+<p style="margin: 0; padding: 0 12px; font-size: 13px; line-height: 1.35; color: {{c.muted}}; text-align: center">this is the number on your listing. bills stay an estimate - marked as one.</p>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="next - attributes" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="step 3, attributes" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">45 · step 3 - attributes, dealbreakers all mandatory · full scroll</span>
+<div data-screen-label="45 step 3 attributes" style="width: 390px; min-height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ s2 }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; padding: 16px 15px; display: flex; flex-direction: column; gap: 20px">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: {{c.muted}}">checked in the video</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<dc-import name="Badge" kind="verified" size="small" label="balcony" theme="{{ theme }}" hint-size="80px,26px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="elevator" theme="{{ theme }}" hint-size="80px,26px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="furnished" theme="{{ theme }}" hint-size="90px,26px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="aircon" theme="{{ theme }}" hint-size="70px,26px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="laundry" theme="{{ theme }}" hint-size="80px,26px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="storage" theme="{{ theme }}" hint-size="80px,26px"></dc-import>
+</div>
+</div>
+
+<h2 style="margin: 0; padding-top: 8px; border-top: 1px solid {{c.hairline}}; font-weight: 500; font-size: 17px">the dealbreakers</h2>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">pets, and which</span>
+<dc-import name="OptionChips" mode="single" options="{{ pets }}" selected="{{ pick0 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">smoking, and where</span>
+<dc-import name="OptionChips" mode="single" options="{{ smoking }}" selected="{{ pick1 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">languages at home</span>
+<dc-import name="OptionChips" mode="multi" options="{{ languages }}" selected="{{ langPick }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">gender of the household</span>
+<dc-import name="OptionChips" mode="single" options="{{ gender }}" selected="{{ pick2 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">kosher kitchen</span>
+<dc-import name="OptionChips" mode="single" options="{{ kosher }}" selected="{{ pick1 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">step-free access</span>
+<dc-import name="OptionChips" mode="single" options="{{ stepFree }}" selected="{{ pick0 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">kitchen allergens</span>
+<dc-import name="OptionChips" mode="multi" options="{{ allergens }}" selected="{{ allergenPick }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">the protected space</span>
+<dc-import name="OptionChips" mode="single" options="{{ shelter }}" selected="{{ pick1 }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">what the landlord asks of a new tenant</span>
+<dc-import name="OptionChips" mode="single" options="{{ landlord }}" selected="{{ pick4 }}" theme="{{ theme }}" hint-size="420px,168px"></dc-import>
+<dc-import name="WhyChip" open="{{ true }}" answer="a lot of the people looking are new here and have no israeli guarantor. i need to know if your landlord will want one." theme="{{ theme }}" hint-size="320px,130px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="no rush. the listing waits for that one answer, the link keeps sorting." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="next - capacity" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="step 4, capacity" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">45 · step 4 - capacity, 2 rooms open</span>
+<div data-screen-label="45 step 4 capacity" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ s3 }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">rooms open</span>
+<dc-import name="OptionChips" mode="single" options="{{ rooms }}" selected="{{ pick1 }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">for two rooms</span>
+<dc-import name="OptionChips" mode="single" options="{{ pairing }}" selected="{{ pick0 }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="next - viewings" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="step 5, viewings" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">45 · step 5 - viewings, weekday evenings</span>
+<div data-screen-label="45 step 5 viewings" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ s4 }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">viewing slots</span>
+<dc-import name="OptionChips" mode="multi" options="{{ slots }}" selected="{{ slotPick }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="go live" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2110,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme],
+      s0: 0, s1: 1, s2: 2, s3: 3, s4: 4,
+      pick0: [0], pick1: [1], pick2: [2], pick4: [4],
+      rentRows: [
+        { label: 'rent', value: '₪2,950' }, { label: 'arnona', value: '₪180' },
+        { label: 'building', value: '₪70' }, { label: 'bills, roughly', value: '~₪200' }
+      ],
+      pets: ['no pets', 'a cat', 'a dog', 'something else'],
+      smoking: ['nobody smokes', 'balcony only', 'inside too'],
+      languages: ['hebrew', 'english', 'russian', 'french', 'other'],
+      langPick: [0, 1],
+      gender: ['all women', 'all men', 'mixed'],
+      kosher: ['kosher', 'not kosher'],
+      stepFree: ['step-free from the street', 'there are stairs'],
+      allergens: ['peanuts', 'tree nuts', 'sesame', 'fish or shellfish', 'none of these'],
+      allergenPick: [2],
+      shelter: ['mamad in the flat', 'protected space on the floor', 'shelter in the building', 'none'],
+      landlord: ['guarantors', 'a promissory note', 'a deposit or bank guarantee', 'nothing extra', "i'll ask the landlord"],
+      rooms: ['1', '2', '3'],
+      pairing: ['together or separately - either is fine', 'prefer a pair', 'one at a time'],
+      slots: ['mon · 19:00', 'tue · 19:30', 'wed · 19:00', 'thu · 18:30'],
+      slotPick: [0, 1, 2]
+    };
+  }
+}
+</script>
+</body>
+</html>

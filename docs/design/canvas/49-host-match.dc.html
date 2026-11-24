@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 49 host match</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="default, dana" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · default - dana · no markers</span>
+<div data-screen-label="49 default dana" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HostCandidateCard" person="dana" intro="hi! i'm dana. i cook a lot and i'm out most days. your balcony looks like my kind of place." why-fits="cooks most nights, like tomer · out most days, quiet evenings in" worth-knowing="she'd like a fellow oleh in the flat, and there isn't one" remote-request="{{ false }}" link-applicant="{{ false }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-dana" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+<p style="margin: 0; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">a pass is quiet - she hears "they went with someone else for the room - happens to everyone."</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="default, daniel" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · default - daniel · link applicant + allergy question</span>
+<div data-screen-label="49 default daniel" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HostCandidateCard" person="daniel" intro="" why-fits="quiet weeknights, early mornings · ₪3,400 all-in sits inside his range" worth-knowing="he can move in a week after the room's free, not on the day" remote-request="{{ false }}" link-applicant="{{ true }}" allergy-question="{{ true }}" finishing-profile="{{ false }}" slot-id="hm49-daniel" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="default, lena, a stayer's pass visible" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · default - lena · remote request · a stayer's pass visible</span>
+<div data-screen-label="49 default lena" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; padding: 0 4px; font-size: 13px; color: {{c.muted}}">rotem passed on this one</p>
+<dc-import name="HostCandidateCard" person="lena" intro="landing 20 january. i cook for whoever's around." why-fits="speaks english and russian, like the flat · cooks a lot" worth-knowing="still abroad, so she'd see it by video first" remote-request="{{ true }}" link-applicant="{{ false }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-lena" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="invited, a link applicant" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · invited - a link applicant</span>
+<div data-screen-label="49 invited link applicant" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="invited. daniel's finishing their profile. the chat opens the second they're done." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k5 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="a stayer's pass ends an invite" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · a stayer's pass ends an invite, before booking</span>
+<div data-screen-label="49 stayer pass ends invite" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="rotem passed on daniel, so i've let him know. nothing was booked yet." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","dana"],"default":"all"},"$preview":{"width":2110,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('dana');
+    s.k2 = show === 'all';
+    s.k3 = show === 'all';
+    s.k4 = show === 'all';
+    s.k5 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 2110 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · reveal actions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 340px; display: flex; gap: 8px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<button type="button" onClick="{{ onPass }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 14px 8px; min-height: 52px; cursor: pointer">{{ passLabel }}</button>
+<button type="button" onClick="{{ onInterested }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 8px; min-height: 52px; cursor: pointer; box-shadow: 0 4px 14px {{c.btnShadow}}">{{ interestedLabel }}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"passLabel":{"editor":"text","default":"pass"},"interestedLabel":{"editor":"text","default":"interested"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPass":{"editor":null},"onInterested":{"editor":null},"$preview":{"width":340,"height":52}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0', btnShadow: 'rgba(138,131,120,0.22)' },
+      dark: { raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0', btnShadow: 'rgba(0,0,0,0.28)' }
+    };
+    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], onPass: this.props.onPass ?? (() => {}), onInterested: this.props.onInterested ?? (() => {}), passLabel: this.props.passLabel ?? 'pass', interestedLabel: this.props.interestedLabel ?? 'interested' };
+  }
+}
+</script>
+</body>
+</html>

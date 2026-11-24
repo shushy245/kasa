@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · toggle</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<button type="button" role="switch" aria-checked="{{ checked }}" onClick="{{ flip }}" style="width: 360px; box-sizing: border-box; min-height: 44px; padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: none; border: none; cursor: pointer; text-align: start; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 15px; line-height: 1.35">{{ label }}</span>
+<sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; line-height: 1.35; color: {{c.muted}}">{{ caption }}</span>
+</sc-if>
+</span>
+<span aria-hidden="true" style="{{ track }}">
+<span style="{{ knob }}"></span>
+</span>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"pings on whatsapp"},"caption":{"editor":"text","default":"only about your room. stop any time."},"on":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onChange":{"editor":null},"$preview":{"width":360,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0', knobOff: '#ffffff' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0', knobOff: '#9c968a' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const propOn = this.props.on === undefined ? true : (this.props.on !== false && this.props.on !== 'false');
+    const on = (this.state && this.state.on !== undefined) ? this.state.on : propOn;
+    const caption = this.props.caption ?? 'only about your room. stop any time.';
+    const ease = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const track = `flex: none; position: relative; width: 44px; height: 26px; box-sizing: border-box; border-radius: 13px; transition: background 480ms ${ease}, border-color 480ms ${ease};` +
+      (on ? ` background: ${c.accent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; border: 1px solid ${c.hairline};`);
+    const knob = `position: absolute; top: 2px; width: 20px; height: 20px; border-radius: 10px; transition: inset-inline-start 480ms ${ease};` +
+      (on ? ` inset-inline-start: 20px; background: ${c.onAccent};` : ` inset-inline-start: 2px; background: ${c.knobOff}; box-shadow: 0 0 0 1px ${c.hairline};`);
+    return {
+      c, track, knob,
+      label: this.props.label ?? 'pings on whatsapp',
+      caption, hasCaption: !!caption,
+      checked: on ? 'true' : 'false',
+      flip: () => { this.setState({ on: !on }); if (this.props.onChange) this.props.onChange(!on); }
+    };
+  }
+}
+</script>
+</body>
+</html>

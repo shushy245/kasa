@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · breakdown builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 6px 14px; display: flex; flex-direction: column">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 0; min-height: 22px; border-top: {{ r.rule }}; font-size: 15px"><span>{{ r.label }}</span><span style="font-weight: 500">{{ r.value }}</span></div>
+</sc-for>
+</div>
+<div style="background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 15px">all-in, per month</span>
+<span style="font-weight: 500; font-size: 28px">₪3,400</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"rows":{"editor":null,"tsType":"{label:string,value:string}[]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":260}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const rows = (this.props.rows ?? [
+      { label: 'rent', value: '₪2,950' }, { label: 'arnona', value: '₪180' },
+      { label: 'building fee', value: '₪70' }, { label: 'bills, roughly', value: '~₪200' }
+    ]).map((r, i) => ({ ...r, rule: i === 0 ? 'none' : `1px solid ${c.hairline}` }));
+    return { c, rows };
+  }
+}
+</script>
+</body>
+</html>

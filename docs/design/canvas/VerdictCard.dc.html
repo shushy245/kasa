@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · verdict card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 170px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<image-slot id="{{ slotId }}" shape="circle" placeholder="face" style="width: 56px; height: 56px; display: block"></image-slot>
+<span style="font-size: 15px; font-weight: 500">{{ name }}</span>
+<span style="font-size: 12px; color: {{c.muted}}">viewed thursday</span>
+<span style="{{ answerStyle }}"><sc-if value="{{ wants }}" hint-placeholder-val="{{ true }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.positive}}; flex: none"></span></sc-if>{{ answer }}</span>
+<button type="button" onClick="{{ onInvite }}" style="width: 100%; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 10px 6px; min-height: 44px; cursor: pointer">invite them in</button>
+<button type="button" onClick="{{ onOther }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 12px; background: none; color: {{c.muted}}; border: none; padding: 2px 6px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">went another way</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"answer":{"editor":"enum","options":["wants it","needs a day","hasn&#39;t answered yet"],"default":"wants it"},"name":{"editor":"text","default":"dana"},"person":{"editor":null},"slotId":{"editor":"text","default":"verdict-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onInvite":{"editor":null},"onOther":{"editor":null},"$preview":{"width":170,"height":250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const answer = this.props.answer ?? 'wants it';
+    const wants = answer === 'wants it';
+    const answerStyle = `display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border: 1px solid ${c.hairline}; border-radius: 12px; padding: 5px 10px; ` + (wants ? `color: ${c.positive}; font-weight: 500;` : `color: ${c.muted};`);
+    return {
+      c, answer, wants, answerStyle, name: this.props.person ?? this.props.name ?? 'dana', slotId: this.props.slotId ?? 'verdict-face',
+      onInvite: this.props.onInvite ?? (() => {}), onOther: this.props.onOther ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

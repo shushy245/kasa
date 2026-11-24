@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 24 the intro composer</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 872px; display: flex; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="the intro composer" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">24 · the intro composer - "i'm interested" opens it</span>
+<div data-screen-label="24 intro composer" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div aria-hidden="true" style="flex: 1; overflow: hidden; padding: 12px 20px; opacity: 0.5; display: flex; flex-direction: column; gap: 10px">
+<span style="height: 150px; border-radius: 20px; background: {{c.surface}}; margin-bottom: 2px"></span>
+<span style="height: 16px; width: 60%; border-radius: 6px; background: {{c.surface}}"></span>
+<span style="height: 12px; width: 80%; border-radius: 6px; background: {{c.surface}}"></span>
+<span style="height: 12px; width: 70%; border-radius: 6px; background: {{c.surface}}"></span>
+</div>
+<span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(38,38,36,0.32)"></span>
+<div style="position: absolute; left: 15px; right: 15px; bottom: 20px; display: flex; justify-content: center">
+<dc-import name="IntroComposer" theme="{{ theme }}" hint-size="360px,420px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', surface: '#32302d', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

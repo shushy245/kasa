@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · derived distance row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" style="width: 340px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.positive}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{ flip }}"><circle cx="13" cy="4.5" r="1.8"></circle><path d="M10 21 L12 15 L15 17 V21"></path><path d="M8 11 L11 8 L14 9 L16 12"></path><path d="M11 8 L12 15"></path></svg>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 500">{{ place }}</span>
+<sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ true }}"><span style="font-size: 11px; color: {{c.muted}}">{{ caption }}</span></sc-if>
+</span>
+<span style="font-size: 15px; white-space: nowrap">{{ line }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"place":{"editor":"text","default":"the beach"},"minutes":{"editor":"int","min":1,"max":90,"default":12},"value":{"editor":"text","default":""},"caption":{"editor":"text","default":"i measured it"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":340,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', positive: '#7a8450', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', positive: '#8c9663', hairline: '#454138' }
+    };
+    const rtl = this.props.dir === 'rtl';
+    const minutes = this.props.minutes ?? 12;
+    const value = this.props.value ?? '';
+    const caption = this.props.caption ?? 'i measured it';
+    const line = value !== '' ? value : (rtl ? minutes + " דק' הליכה" : minutes + ' min walk');
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      place: this.props.place ?? 'the beach',
+      line, caption, hasCaption: caption !== '',
+      dir: rtl ? 'rtl' : 'ltr',
+      font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
+      flip: rtl ? 'scaleX(-1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · calendar cell</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<button type="button" onClick="{{ onPick }}" aria-current="{{ current }}" style="width: 44px; height: 52px; box-sizing: border-box; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-size: 13px; font-weight: {{ weight }}; color: {{c.text}}; background: {{c.raised}}; border: {{ ring }}; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; cursor: pointer">
+<span>{{ day }}</span>
+<span style="width: 4px; height: 4px; border-radius: 50%; background: {{ dot }}"></span>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"day":{"editor":"int","min":1,"max":31,"default":2},"today":{"editor":"boolean","default":false},"viewing":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPick":{"editor":null},"$preview":{"width":44,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', accent: '#e07a5f', positive: '#7a8450' },
+      dark: { raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const today = this.props.today ?? false;
+    const viewing = this.props.viewing ?? true;
+    return {
+      c, day: this.props.day ?? 2, current: today ? 'date' : 'false',
+      ring: today ? `1.5px solid ${c.accent}` : `1.5px solid ${c.raised}`, weight: today ? 500 : 440,
+      dot: viewing ? c.positive : 'transparent', onPick: this.props.onPick ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

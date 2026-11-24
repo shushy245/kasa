@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · pending-partner tag</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<span style="font-size: 11px; line-height: 1.35; color: {{c.muted}}">{{ text }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"text","default":"ships once the guarantee partner signs"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":24}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = { light: { muted: '#8a8378' }, dark: { muted: '#9c968a' } };
+    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], text: this.props.text ?? 'ships once the guarantee partner signs' };
+  }
+}
+</script>
+</body>
+</html>

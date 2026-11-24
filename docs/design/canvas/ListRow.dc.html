@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · list row</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; background: {{ rowBg }}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 10px 8px 10px 14px; min-height: 64px; display: flex; align-items: center; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 500; color: {{ titleColor }}">{{ title }}</span>
+<sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; color: {{c.muted}}">{{ caption }}</span>
+</sc-if>
+</span>
+<sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onAction }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.text}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; flex: none">{{ action }}</button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"old north · near basel square"},"caption":{"editor":"text","default":"passed on tuesday"},"action":{"editor":"text","default":"bring it back"},"muted":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onAction":{"editor":null},"$preview":{"width":360,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const muted = this.props.muted === true || this.props.muted === 'true';
+    const caption = this.props.caption ?? 'passed on tuesday';
+    const action = this.props.action ?? 'bring it back';
+    return {
+      c, caption, action,
+      title: this.props.title ?? 'old north · near basel square',
+      hasCaption: caption !== '', hasAction: action !== '',
+      rowBg: muted ? c.surface : c.raised,
+      titleColor: muted ? c.muted : c.text,
+      onAction: this.props.onAction ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

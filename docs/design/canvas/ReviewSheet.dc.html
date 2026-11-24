@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · review sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section aria-label="review" style="width: 390px; box-sizing: border-box; background: {{c.surface}}; border-radius: 24px 24px 0 0; padding: 12px 20px 24px; box-shadow: 0 -8px 28px {{c.sheetShadow}}; display: flex; flex-direction: column; gap: 16px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 36px; height: 4px; border-radius: 2px; background: {{c.muted}}; opacity: 0.4; align-self: center"></div>
+<sc-if value="{{ isFull }}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 0; font-weight: 480; font-size: 24px; line-height: 1.2">so - how was it?</h2>
+<sc-for list="{{ rows }}" as="row" hint-placeholder-count="3">
+<div role="group" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ row.chips }}" as="ch" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ ch.pressed }}" onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+</sc-for>
+<label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">anything else</span><input type="text" placeholder="anything else? (optional)" style="flex: 1; font-family: inherit; font-variation-settings: inherit; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 12px 14px; font-size: 15px; min-height: 48px; box-sizing: border-box"></label>
+</sc-if>
+<div style="border-top: 1px solid {{ verdictRule }}; padding-top: {{ verdictPad }}; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 480; font-size: 20px; line-height: 1.2">and the big question - you want it?</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ verdicts }}" as="v" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ v.pressed }}" onClick="{{ v.pick }}" style="{{ v.style }}">{{ v.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ isFull }}" hint-placeholder-val="{{ true }}">
+<div style="font-size: 11px; color: {{c.muted}}; text-align: center">stays between us - they never see this</div>
+</sc-if>
+<button type="button" onClick="{{ onLater }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center">later</button>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["finder","host"],"default":"finder"},"mode":{"editor":"enum","options":["full","verdict"],"default":"full"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onLater":{"editor":null},"onVerdict":{"editor":null},"$preview":{"width":390,"height":660}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0', sheetShadow: 'rgba(138,131,120,0.18)' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0', sheetShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const host = (this.props.role ?? 'finder') === 'host';
+    const st = this.state || {};
+    const picks = st.picks ?? [0, 1, -1];
+    const on = (sel) => ` background: ${sel ? c.accent : c.raised}; color: ${sel ? c.onAccent : c.text}; border: 1px solid ${sel ? c.accent : c.hairline};`;
+    const chipBase = 'font-family: inherit; font-variation-settings: inherit; font-size: 13px; border-radius: 12px; padding: 14px 16px; min-height: 44px; cursor: pointer;';
+    const sets = [
+      ['on time', 'a bit late', "didn't show"],
+      [host ? 'matched their profile' : 'matched the listing', 'small surprises', 'not as described'],
+      ['pleasant', 'fine', 'difficult']
+    ];
+    const rows = sets.map((labels, r) => ({
+      chips: labels.map((label, i) => ({
+        label, pressed: picks[r] === i ? 'true' : 'false', style: chipBase + on(picks[r] === i),
+        pick: () => { const n = picks.slice(); n[r] = i; this.setState({ picks: n }); }
+      }))
+    }));
+    const verdict = st.verdict ?? null;
+    const vBase = 'flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; border-radius: 12px; padding: 13px 8px; min-height: 48px; cursor: pointer;';
+    const verdicts = ["let's do it", 'keep looking', 'need a day'].map((label, i) => {
+      const sel = verdict === null ? i === 0 : verdict === i;
+      return {
+        label, pressed: verdict === i ? 'true' : 'false',
+        style: vBase + (sel ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+        pick: () => { this.setState({ verdict: i }); if (this.props.onVerdict) this.props.onVerdict(label); }
+      };
+    });
+    const full = (this.props.mode ?? 'full') !== 'verdict';
+    return { c, rows, verdicts, isFull: full, verdictRule: full ? c.hairline : 'transparent', verdictPad: full ? '16px' : '0px', onLater: this.props.onLater ?? (() => {}) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · avatar</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; width: {{px}}; height: {{px}}; border-radius: 9999px; box-shadow: 0 0 0 {{ring}} {{c.ground}}">
+<image-slot id="{{ slotId }}" shape="circle" placeholder="{{ placeholder }}" style="width: {{px}}; height: {{px}}; display: block"></image-slot>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["72","56","40","28"],"default":"56"},"ring":{"editor":"boolean","default":false},"slotId":{"editor":"text","default":"avatar"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":56,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = { light: { ground: '#f2e9dc' }, dark: { ground: '#32302d' } };
+    const size = String(this.props.size ?? '56');
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      px: size + 'px',
+      ring: this.props.ring ? '2px' : '0px',
+      slotId: this.props.slotId ?? 'avatar',
+      placeholder: size === '28' ? '' : 'face'
+    };
+  }
+}
+</script>
+</body>
+</html>

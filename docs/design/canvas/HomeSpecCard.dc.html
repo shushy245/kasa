@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · home-spec card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" style="width: 358px; background: {{c.surface}}; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px {{c.shadow}}; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="position: relative; height: 108px; background: linear-gradient(180deg, {{c.bg}}, {{c.surface}})">
+<svg aria-hidden="true" viewBox="0 0 358 108" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; display: block; transform: {{ flip }}">
+<circle cx="290" cy="32" r="26" fill="{{c.accent}}" opacity="0.25"></circle>
+<circle cx="290" cy="32" r="15" fill="{{c.accent}}" opacity="0.85"></circle>
+<circle cx="150" cy="88" r="52" fill="{{c.positive}}" opacity="0.10"></circle>
+<path d="M18 92 Q90 86 180 90 T342 88" stroke="{{c.positive}}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6"></path>
+<g transform="rotate(-1.5 160 70)">
+<rect x="120" y="50" width="82" height="42" rx="5" fill="{{c.raised}}" stroke="{{c.text}}" stroke-width="2.4"></rect>
+<path d="M112 52 L161 20 L210 52 Z" fill="{{c.accent}}" stroke="{{c.text}}" stroke-width="2.4" stroke-linejoin="round"></path>
+<path d="M150 92 L150 74 A9 9 0 0 1 168 74 L168 92 Z" fill="{{c.positive}}" opacity="0.9"></path>
+<circle cx="185" cy="66" r="7" fill="none" stroke="{{c.text}}" stroke-width="2.2"></circle>
+</g>
+<path d="M228 92 C226 82 233 80 231 70" stroke="{{c.positive}}" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+<path d="M231 70 C227 72 225 76 226 79" stroke="{{c.positive}}" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+<path d="M96 92 C98 84 92 82 95 74" stroke="{{c.positive}}" stroke-width="2.4" fill="none" stroke-linecap="round"></path>
+</svg>
+<span style="position: absolute; top: 10px; inset-inline-start: 12px; font-family: {{ labelFont }}; font-size: 11px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 5px 10px">{{ title }}</span>
+</div>
+<div style="padding: 12px 16px 14px; display: grid; grid-template-columns: 52px 1fr; gap: 7px 12px; align-items: center">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="4">
+<span style="font-family: {{ labelFont }}; font-size: 11px; color: {{c.muted}}">{{ r.label }}</span>
+<span style="display: flex">
+<sc-if value="{{ r.answered }}" hint-placeholder-val="{{ true }}"><span style="font-size: {{ r.size }}; font-weight: {{ r.weight }}">{{ r.value }}</span></sc-if>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 132px; height: 8px; border-radius: 4px; background: {{c.hairline}}"></span></sc-if>
+</span>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"city":{"editor":"text","default":"tel aviv"},"vibe":{"editor":"text","default":"beach person · someone&#39;s cooking, music on"},"budget":{"editor":"text","default":"₪3,000-4,000"},"people":{"editor":"text","default":""},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":358,"height":250}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const p = this.props;
+    const rtl = p.dir === 'rtl';
+    const val = (v, full, on) => {
+      if (v === true || v === 'true') return full;
+      if (v === false || v === 'false') return '';
+      if (v === undefined || v === null) return on ? full : '';
+      return String(v);
+    };
+    const labels = rtl ? ['עיר', 'וייב', 'תקציב', 'אנשים'] : ['city', 'vibe', 'budget', 'people'];
+    const rows = [
+      [labels[0], val(p.city, 'tel aviv', true), false],
+      [labels[1], val(p.vibe, "beach person · someone's cooking, music on", true), false],
+      [labels[2], val(p.budget, '₪3,000-4,000', true), true],
+      [labels[3], val(p.people, 'roommates · women only', false), false]
+    ].map(([label, value, big]) => ({ label, value, answered: value !== '', open: value === '', size: big ? '17px' : '13px', weight: big ? 500 : 440 }));
+    return {
+      c: P[p.theme === 'dark' ? 'dark' : 'light'], rows,
+      dir: rtl ? 'rtl' : 'ltr',
+      title: rtl ? 'הבית שלי' : 'the home-spec',
+      font: rtl ? "Fraunces, 'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
+      labelFont: rtl ? "'Frank Ruhl Libre', serif" : 'inherit',
+      flip: rtl ? 'scaleX(-1)' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

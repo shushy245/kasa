@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 5 the onboarding conversation</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 6840px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="beats 1-3" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · beats 1-3 - where are you right now?</span>
+<div data-screen-label="5 beats 1-3" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person" budget="" people="roommates" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="hey. let's find you home. first - which city?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="tel aviv" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="tel aviv or the tel aviv near the beach?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="beach person" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="roommates, or a place of your own?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="roommates" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="where are you right now?" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="OptionChips" options="{{ where }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="abroad branch" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · abroad branch - lena</span>
+<div data-screen-label="5 abroad branch" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="" budget="" people="roommates · just me" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="abroad" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="when do you land?" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="OptionChips" options="{{ land }}" selected="{{ first }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="how long is your temporary place?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" options="{{ stay }}" selected="{{ second }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the pair tap" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the pair tap</span>
+<div data-screen-label="5 pair tap" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person" budget="" people="roommates · just me" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="searching alone or with someone?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="with someone" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="pairs are coming. for now you each search solo and i'll flag flats with two open rooms." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the credential drop" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the credential drop</span>
+<div data-screen-label="5 credential drop" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="when do you need to be in?" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="this month" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="you said beach + people over quiet - i'd look at you in the old north or by gan meir before florentin. florentin's fun but you'd pay in sleep on thursdays. i'll mix a few areas." theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="act 3" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · act 3 - the real questions</span>
+<div data-screen-label="5 act 3" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="okay - now the real questions. i ask everything so i never waste your evening on the wrong flat. a few minutes of honesty, i handle the rest." theme="{{ theme }}" hint-size="360px,136px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="no wrong answers here - i'm not judging, i'm matching. lie to me and you get roommates you hate." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="a habit tap" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · a habit tap</span>
+<div data-screen-label="5 habit tap" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="your days, roughly:" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="studying + working" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="a roommate's dishes from last night are in the sink. you:" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="OptionChips" options="{{ dishes }}" selected="{{ second }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the language chain" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the language chain</span>
+<div data-screen-label="5 language chain" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="languages you speak well:" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="OptionChips" mode="multi" options="{{ langs }}" selected="{{ langsPicked }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="a whatsapp group in hebrew for the apartment - bills, plumber, drama. you:" theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+<dc-import name="OptionChips" options="{{ whatsapp }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the protected space" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the protected space</span>
+<div data-screen-label="5 protected space" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="a protected space at home:" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="OptionChips" options="{{ mamad }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,170px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="severe allergies" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · severe allergies - why-chip open</span>
+<div data-screen-label="5 severe allergies" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="anything you're seriously allergic to?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="WhyChip" open="{{ true }}" answer="if someone's allergic to something in the flat, i need to know before i send them over." theme="{{ theme }}" hint-size="320px,126px"></dc-import>
+<dc-import name="OptionChips" mode="multi" options="{{ allergies }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,180px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="severe allergies, something else" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · severe allergies - something else + the rejection</span>
+<div data-screen-label="5 severe allergies something else" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="OptionChips" mode="multi" options="{{ allergies }}" selected="{{ elsePicked }}" theme="{{ theme }}" hint-size="420px,180px"></dc-import>
+<dc-import name="TextField" label="something else" optional="{{ true }}" placeholder="one line" value="i don't like smokers" error="{{ true }}" theme="{{ theme }}" hint-size="360px,80px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="i can only use real allergies here." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the guarantee answer" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the guarantee answer</span>
+<div data-screen-label="5 guarantee answer" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="an israeli guarantor for the lease:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="WhyChip" open="{{ true }}" answer="most landlords want one from everyone on the lease. if you don't have one, i'll sort it through a digital guarantee instead." theme="{{ theme }}" hint-size="320px,144px"></dc-import>
+<dc-import name="PendingPartnerTag" theme="{{ theme }}" hint-size="300px,24px"></dc-import>
+<dc-import name="OptionChips" options="{{ guarantor }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="background, opt-in" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · background, opt-in</span>
+<div data-screen-label="5 background opt-in" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="where did you study?" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="WhyChip" open="{{ true }}" answer="if you share something with someone, i'll tell you. it never hides anyone from you." theme="{{ theme }}" hint-size="320px,126px"></dc-import>
+<dc-import name="TextField" label="where you studied" optional="{{ true }}" placeholder="a short answer" theme="{{ theme }}" hint-size="360px,80px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the read" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the read</span>
+<div data-screen-label="5 the read" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="TheRead" read="got it - beach mornings, a kitchen with people in it, french and english at home while your hebrew warms up. did i get you right?" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the read, not quite" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the read - not quite open</span>
+<div data-screen-label="5 the read not quite" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="TheRead" read="got it - beach mornings, a kitchen with people in it, french and english at home while your hebrew warms up. did i get you right?" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="not quite" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="then fix me. one line." theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="TextField" label="your fix" placeholder="one line" theme="{{ theme }}" hint-size="360px,80px"></dc-import>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="the true count" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the true count</span>
+<div data-screen-label="5 true count" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="that's me" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="i've got 14 places you'd like - 3 look really right." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the true count, thin" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">5 · the true count - thin variant</span>
+<div data-screen-label="5 true count thin" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HomeSpecCard" city="tel aviv" vibe="beach person · someone's cooking, music on" budget="₪3,000-4,000" people="roommates · just me · english · french · women only" theme="{{ theme }}" hint-size="358px,250px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="that's me" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="give me until tonight - i don't show junk." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":6840,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme], none: [], first: [0], second: [1],
+      where: ['in israel', 'abroad'],
+      land: ['20 january'],
+      stay: ['under 2 weeks', '2-4 weeks', 'longer'],
+      dishes: ["honestly don't notice", 'notice but whatever', 'it lowkey stresses me'],
+      langs: ['hebrew', 'english', 'russian', 'french', 'other'], langsPicked: [1, 3],
+      whatsapp: ['totally fine', 'i manage, slowly', 'honestly, prefer not'],
+      mamad: ['must have a mamad in the flat', 'a shelter close by is enough', "don't mind"],
+      allergies: ['cats', 'dogs', 'peanuts', 'tree nuts', 'sesame', 'fish or shellfish', 'something else', 'nothing'], elsePicked: [6],
+      guarantor: ['i have one', "i don't"]
+    };
+  }
+}
+</script>
+</body>
+</html>

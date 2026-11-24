@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · logo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div role="img" aria-label="kasa" style="display: inline-flex; align-items: center; gap: {{ s.gap }}; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 500; color: {{c.text}}">
+<span style="width: {{ s.mark }}; height: {{ s.mark }}; border-radius: 9999px; background: {{c.accent}}; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="{{ s.icon }}" height="{{ s.icon }}" viewBox="0 0 24 24" fill="none" stroke="{{c.onAccent}}" stroke-width="2" stroke-linejoin="round"><path d="M4 11 L12 4.5 L20 11 V19.5 H4 Z"></path></svg></span>
+<sc-if value="{{ wordmark }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="font-size: {{ s.word }}; line-height: 1">kasa</span>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["s","m","l"],"default":"m"},"wordmark":{"editor":"boolean","default":true},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":140,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { text: '#262624', accent: '#e07a5f', onAccent: '#fdf8f0' },
+      dark: { text: '#ede7dc', accent: '#e07a5f', onAccent: '#fdf8f0' }
+    };
+    const S = {
+      s: { mark: '28px', icon: 14, word: '15px', gap: '8px' },
+      m: { mark: '40px', icon: 20, word: '17px', gap: '10px' },
+      l: { mark: '64px', icon: 30, word: '24px', gap: '14px' }
+    };
+    const wm = this.props.wordmark;
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      s: S[this.props.size] ?? S.m,
+      wordmark: !(wm === false || wm === 'false')
+    };
+  }
+}
+</script>
+</body>
+</html>

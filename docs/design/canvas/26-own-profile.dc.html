@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 26 own profile</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 872px; display: flex; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="own profile, dana" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">26 · own profile - the read as prose · fit slices only</span>
+<div data-screen-label="26 own profile" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 15px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 14px">
+<dc-import name="Avatar" size="72" slotId="pf26-dana" theme="{{ theme }}" hint-size="72px,72px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-weight: 500; font-size: 24px; line-height: 1.2">dana</h1>
+<span style="font-size: 13px; color: {{c.muted}}">26 · member since july 2026</span>
+</div>
+</div>
+
+<dc-import name="TheRead" read="beach mornings, a kitchen with people in it, french and english at home while your hebrew warms up." theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+
+<section aria-label="how others see you" style="background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">how others see you</h2>
+<span style="font-size: 13px; line-height: 1.35; color: {{c.muted}}">this is roughly what a flat sees about you. no score, just the fit.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: {{c.positive}}; font-weight: 500">why you'd fit</span>
+<span style="font-size: 14px; line-height: 1.45">someone's cooking, music on - that's her apartment · french and english at home</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: {{c.muted}}; font-weight: 500">worth knowing</span>
+<span style="font-size: 14px; line-height: 1.45">her hebrew's still warming up</span>
+</div>
+</section>
+
+<nav aria-label="your account" style="display: flex; flex-direction: column; gap: 8px">
+<dc-import name="SettingsRow" label="anchors" value="" href="#" theme="{{ theme }}" hint-size="100%,52px"></dc-import>
+<dc-import name="SettingsRow" label="invites" value="3 left" href="#" theme="{{ theme }}" hint-size="100%,52px"></dc-import>
+<dc-import name="SettingsRow" label="start hosting" value="" href="#" theme="{{ theme }}" hint-size="100%,52px"></dc-import>
+<dc-import name="SettingsRow" label="passed this week" value="" href="#" theme="{{ theme }}" hint-size="100%,52px"></dc-import>
+<dc-import name="SettingsRow" label="settings" value="" href="#" theme="{{ theme }}" hint-size="100%,52px"></dc-import>
+</nav>
+</div>
+<dc-import name="TabBar" variant="finder" active="profile" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', raised: '#ffffff', text: '#262624', muted: '#8a8378', positive: '#7a8450', hairline: '#e5dccb' },
+      dark: { bg: '#262624', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', positive: '#8c9663', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · host candidate card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<article style="width: 340px; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<image-slot id="{{ slotId }}" shape="rect" placeholder="candid face" style="width: 100%; height: 120px; display: block"></image-slot>
+<div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 17px; font-weight: 500">{{ name }}</span>
+<sc-if value="{{ hasMarkers }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ markers }}" as="m" hint-placeholder-count="2">
+<span style="font-size: 11px; color: {{c.muted}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 5px 10px">{{ m.label }}</span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ hasIntro }}" hint-placeholder-val="{{ true }}">
+<div style="background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 10px 12px; font-weight: 480; font-size: 14px; line-height: 1.45">{{ intro }}</div>
+</sc-if>
+<sc-if value="{{ noIntro }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14px; line-height: 1.45; color: {{c.muted}}">no message. that's normal, i make it optional.</span>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: {{c.positive}}; font-weight: 500">why they fit</span>
+<span style="font-size: 14px; line-height: 1.45">{{ whyFits }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: {{c.muted}}; font-weight: 500">worth knowing</span>
+<span style="font-size: 14px; line-height: 1.45">{{ worthKnowing }}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{ onInvite }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 8px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 14px {{c.inviteShadow}}">invite to view</button>
+<button type="button" onClick="{{ onPass }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 14px 8px; min-height: 48px; cursor: pointer">pass</button>
+</div>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"name":{"editor":"text","default":"dana"},"person":{"editor":null},"intro":{"editor":"text","default":"the finder&#39;s intro message rides along, word for word"},"whyFits":{"editor":"text","default":"someone&#39;s cooking, music on - friday lunches are a ritual here · ₪3,900 all-in, inside your range"},"worthKnowing":{"editor":"text","default":"yuval&#39;s an early riser and you&#39;re a 23:00-kitchen person"},"remoteRequest":{"editor":"boolean","default":true,"section":"markers"},"linkApplicant":{"editor":"boolean","default":false,"section":"markers"},"allergyQuestion":{"editor":"boolean","default":true,"section":"markers"},"finishingProfile":{"editor":"boolean","default":false,"section":"markers"},"slotId":{"editor":"text","default":"candidate-photo"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onInvite":{"editor":null},"onPass":{"editor":null},"$preview":{"width":340,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0', inviteShadow: 'rgba(224,122,95,0.28)' },
+      dark: { bg: '#262624', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0', inviteShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const p = this.props;
+    const markers = [
+      [p.remoteRequest ?? true, 'remote request'],
+      [p.linkApplicant ?? false, 'link applicant'],
+      [p.allergyQuestion ?? true, 'severe latex allergy · ok at yours?'],
+      [p.finishingProfile ?? false, 'finishing their profile']
+    ].filter((m) => m[0]).map((m) => ({ label: m[1] }));
+    const intro = p.intro ?? "the finder's intro message rides along, word for word";
+    const hasIntro = String(intro).trim() !== '';
+    return {
+      c: P[p.theme === 'dark' ? 'dark' : 'light'], name: p.person ?? p.name ?? 'dana', slotId: p.slotId ?? 'candidate-photo',
+      markers, hasMarkers: markers.length > 0,
+      intro, hasIntro, noIntro: !hasIntro,
+      whyFits: p.whyFits ?? "someone's cooking, music on - friday lunches are a ritual here · ₪3,900 all-in, inside your range",
+      worthKnowing: p.worthKnowing ?? "yuval's an early riser and you're a 23:00-kitchen person",
+      onInvite: p.onInvite ?? (() => {}), onPass: p.onPass ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

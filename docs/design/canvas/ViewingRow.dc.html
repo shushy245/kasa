@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · viewing row</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 300px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="display: flex; flex-direction: column; align-items: center; flex: none; width: 40px; color: {{ dateColor }}"><span style="font-size: 11px; color: {{c.muted}}">{{ v.dow }}</span><span style="font-weight: 500; font-size: 22px; line-height: 1.1">{{ v.date }}</span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<sc-if value="{{ byKasa }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; color: {{c.positive}}">booked by kasa</span></sc-if>
+<span style="font-size: 15px; font-weight: 500; color: {{ titleColor }}">{{ v.title }}</span>
+<sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 1.35; color: {{c.muted}}">{{ sub }}</span></sc-if>
+</div>
+<sc-if value="{{ showFaces }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex: none">
+<image-slot id="{{ v.slotA }}" shape="circle" placeholder="" style="width: 26px; height: 26px; display: block; border: 2px solid {{c.raised}}; border-radius: 9999px"></image-slot>
+<image-slot id="{{ v.slotB }}" shape="circle" placeholder="" style="width: 26px; height: 26px; display: block; border: 2px solid {{c.raised}}; border-radius: 9999px; margin-inline-start: -8px"></image-slot>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"viewing":{"editor":"enum","options":["old north","florentin"],"default":"old north"},"past":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["upcoming","past","booked-by-kasa","didnt-happen","disputed"],"default":"upcoming"},"place":{"editor":"text","default":""},"when":{"editor":"text","default":""},"status":{"editor":"text","default":"address revealed"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', positive: '#7a8450', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', positive: '#8c9663', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const V = {
+      'old north': { dow: 'thu', date: '3', title: 'old north · near basel square', time: '18:30', key: 'oldnorth' },
+      'florentin': { dow: 'wed', date: '2', title: 'florentin · vitruv st', time: '19:00', key: 'florentin' }
+    };
+    const known = V[this.props.viewing ?? 'old north'] ?? V['old north'];
+    const place = this.props.place || '';
+    const when = this.props.when || '';
+    let base = known;
+    if (place) {
+      const hit = Object.keys(V).find((k) => place === k || place.startsWith(k + ' ') || V[k].title === place);
+      base = { ...(hit ? V[hit] : { key: place.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'place' }), title: hit && place === hit ? V[hit].title : place };
+    }
+    if (when) {
+      const [day, ...rest] = when.split(' · ');
+      const bits = day.trim().split(/\s+/);
+      base = { ...base, dow: bits[0] || base.dow, date: bits[1] || base.date, time: rest.join(' · ') };
+    }
+    const v = { ...base, slotA: 'viewing-' + base.key + '-a', slotB: 'viewing-' + base.key + '-b' };
+    const kind = this.props.kind ?? (this.props.past ? 'past' : 'upcoming');
+    const quiet = kind === 'past' || kind === 'didnt-happen' || kind === 'disputed';
+    const status = this.props.status ?? 'address revealed';
+    const sub = [v.time, status].filter((s) => s).join(' · ');
+    return {
+      c, v, sub, hasSub: sub !== '',
+      byKasa: kind === 'booked-by-kasa',
+      showFaces: kind !== 'didnt-happen',
+      dateColor: quiet ? c.muted : c.text,
+      titleColor: kind === 'didnt-happen' || kind === 'disputed' ? c.muted : c.text
+    };
+  }
+}
+</script>
+</body>
+</html>

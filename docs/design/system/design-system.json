@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-23T13:13:50Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-11-23T13:13:50Z",
+    "by": "Shalev",
+    "note": "first system from the brief: tokens, readme, cover",
+    "via": "chat"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "kasa",
+  "sections": {},
+  "title": "kasa"
+}

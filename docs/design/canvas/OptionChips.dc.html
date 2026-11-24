@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · option chips</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; max-width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<sc-for list="{{ items }}" as="item" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ item.pressed }}" onClick="{{ item.pick }}" style="{{ item.style }}">{{ item.label }}</button>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["single","multi"],"default":"single"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"options":{"editor":null,"tsType":"string[]"},"selected":{"editor":null,"tsType":"number[]"},"onChange":{"editor":null},"$preview":{"width":420,"height":110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const multi = (this.props.mode ?? 'single') === 'multi';
+    const opts = this.props.options ?? (multi
+      ? ['hebrew', 'english', 'russian', 'french', 'other']
+      : ["quiet, everyone's in their rooms", "someone's cooking, music on", 'empty, we all have lives']);
+    const sel = (this.state && this.state.sel) ?? this.props.selected ?? (multi ? [1, 3] : [1]);
+    const base = 'max-width: 100%; box-sizing: border-box; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 440; border-radius: 12px; padding: 13px 16px; min-height: 48px; cursor: pointer; transition: background 480ms cubic-bezier(0.22, 1, 0.36, 1), color 480ms cubic-bezier(0.22, 1, 0.36, 1);';
+    const items = opts.map((label, i) => {
+      const on = sel.includes(i);
+      return {
+        label, pressed: on ? 'true' : 'false',
+        style: base + (on ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+        pick: () => {
+          const next = multi ? (on ? sel.filter((x) => x !== i) : sel.concat([i])) : [i];
+          this.setState({ sel: next });
+          if (this.props.onChange) this.props.onChange(next);
+        }
+      };
+    });
+    return { c, items };
+  }
+}
+</script>
+</body>
+</html>

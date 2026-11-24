@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 33 the calendar</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 988px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="dana's viewings" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">33 · dana - one calendar, shared across the household</span>
+<div data-screen-label="33 calendar dana" style="width: 390px; height: 960px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="your viewings" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: {{c.surface}}; border-radius: 20px; padding: 12px 9px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500; text-align: center">december 2026</span>
+<div style="display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; justify-content: center; font-size: 11px; color: {{c.muted}}; text-align: center">
+<span>m</span><span>t</span><span>w</span><span>t</span><span>f</span><span>s</span><span>s</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; justify-content: center">
+<sc-for list="{{ danaDays }}" as="d" hint-placeholder-count="35">
+<sc-if value="{{ d.blank }}" hint-placeholder-val="{{ false }}"><span style="width: 44px; height: 52px"></span></sc-if>
+<sc-if value="{{ d.real }}" hint-placeholder-val="{{ true }}"><dc-import name="CalendarCell" day="{{ d.day }}" today="{{ d.today }}" viewing="{{ d.viewing }}" theme="{{ theme }}" hint-size="44px,52px"></dc-import></sc-if>
+</sc-for>
+</div>
+</div>
+<span style="font-size: 13px; color: {{c.muted}}">upcoming</span>
+<dc-import name="ViewingRow" viewing="florentin" past="{{ false }}" status="vitruv 12, 2nd floor · address revealed" theme="{{ theme }}" hint-size="300px,72px"></dc-import>
+<dc-import name="ViewingRow" viewing="old north" past="{{ false }}" theme="{{ theme }}" hint-size="300px,72px"></dc-import>
+<span style="font-size: 13px; color: {{c.muted}}">past</span>
+<dc-import name="ViewingRow" kind="didnt-happen" place="lev hair · off king george" when="thu 26 nov" status="didn't happen" theme="{{ theme }}" hint-size="300px,72px"></dc-import>
+<dc-import name="ViewingRow" kind="disputed" place="noga · jaffa border" when="sun 22 nov" status="you two remember it differently" theme="{{ theme }}" hint-size="300px,72px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="lena's viewings" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">33 · lena, abroad - a scout booked by kasa</span>
+<div data-screen-label="33 calendar lena" style="width: 390px; height: 960px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="your viewings" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: {{c.surface}}; border-radius: 20px; padding: 12px 9px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 500; text-align: center">december 2026</span>
+<div style="display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; justify-content: center; font-size: 11px; color: {{c.muted}}; text-align: center">
+<span>m</span><span>t</span><span>w</span><span>t</span><span>f</span><span>s</span><span>s</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, 44px); gap: 4px; justify-content: center">
+<sc-for list="{{ lenaDays }}" as="d" hint-placeholder-count="35">
+<sc-if value="{{ d.blank }}" hint-placeholder-val="{{ false }}"><span style="width: 44px; height: 52px"></span></sc-if>
+<sc-if value="{{ d.real }}" hint-placeholder-val="{{ true }}"><dc-import name="CalendarCell" day="{{ d.day }}" today="{{ d.today }}" viewing="{{ d.viewing }}" theme="{{ theme }}" hint-size="44px,52px"></dc-import></sc-if>
+</sc-for>
+</div>
+</div>
+<span style="font-size: 13px; color: {{c.muted}}">upcoming</span>
+<dc-import name="ViewingRow" kind="booked-by-kasa" place="old north" when="thu 10 · 18:00" status="a kasa scout's seeing it for lena. report the same evening." theme="{{ theme }}" hint-size="300px,96px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","dana"],"default":"all"},"$preview":{"width":820,"height":988}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('dana');
+    s.k2 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 820 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', surface: '#32302d', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    // december 2026 starts on a tuesday: one blank cell in a monday-first week
+    const month = (viewingDays) => {
+      const cells = [{ blank: true, real: false }];
+      for (let d = 1; d <= 31; d++) cells.push({ blank: false, real: true, day: d, today: d === 1, viewing: viewingDays.includes(d) });
+      while (cells.length % 7) cells.push({ blank: true, real: false });
+      return cells;
+    };
+    return { theme, c: P[theme], danaDays: month([2, 3]), lenaDays: month([10]) };
+  }
+}
+</script>
+</body>
+</html>

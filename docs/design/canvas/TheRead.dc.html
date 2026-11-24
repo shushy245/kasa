@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · the read</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section style="width: 360px; box-sizing: border-box; background: {{c.surface}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<span style="font-size: 11px; color: {{c.muted}}">the read</span>
+<p style="margin: 0; font-weight: 480; font-size: 17px; line-height: 1.35">{{ read }}</p>
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{ onYes }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 10px 8px; min-height: 44px; cursor: pointer">that's me</button>
+<button type="button" onClick="{{ onNo }}" style="flex: 1; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 10px 8px; min-height: 44px; cursor: pointer">not quite</button>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"read":{"editor":"text","default":"beach mornings, a kitchen with people in it, french and english at home while your hebrew warms up."},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onYes":{"editor":null},"onNo":{"editor":null},"$preview":{"width":360,"height":200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      read: this.props.read ?? 'beach mornings, a kitchen with people in it, french and english at home while your hebrew warms up.',
+      onYes: this.props.onYes ?? (() => {}), onNo: this.props.onNo ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

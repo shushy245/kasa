@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 51 host dashboard</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="default" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · default - status · pipeline · the tray</span>
+<div data-screen-label="51 default" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+<dc-import name="Badge" kind="verified" size="small" label="live in kasa · kasa verified" theme="{{ theme }}" hint-size="190px,26px"></dc-import>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting. 2 viewings this week.</p>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
+<span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
+<span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
+</div>
+<div style="display: flex; gap: 20px">
+<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="noam's view" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · noam's view - the leaver's line in the tray</span>
+<div data-screen-label="51 noam view" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+<dc-import name="Badge" kind="verified" size="small" label="live in kasa · kasa verified" theme="{{ theme }}" hint-size="190px,26px"></dc-import>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting. 2 viewings this week.</p>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
+<span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
+<span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
+</div>
+<dc-import name="ChatBubble" from="friend" text="this one's tomer and rotem's call. they'll be living with them." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<div style="display: flex; gap: 20px">
+<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="thin" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · thin - nobody waiting</span>
+<div data-screen-label="51 thin" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+<dc-import name="Badge" kind="verified" size="small" label="live in kasa · kasa verified" theme="{{ theme }}" hint-size="190px,26px"></dc-import>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="nobody waiting right now. that's the week, not the room. i'm still matching and i'd rather bring you three right people than thirty." theme="{{ theme }}" hint-size="360px,136px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="link live, listing not finished" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · link live, listing not finished</span>
+<div data-screen-label="51 link live listing unfinished" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
+<dc-import name="ListRow" title="your listing isn't in kasa's matching yet. finish the walkthrough to add it." caption="" action="" muted="{{ true }}" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
+<span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
+<span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
+</div>
+<div style="display: flex; gap: 20px">
+<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","tray"],"default":"all"},"$preview":{"width":1680,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('tray');
+    s.k2 = show === 'all';
+    s.k3 = show === 'all';
+    s.k4 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 1680 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

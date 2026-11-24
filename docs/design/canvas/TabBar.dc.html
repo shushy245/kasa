@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · tab bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<nav aria-label="tabs" dir="{{ dir }}" style="width: 390px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 20px; padding: 10px 20px 22px; display: flex; justify-content: space-around; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="3">
+<button type="button" aria-current="{{ tab.current }}" onClick="{{ tab.pick }}" style="font-family: inherit; font-variation-settings: inherit; background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; min-height: 48px; padding: 0; color: {{ tab.color }}">
+<sc-if value="{{ tab.isHome }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11 L12 4.5 L20 11 V19.5 H4 Z"></path></svg></sc-if>
+<sc-if value="{{ tab.isChats }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="5" width="16" height="12" rx="5"></rect><path d="M9 17 L8 21 L13 17"></path></svg></sc-if>
+<sc-if value="{{ tab.isHosting }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="6.5" y="4" width="11" height="16" rx="1.5"></rect><circle cx="14.5" cy="12" r="1" fill="currentColor" stroke="none"></circle></svg></sc-if>
+<sc-if value="{{ tab.isProfile }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20 C4.5 15.8 8 14 12 14 C16 14 19.5 15.8 19.5 20"></path></svg></sc-if>
+<span style="font-size: 11px; font-weight: {{ tab.weight }}">{{ tab.label }}</span>
+</button>
+</sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["finder","finder + hosting","host"],"default":"finder"},"active":{"editor":"enum","options":["home","chats","profile","hosting"],"default":"home"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onSelect":{"editor":null},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const v = this.props.variant ?? 'finder';
+    const keys = v === 'host' ? ['hosting', 'chats', 'profile'] : v === 'finder + hosting' ? ['home', 'chats', 'profile', 'hosting'] : ['home', 'chats', 'profile'];
+    let active = (this.state && this.state.active) ?? this.props.active ?? keys[0];
+    if (!keys.includes(active)) active = keys[0];
+    const rtl = this.props.dir === 'rtl';
+    const HE = { home: 'בית', chats: "צ'אטים", profile: 'פרופיל', hosting: 'אירוח' };
+    const tabs = keys.map((k) => ({
+      label: rtl ? HE[k] : k, isHome: k === 'home', isChats: k === 'chats', isHosting: k === 'hosting', isProfile: k === 'profile',
+      color: k === active ? c.accent : c.muted, weight: k === active ? 500 : 440, current: k === active ? 'page' : 'false',
+      pick: () => { this.setState({ active: k }); if (this.props.onSelect) this.props.onSelect(k); }
+    }));
+    return { c, tabs, dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif" };
+  }
+}
+</script>
+</body>
+</html>

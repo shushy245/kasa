@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · watched criteria</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 340px; box-sizing: border-box; background: {{c.surface}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="font-size: 13px; color: {{c.muted}}">here's what i'm watching for you</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.accent}}; flex: none"></span><span style="font-size: 15px">{{ it.text }}</span></div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"items":{"editor":null,"tsType":"string[]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":340,"height":130}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', text: '#262624', muted: '#8a8378', accent: '#e07a5f' },
+      dark: { surface: '#32302d', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f' }
+    };
+    const items = (this.props.items ?? ['beach mornings · the old north or gan meir', '₪3,000-4,000 all-in · roommates · women only']).map((text) => ({ text }));
+    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], items };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section aria-label="{{ title }}" style="width: 390px; box-sizing: border-box; background: {{c.surface}}; border-radius: 24px 24px 0 0; padding: 12px 20px 24px; box-shadow: 0 -8px 28px {{c.sheetShadow}}; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 36px; height: 4px; border-radius: 2px; background: {{c.muted}}; opacity: 0.4; align-self: center; margin-bottom: 4px"></div>
+<h2 style="margin: 0; font-size: 17px; line-height: 1.35; font-weight: 520">{{ title }}</h2>
+<div style="min-height: 160px; display: flex; flex-direction: column; gap: 12px; min-width: 0">{{ content }}</div>
+<sc-if value="{{ hasButton }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onPress }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 14px {{c.btnShadow}}">{{ button }}</button>
+</sc-if>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"what should we call you?"},"button":{"editor":"text","default":"save"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPress":{"editor":null},"children":{"editor":null},"$preview":{"width":390,"height":320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', text: '#262624', muted: '#8a8378', accent: '#e07a5f', onAccent: '#fdf8f0', sheetShadow: 'rgba(138,131,120,0.18)', btnShadow: 'rgba(138,131,120,0.22)' },
+      dark: { surface: '#32302d', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', onAccent: '#fdf8f0', sheetShadow: 'rgba(0,0,0,0.28)', btnShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const button = this.props.button ?? 'save';
+    const kids = this.props.children;
+    const content = kids == null || kids === false ? null : Array.isArray(kids) ? kids.filter((k) => k != null && k !== false) : [kids];
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      title: this.props.title ?? 'what should we call you?',
+      button, hasButton: button !== '',
+      onPress: this.props.onPress ?? (() => {}),
+      content: content && content.length ? content : null
+    };
+  }
+}
+</script>
+</body>
+</html>

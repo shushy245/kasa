@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 14b the pass toast</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<section aria-label="the pass toast over the reveal" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">14b · passed · over the reveal</span>
+<div data-screen-label="14b pass toast" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px; padding: 0 24px 40px">
+<p style="margin: 0; padding: 0 8px; font-weight: 480; font-size: 24px; line-height: 1.25; text-align: center">quiet mornings like yours, and 6 minutes from the beach you asked about.</p>
+<dc-import name="RevealCard" listing="lev hair" theme="{{ theme }}" hint-size="340px,220px"></dc-import>
+<dc-import name="RevealActions" theme="{{ theme }}" hint-size="340px,52px"></dc-import>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0">
+<dc-import name="PassToast" theme="{{ theme }}" hint-size="390px,92px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', text: '#262624', muted: '#8a8378', hairline: '#e5dccb', scrim: 'rgba(38,38,36,0.32)' },
+      dark: { bg: '#262624', surface: '#32302d', text: '#ede7dc', muted: '#9c968a', hairline: '#454138', scrim: 'rgba(0,0,0,0.5)' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

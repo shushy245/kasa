@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · household card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<article style="width: 360px; background: {{c.surface}}; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px {{c.shadow}}; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<image-slot id="household-photo" shape="rect" placeholder="florentin - warm light, plants, tile floors" style="width: 100%; height: 104px; display: block"></image-slot>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 500">florentin · vitruv st</span>
+<span style="font-size: 13px; color: {{c.muted}}">vitruv 12, 2nd floor · 3br</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="height: 56px; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ p.joined }}" hint-placeholder-val="{{ true }}"><image-slot id="{{ p.slot }}" shape="circle" placeholder="" style="width: 56px; height: 56px; display: block"></image-slot></sc-if>
+<sc-if value="{{ p.pending }}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 56px; height: 24px; border-radius: 9999px; background: {{c.hairline}}"></span></sc-if>
+</div>
+<span style="font-size: 13px; font-weight: 500">{{ p.name }}</span>
+<span style="font-size: 11px; color: {{c.muted}}">{{ p.role }}</span>
+</div>
+</sc-for>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+<div style="height: 56px; display: flex; align-items: center; justify-content: center"><span style="width: 52px; height: 52px; border-radius: 9999px; border: 2px dashed {{c.accent}}"></span></div>
+<span style="font-size: 13px; font-weight: 500">the open room</span>
+<span style="font-size: 11px; color: {{c.muted}}">{{ roomsLine }}</span>
+</div>
+</div>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stayers":{"editor":null,"default":["tomer","rotem"]},"leaver":{"editor":"text","default":"noam"},"roomsLine":{"editor":"text","default":"one room open"},"pendingStayer":{"editor":"enum","options":["none","tomer","rotem"],"default":"rotem"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":290}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { surface: '#32302d', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const pend = this.props.pendingStayer ?? 'rotem';
+    const stayers = this.props.stayers ?? ['tomer', 'rotem'];
+    const leaver = this.props.leaver ?? 'noam';
+    const list = stayers.map((n) => [n, 'staying']);
+    if (leaver) list.push([leaver, 'leaving']);
+    const people = list.map(([name, role]) => ({
+      name, role, slot: 'household-' + name, pending: name === pend, joined: name !== pend
+    }));
+    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], people, roomsLine: this.props.roomsLine ?? 'one room open' };
+  }
+}
+</script>
+</body>
+</html>

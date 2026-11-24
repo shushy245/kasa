@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · reveal card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" style="position: relative; width: 340px; height: 220px; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px {{c.shadow}}; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<sc-if value="{{ showPhoto }}" hint-placeholder-val="{{ true }}"><image-slot id="{{ slot }}" shape="rect" placeholder="{{ l.photo }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot></sc-if>
+<sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; background: {{c.surface}}"></div></sc-if>
+<span style="position: absolute; top: 11px; inset-inline-end: 11px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: {{c.accent}}; background: {{c.raised}}; border-radius: 12px; padding: 5px 9px"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{c.accent}}"></span>kasa verified</span>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 14px 12px; background: linear-gradient(to top, rgba(38,38,36,0.88), rgba(38,38,36,0.1) 72%, rgba(38,38,36,0)); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 500; color: #fdf8f0; line-height: 1.15">{{ title }}</span><span style="font-size: 11px; color: rgba(253,248,240,0.82)">{{ subtitle }}</span></div>
+<span style="font-weight: 500; font-size: 19px; color: #fdf8f0; white-space: nowrap">{{ l.price }}</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"listing":{"editor":"enum","options":["florentin","old north","lev hair","noga"],"default":"florentin"},"title":{"editor":"text","default":""},"subtitle":{"editor":"text","default":""},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"loading":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":340,"height":220}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', surface: '#f2e9dc', accent: '#e07a5f', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { raised: '#3b3833', surface: '#32302d', accent: '#e07a5f', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const L = {
+      'florentin': { title: 'florentin · vitruv st', sub: '1 room open · posted 3h ago', price: '₪3,400', photo: 'florentin - warm light, plants, tile floors', key: 'florentin' },
+      'old north': { title: 'old north · near basel square', sub: '2 rooms open', price: '₪3,900', photo: 'old north - balcony facing the street', key: 'oldnorth' },
+      'lev hair': { title: 'lev hair · off king george', sub: '1 room open', price: '₪4,200', photo: 'lev hair - renovated kitchen, city light', key: 'levhair' },
+      'noga': { title: 'noga · jaffa border', sub: '1 room open', price: '₪3,100', photo: 'noga - rooftop, sea breeze', key: 'noga' }
+    };
+    const l = L[this.props.listing ?? 'florentin'] ?? L['florentin'];
+    const rtl = this.props.dir === 'rtl';
+    const loading = !!this.props.loading;
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'], l, slot: 'reveal-' + l.key,
+      title: this.props.title || l.title, subtitle: this.props.subtitle || l.sub,
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
+      loading, showPhoto: !loading
+    };
+  }
+}
+</script>
+</body>
+</html>

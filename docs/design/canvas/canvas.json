@@ -1,0 +1,2350 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-23T13:18:30Z"
+ },
+ "title": "kasa mvp",
+ "launch": {
+  "view": "canvas",
+  "page": "components"
+ },
+ "pages": [
+  {
+   "id": "components",
+   "name": "components"
+  },
+  {
+   "id": "host-setup",
+   "name": "host setup"
+  },
+  {
+   "id": "listing-wizard",
+   "name": "listing wizard"
+  },
+  {
+   "id": "host-sorting",
+   "name": "host sorting"
+  },
+  {
+   "id": "entry",
+   "name": "entry"
+  },
+  {
+   "id": "finder-onboarding",
+   "name": "finder onboarding"
+  },
+  {
+   "id": "finding",
+   "name": "finding"
+  },
+  {
+   "id": "listing-profiles",
+   "name": "listing and profiles"
+  },
+  {
+   "id": "chat-booking",
+   "name": "chat and booking"
+  },
+  {
+   "id": "after-the-viewing",
+   "name": "after the viewing"
+  },
+  {
+   "id": "whatsapp-safety",
+   "name": "whatsapp and safety"
+  },
+  {
+   "id": "paired-panels",
+   "name": "the paired panels"
+  }
+ ],
+ "boards": {
+  "Button.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 220,
+   "h": 56,
+   "title": "button",
+   "page": "components"
+  },
+  "OptionChips.dc.html": {
+   "x": 300,
+   "y": 0,
+   "w": 420,
+   "h": 110,
+   "title": "option chips",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Badge.dc.html": {
+   "x": 800,
+   "y": 0,
+   "w": 300,
+   "h": 40,
+   "title": "verified badge · true-fact chip",
+   "page": "components"
+  },
+  "StateChip.dc.html": {
+   "x": 1180,
+   "y": 0,
+   "w": 260,
+   "h": 40,
+   "title": "state chip",
+   "page": "components"
+  },
+  "WhyChip.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 320,
+   "h": 110,
+   "title": "why-chip",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Avatar.dc.html": {
+   "x": 1920,
+   "y": 0,
+   "w": 56,
+   "h": 56,
+   "title": "avatar",
+   "page": "components"
+  },
+  "TabBar.dc.html": {
+   "x": 2056,
+   "y": 0,
+   "w": 390,
+   "h": 84,
+   "title": "tab bar",
+   "page": "components",
+   "is_interactive": true
+  },
+  "Toggle.dc.html": {
+   "x": 2526,
+   "y": 0,
+   "w": 360,
+   "h": 64,
+   "title": "toggle",
+   "page": "components",
+   "is_interactive": true
+  },
+  "CodeInput.dc.html": {
+   "x": 2966,
+   "y": 0,
+   "w": 360,
+   "h": 110,
+   "title": "code input",
+   "page": "components",
+   "is_interactive": true
+  },
+  "ChatBubble.dc.html": {
+   "x": 0,
+   "y": 470,
+   "w": 360,
+   "h": 64,
+   "title": "chat bubble",
+   "page": "components"
+  },
+  "FriendLineCard.dc.html": {
+   "x": 440,
+   "y": 470,
+   "w": 360,
+   "h": 160,
+   "title": "friend line card",
+   "page": "components",
+   "is_interactive": true
+  },
+  "InlineScheduling.dc.html": {
+   "x": 880,
+   "y": 470,
+   "w": 360,
+   "h": 240,
+   "title": "inline scheduling",
+   "page": "components",
+   "is_interactive": true
+  },
+  "IntroComposer.dc.html": {
+   "x": 1320,
+   "y": 470,
+   "w": 360,
+   "h": 420,
+   "title": "intro composer",
+   "page": "components"
+  },
+  "ChatListRow.dc.html": {
+   "x": 1760,
+   "y": 470,
+   "w": 360,
+   "h": 72,
+   "title": "chat list row",
+   "page": "components"
+  },
+  "NoticeCard.dc.html": {
+   "x": 2200,
+   "y": 470,
+   "w": 360,
+   "h": 280,
+   "title": "notice card",
+   "page": "components"
+  },
+  "WhatsappFrame.dc.html": {
+   "x": 2640,
+   "y": 470,
+   "w": 360,
+   "h": 380,
+   "title": "whatsapp message frame",
+   "page": "components"
+  },
+  "CallBar.dc.html": {
+   "x": 3080,
+   "y": 470,
+   "w": 390,
+   "h": 72,
+   "title": "call bar",
+   "page": "components"
+  },
+  "ListingCard.dc.html": {
+   "x": 0,
+   "y": 1250,
+   "w": 356,
+   "h": 340,
+   "title": "listing card",
+   "page": "components"
+  },
+  "ShortlistCard.dc.html": {
+   "x": 436,
+   "y": 1250,
+   "w": 356,
+   "h": 176,
+   "title": "shortlist card",
+   "page": "components"
+  },
+  "RevealCard.dc.html": {
+   "x": 872,
+   "y": 1250,
+   "w": 340,
+   "h": 220,
+   "title": "reveal card",
+   "page": "components"
+  },
+  "RevealActions.dc.html": {
+   "x": 1292,
+   "y": 1250,
+   "w": 340,
+   "h": 52,
+   "title": "reveal actions",
+   "page": "components"
+  },
+  "ScoutReport.dc.html": {
+   "x": 1712,
+   "y": 1250,
+   "w": 360,
+   "h": 150,
+   "title": "scout report block",
+   "page": "components"
+  },
+  "RentBreakdown.dc.html": {
+   "x": 2152,
+   "y": 1250,
+   "w": 300,
+   "h": 230,
+   "title": "rent breakdown",
+   "page": "components"
+  },
+  "WatchedCriteria.dc.html": {
+   "x": 2532,
+   "y": 1250,
+   "w": 340,
+   "h": 130,
+   "title": "watched criteria",
+   "page": "components"
+  },
+  "DistanceRow.dc.html": {
+   "x": 2952,
+   "y": 1250,
+   "w": 340,
+   "h": 64,
+   "title": "derived distance row",
+   "page": "components"
+  },
+  "FactRow.dc.html": {
+   "x": 3372,
+   "y": 1250,
+   "w": 340,
+   "h": 56,
+   "title": "fact row",
+   "page": "components"
+  },
+  "PendingPartnerTag.dc.html": {
+   "x": 3792,
+   "y": 1250,
+   "w": 300,
+   "h": 24,
+   "title": "pending-partner tag",
+   "page": "components"
+  },
+  "HomeSpecCard.dc.html": {
+   "x": 4172,
+   "y": 1250,
+   "w": 358,
+   "h": 250,
+   "title": "home-spec card",
+   "page": "components"
+  },
+  "ReviewSheet.dc.html": {
+   "x": 0,
+   "y": 1950,
+   "w": 390,
+   "h": 660,
+   "title": "review sheet",
+   "page": "components",
+   "is_interactive": true
+  },
+  "SwapSheet.dc.html": {
+   "x": 470,
+   "y": 1950,
+   "w": 390,
+   "h": 440,
+   "title": "swap sheet",
+   "page": "components"
+  },
+  "ReportSheet.dc.html": {
+   "x": 940,
+   "y": 1950,
+   "w": 390,
+   "h": 360,
+   "title": "report sheet",
+   "page": "components",
+   "is_interactive": true
+  },
+  "PassToast.dc.html": {
+   "x": 1410,
+   "y": 1950,
+   "w": 390,
+   "h": 92,
+   "title": "pass toast",
+   "page": "components",
+   "is_interactive": true
+  },
+  "WizardStepper.dc.html": {
+   "x": 0,
+   "y": 2970,
+   "w": 360,
+   "h": 32,
+   "title": "wizard stepper",
+   "page": "components"
+  },
+  "BreakdownBuilder.dc.html": {
+   "x": 440,
+   "y": 2970,
+   "w": 360,
+   "h": 260,
+   "title": "breakdown builder",
+   "page": "components"
+  },
+  "RoomChecklist.dc.html": {
+   "x": 880,
+   "y": 2970,
+   "w": 360,
+   "h": 60,
+   "title": "recorder room checklist",
+   "page": "components"
+  },
+  "HostCandidateCard.dc.html": {
+   "x": 1320,
+   "y": 2970,
+   "w": 340,
+   "h": 560,
+   "title": "host candidate card",
+   "page": "components"
+  },
+  "VerdictCard.dc.html": {
+   "x": 1740,
+   "y": 2970,
+   "w": 170,
+   "h": 250,
+   "title": "verdict card",
+   "page": "components"
+  },
+  "CloseCard.dc.html": {
+   "x": 1990,
+   "y": 2970,
+   "w": 170,
+   "h": 180,
+   "title": "close card",
+   "page": "components"
+  },
+  "HouseholdCard.dc.html": {
+   "x": 2240,
+   "y": 2970,
+   "w": 360,
+   "h": 290,
+   "title": "household card",
+   "page": "components"
+  },
+  "LinkCard.dc.html": {
+   "x": 2680,
+   "y": 2970,
+   "w": 360,
+   "h": 150,
+   "title": "link card",
+   "page": "components",
+   "is_interactive": true
+  },
+  "StayerProgressRow.dc.html": {
+   "x": 3120,
+   "y": 2970,
+   "w": 360,
+   "h": 64,
+   "title": "stayer progress row",
+   "page": "components"
+  },
+  "TheRead.dc.html": {
+   "x": 0,
+   "y": 3890,
+   "w": 360,
+   "h": 200,
+   "title": "the read",
+   "page": "components"
+  },
+  "CalendarCell.dc.html": {
+   "x": 440,
+   "y": 3890,
+   "w": 44,
+   "h": 56,
+   "title": "calendar cell",
+   "page": "components"
+  },
+  "ViewingRow.dc.html": {
+   "x": 564,
+   "y": 3890,
+   "w": 300,
+   "h": 72,
+   "title": "viewing row",
+   "page": "components"
+  },
+  "SettingsRow.dc.html": {
+   "x": 944,
+   "y": 3890,
+   "w": 300,
+   "h": 52,
+   "title": "settings row",
+   "page": "components"
+  },
+  "MicroChrome.dc.html": {
+   "x": 1324,
+   "y": 3890,
+   "w": 390,
+   "h": 60,
+   "title": "screen micro-chrome",
+   "page": "components"
+  },
+  "RtlListingTabBar.dc.html": {
+   "x": 0,
+   "y": 4450,
+   "w": 390,
+   "h": 460,
+   "title": "rtl · listing card + tab bar",
+   "page": "components"
+  },
+  "6-poster-onboarding.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2540,
+   "h": 872,
+   "title": "6 · the poster's onboarding",
+   "page": "host-setup"
+  },
+  "6-poster-onboarding.dark.dc.html": {
+   "x": 2620,
+   "y": 0,
+   "w": 2540,
+   "h": 872,
+   "title": "6 · the poster's onboarding · dark",
+   "page": "host-setup"
+  },
+  "6b-leaver-path.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 1250,
+   "h": 872,
+   "title": "6b · the leaver's path",
+   "page": "host-setup"
+  },
+  "6b-leaver-path.dark.dc.html": {
+   "x": 1330,
+   "y": 1252,
+   "w": 1250,
+   "h": 872,
+   "title": "6b · the leaver's path · dark",
+   "page": "host-setup"
+  },
+  "6c-stayer-link.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 2540,
+   "h": 872,
+   "title": "6c · the stayer's link",
+   "page": "host-setup"
+  },
+  "6c-stayer-link.dark.dc.html": {
+   "x": 2620,
+   "y": 2504,
+   "w": 2540,
+   "h": 872,
+   "title": "6c · the stayer's link · dark",
+   "page": "host-setup"
+  },
+  "43-household-setup.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "43 · household setup",
+   "page": "host-setup"
+  },
+  "43-household-setup.dark.dc.html": {
+   "x": 470,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "43 · household setup · dark",
+   "page": "host-setup"
+  },
+  "48b-host-link.dc.html": {
+   "x": 0,
+   "y": 5008,
+   "w": 1250,
+   "h": 872,
+   "title": "48b · the host link",
+   "page": "host-setup"
+  },
+  "48b-host-link.dark.dc.html": {
+   "x": 1330,
+   "y": 5008,
+   "w": 1250,
+   "h": 872,
+   "title": "48b · the host link · dark",
+   "page": "host-setup"
+  },
+  "48b-host-link.he.dc.html": {
+   "x": 2660,
+   "y": 5008,
+   "w": 390,
+   "h": 872,
+   "title": "48b · live · hebrew rtl",
+   "page": "host-setup"
+  },
+  "48c-link-intake.dc.html": {
+   "x": 0,
+   "y": 6260,
+   "w": 2970,
+   "h": 872,
+   "title": "48c · the link intake, applicant side",
+   "page": "host-setup"
+  },
+  "48c-link-intake.dark.dc.html": {
+   "x": 3050,
+   "y": 6260,
+   "w": 2970,
+   "h": 872,
+   "title": "48c · the link intake, applicant side · dark",
+   "page": "host-setup"
+  },
+  "Logo.dc.html": {
+   "x": 3406,
+   "y": 0,
+   "w": 140,
+   "h": 64,
+   "title": "logo",
+   "page": "components"
+  },
+  "TextField.dc.html": {
+   "x": 3626,
+   "y": 0,
+   "w": 360,
+   "h": 110,
+   "title": "text field",
+   "page": "components"
+  },
+  "Sheet.dc.html": {
+   "x": 1880,
+   "y": 1950,
+   "w": 390,
+   "h": 320,
+   "title": "sheet",
+   "page": "components"
+  },
+  "ContactRow.dc.html": {
+   "x": 3560,
+   "y": 2970,
+   "w": 360,
+   "h": 72,
+   "title": "contact row",
+   "page": "components"
+  },
+  "PhotoSlot.dc.html": {
+   "x": 4000,
+   "y": 2970,
+   "w": 360,
+   "h": 280,
+   "title": "photo slot",
+   "page": "components"
+  },
+  "ListRow.dc.html": {
+   "x": 1794,
+   "y": 3890,
+   "w": 360,
+   "h": 64,
+   "title": "list row",
+   "page": "components"
+  },
+  "45-listing-wizard.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2110,
+   "h": 1900,
+   "title": "45 · the listing wizard",
+   "page": "listing-wizard"
+  },
+  "45-listing-wizard.dark.dc.html": {
+   "x": 2190,
+   "y": 0,
+   "w": 2110,
+   "h": 1900,
+   "title": "45 · the listing wizard · dark",
+   "page": "listing-wizard"
+  },
+  "45-listing-wizard.he.dc.html": {
+   "x": 4380,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "45 · step 3 · hebrew rtl",
+   "page": "listing-wizard"
+  },
+  "46-verification-failure.dc.html": {
+   "x": 0,
+   "y": 2280,
+   "w": 820,
+   "h": 872,
+   "title": "46 · verification failure",
+   "page": "listing-wizard"
+  },
+  "46-verification-failure.dark.dc.html": {
+   "x": 900,
+   "y": 2280,
+   "w": 820,
+   "h": 872,
+   "title": "46 · verification failure · dark",
+   "page": "listing-wizard"
+  },
+  "47-recorder.dc.html": {
+   "x": 0,
+   "y": 3532,
+   "w": 1250,
+   "h": 872,
+   "title": "47 · the recorder",
+   "page": "listing-wizard"
+  },
+  "47-recorder.dark.dc.html": {
+   "x": 1330,
+   "y": 3532,
+   "w": 1250,
+   "h": 872,
+   "title": "47 · the recorder · dark",
+   "page": "listing-wizard"
+  },
+  "48-kasa-matching.dc.html": {
+   "x": 0,
+   "y": 4784,
+   "w": 820,
+   "h": 872,
+   "title": "48 · the listing enters kasa's matching",
+   "page": "listing-wizard"
+  },
+  "48-kasa-matching.dark.dc.html": {
+   "x": 900,
+   "y": 4784,
+   "w": 820,
+   "h": 872,
+   "title": "48 · the listing enters kasa's matching · dark",
+   "page": "listing-wizard"
+  },
+  "49-host-match.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2110,
+   "h": 872,
+   "title": "49 · host match",
+   "page": "host-sorting"
+  },
+  "49-host-match.dark.dc.html": {
+   "x": 2190,
+   "y": 0,
+   "w": 2110,
+   "h": 872,
+   "title": "49 · host match · dark",
+   "page": "host-sorting"
+  },
+  "49b-preference-prompt.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "49b · the preference prompt",
+   "page": "host-sorting"
+  },
+  "49b-preference-prompt.dark.dc.html": {
+   "x": 470,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "49b · the preference prompt · dark",
+   "page": "host-sorting"
+  },
+  "50-host-pass.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 390,
+   "h": 872,
+   "title": "50 · host pass confirmation",
+   "page": "host-sorting"
+  },
+  "50-host-pass.dark.dc.html": {
+   "x": 470,
+   "y": 2504,
+   "w": 390,
+   "h": 872,
+   "title": "50 · host pass confirmation · dark",
+   "page": "host-sorting"
+  },
+  "51-host-dashboard.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 1680,
+   "h": 872,
+   "title": "51 · host dashboard",
+   "page": "host-sorting"
+  },
+  "51-host-dashboard.dark.dc.html": {
+   "x": 1760,
+   "y": 3756,
+   "w": 1680,
+   "h": 872,
+   "title": "51 · host dashboard · dark",
+   "page": "host-sorting"
+  },
+  "51-host-dashboard.he.dc.html": {
+   "x": 3520,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "51 · the tray · hebrew rtl",
+   "page": "host-sorting"
+  },
+  "52-review-gate.dc.html": {
+   "x": 0,
+   "y": 5008,
+   "w": 390,
+   "h": 872,
+   "title": "52 · the review gate",
+   "page": "host-sorting"
+  },
+  "52-review-gate.dark.dc.html": {
+   "x": 470,
+   "y": 5008,
+   "w": 390,
+   "h": 872,
+   "title": "52 · the review gate · dark",
+   "page": "host-sorting"
+  },
+  "53-host-review.dc.html": {
+   "x": 0,
+   "y": 6260,
+   "w": 820,
+   "h": 872,
+   "title": "53 · host review sheet",
+   "page": "host-sorting"
+  },
+  "53-host-review.dark.dc.html": {
+   "x": 900,
+   "y": 6260,
+   "w": 820,
+   "h": 872,
+   "title": "53 · host review sheet · dark",
+   "page": "host-sorting"
+  },
+  "54-slot-close.dc.html": {
+   "x": 0,
+   "y": 7512,
+   "w": 820,
+   "h": 872,
+   "title": "54 · per-slot close",
+   "page": "host-sorting"
+  },
+  "54-slot-close.dark.dc.html": {
+   "x": 900,
+   "y": 7512,
+   "w": 820,
+   "h": 872,
+   "title": "54 · per-slot close · dark",
+   "page": "host-sorting"
+  },
+  "55-post-close.dc.html": {
+   "x": 0,
+   "y": 8764,
+   "w": 820,
+   "h": 872,
+   "title": "55 · post-close",
+   "page": "host-sorting"
+  },
+  "55-post-close.dark.dc.html": {
+   "x": 900,
+   "y": 8764,
+   "w": 820,
+   "h": 872,
+   "title": "55 · post-close · dark",
+   "page": "host-sorting"
+  },
+  "1-welcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1680,
+   "h": 872,
+   "title": "1 · welcome / apply",
+   "page": "entry"
+  },
+  "1-welcome.dark.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 1680,
+   "h": 872,
+   "title": "1 · welcome / apply · dark",
+   "page": "entry"
+  },
+  "1-welcome.he.dc.html": {
+   "x": 3520,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "1 · welcome · hebrew rtl",
+   "page": "entry"
+  },
+  "2-application-pending.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 820,
+   "h": 872,
+   "title": "2 · application pending",
+   "page": "entry"
+  },
+  "2-application-pending.dark.dc.html": {
+   "x": 900,
+   "y": 1252,
+   "w": 820,
+   "h": 872,
+   "title": "2 · application pending · dark",
+   "page": "entry"
+  },
+  "2b-honest-decline.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 820,
+   "h": 872,
+   "title": "2b · the honest decline",
+   "page": "entry"
+  },
+  "2b-honest-decline.dark.dc.html": {
+   "x": 900,
+   "y": 2504,
+   "w": 820,
+   "h": 872,
+   "title": "2b · the honest decline · dark",
+   "page": "entry"
+  },
+  "4-invites.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 1250,
+   "h": 872,
+   "title": "4 · invites",
+   "page": "entry"
+  },
+  "4-invites.dark.dc.html": {
+   "x": 1330,
+   "y": 3756,
+   "w": 1250,
+   "h": 872,
+   "title": "4 · invites · dark",
+   "page": "entry"
+  },
+  "10-acceptance.dc.html": {
+   "x": 0,
+   "y": 5008,
+   "w": 390,
+   "h": 872,
+   "title": "10 · acceptance",
+   "page": "entry"
+  },
+  "10-acceptance.dark.dc.html": {
+   "x": 470,
+   "y": 5008,
+   "w": 390,
+   "h": 872,
+   "title": "10 · acceptance · dark",
+   "page": "entry"
+  },
+  "5-onboarding-conversation.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 6840,
+   "h": 872,
+   "title": "5 · the onboarding conversation",
+   "page": "finder-onboarding"
+  },
+  "5-onboarding-conversation.dark.dc.html": {
+   "x": 6920,
+   "y": 0,
+   "w": 6840,
+   "h": 872,
+   "title": "5 · the onboarding conversation · dark",
+   "page": "finder-onboarding"
+  },
+  "5-onboarding-conversation.he.dc.html": {
+   "x": 13840,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "5 · act 3 · hebrew rtl",
+   "page": "finder-onboarding"
+  },
+  "8-the-door.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 820,
+   "h": 872,
+   "title": "8 · the door, the free welcome",
+   "page": "finder-onboarding"
+  },
+  "8-the-door.dark.dc.html": {
+   "x": 900,
+   "y": 1252,
+   "w": 820,
+   "h": 872,
+   "title": "8 · the door, the free welcome · dark",
+   "page": "finder-onboarding"
+  },
+  "8c-abroad-parking.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "8c · the abroad parking line",
+   "page": "finder-onboarding"
+  },
+  "8c-abroad-parking.dark.dc.html": {
+   "x": 1330,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "8c · the abroad parking line · dark",
+   "page": "finder-onboarding"
+  },
+  "14-reveal.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1250,
+   "h": 872,
+   "title": "14 · the reveal",
+   "page": "finding"
+  },
+  "14-reveal.dark.dc.html": {
+   "x": 1330,
+   "y": 0,
+   "w": 1250,
+   "h": 872,
+   "title": "14 · the reveal · dark",
+   "page": "finding"
+  },
+  "14-reveal.he.dc.html": {
+   "x": 2660,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "14 · default · hebrew rtl",
+   "page": "finding"
+  },
+  "14b-pass-toast.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "14b · the pass toast",
+   "page": "finding"
+  },
+  "14b-pass-toast.dark.dc.html": {
+   "x": 470,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "14b · the pass toast · dark",
+   "page": "finding"
+  },
+  "15b-cluster-ask.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 820,
+   "h": 872,
+   "title": "15b · the cluster ask",
+   "page": "finding"
+  },
+  "15b-cluster-ask.dark.dc.html": {
+   "x": 900,
+   "y": 2504,
+   "w": 820,
+   "h": 872,
+   "title": "15b · the cluster ask · dark",
+   "page": "finding"
+  },
+  "16-swap-prompt.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "16 · the swap prompt",
+   "page": "finding"
+  },
+  "16-swap-prompt.dark.dc.html": {
+   "x": 470,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "16 · the swap prompt · dark",
+   "page": "finding"
+  },
+  "17-first-session.dc.html": {
+   "x": 0,
+   "y": 5008,
+   "w": 820,
+   "h": 872,
+   "title": "17 · the first session",
+   "page": "finding"
+  },
+  "17-first-session.dark.dc.html": {
+   "x": 900,
+   "y": 5008,
+   "w": 820,
+   "h": 872,
+   "title": "17 · the first session · dark",
+   "page": "finding"
+  },
+  "18-shortlist.dc.html": {
+   "x": 0,
+   "y": 6260,
+   "w": 1680,
+   "h": 872,
+   "title": "18 · the shortlist",
+   "page": "finding"
+  },
+  "18-shortlist.dark.dc.html": {
+   "x": 1760,
+   "y": 6260,
+   "w": 1680,
+   "h": 872,
+   "title": "18 · the shortlist · dark",
+   "page": "finding"
+  },
+  "19-empty-state.dc.html": {
+   "x": 0,
+   "y": 7512,
+   "w": 390,
+   "h": 872,
+   "title": "19 · the empty state",
+   "page": "finding"
+  },
+  "19-empty-state.dark.dc.html": {
+   "x": 470,
+   "y": 7512,
+   "w": 390,
+   "h": 872,
+   "title": "19 · the empty state · dark",
+   "page": "finding"
+  },
+  "22-anchors.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1250,
+   "h": 872,
+   "title": "22 · anchors",
+   "page": "listing-profiles"
+  },
+  "22-anchors.dark.dc.html": {
+   "x": 1330,
+   "y": 0,
+   "w": 1250,
+   "h": 872,
+   "title": "22 · anchors · dark",
+   "page": "listing-profiles"
+  },
+  "23-listing-detail.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 390,
+   "h": 2860,
+   "title": "23 · listing detail",
+   "page": "listing-profiles"
+  },
+  "23-listing-detail.dark.dc.html": {
+   "x": 470,
+   "y": 1252,
+   "w": 390,
+   "h": 2860,
+   "title": "23 · listing detail · dark",
+   "page": "listing-profiles"
+  },
+  "23-listing-detail.he.dc.html": {
+   "x": 940,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "23 · how far, really · hebrew rtl",
+   "page": "listing-profiles"
+  },
+  "24-intro-composer.dc.html": {
+   "x": 0,
+   "y": 4492,
+   "w": 390,
+   "h": 872,
+   "title": "24 · the intro composer",
+   "page": "listing-profiles"
+  },
+  "24-intro-composer.dark.dc.html": {
+   "x": 470,
+   "y": 4492,
+   "w": 390,
+   "h": 872,
+   "title": "24 · the intro composer · dark",
+   "page": "listing-profiles"
+  },
+  "25-scout-report.dc.html": {
+   "x": 0,
+   "y": 5744,
+   "w": 390,
+   "h": 1180,
+   "title": "25 · the scout report",
+   "page": "listing-profiles"
+  },
+  "25-scout-report.dark.dc.html": {
+   "x": 470,
+   "y": 5744,
+   "w": 390,
+   "h": 1180,
+   "title": "25 · the scout report · dark",
+   "page": "listing-profiles"
+  },
+  "26-own-profile.dc.html": {
+   "x": 0,
+   "y": 7304,
+   "w": 390,
+   "h": 872,
+   "title": "26 · own profile",
+   "page": "listing-profiles"
+  },
+  "26-own-profile.dark.dc.html": {
+   "x": 470,
+   "y": 7304,
+   "w": 390,
+   "h": 872,
+   "title": "26 · own profile · dark",
+   "page": "listing-profiles"
+  },
+  "26b-passed-list.dc.html": {
+   "x": 0,
+   "y": 8556,
+   "w": 820,
+   "h": 872,
+   "title": "26b · the passed list",
+   "page": "listing-profiles"
+  },
+  "26b-passed-list.dark.dc.html": {
+   "x": 900,
+   "y": 8556,
+   "w": 820,
+   "h": 872,
+   "title": "26b · the passed list · dark",
+   "page": "listing-profiles"
+  },
+  "35-did-it-happen.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1680,
+   "h": 872,
+   "title": "35 · did it happen",
+   "page": "after-the-viewing"
+  },
+  "35-did-it-happen.dark.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 1680,
+   "h": 872,
+   "title": "35 · did it happen · dark",
+   "page": "after-the-viewing"
+  },
+  "36-the-dispute.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "36 · the dispute",
+   "page": "after-the-viewing"
+  },
+  "36-the-dispute.dark.dc.html": {
+   "x": 470,
+   "y": 1252,
+   "w": 390,
+   "h": 872,
+   "title": "36 · the dispute · dark",
+   "page": "after-the-viewing"
+  },
+  "37-review-verdict.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "37 · review and verdict",
+   "page": "after-the-viewing"
+  },
+  "37-review-verdict.dark.dc.html": {
+   "x": 1330,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "37 · review and verdict · dark",
+   "page": "after-the-viewing"
+  },
+  "39-need-a-day.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "39 · need a day, 48 hours on",
+   "page": "after-the-viewing"
+  },
+  "39-need-a-day.dark.dc.html": {
+   "x": 470,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "39 · need a day, 48 hours on · dark",
+   "page": "after-the-viewing"
+  },
+  "40-hanging-verdict.dc.html": {
+   "x": 0,
+   "y": 5008,
+   "w": 1250,
+   "h": 872,
+   "title": "40 · the hanging verdict",
+   "page": "after-the-viewing"
+  },
+  "40-hanging-verdict.dark.dc.html": {
+   "x": 1330,
+   "y": 5008,
+   "w": 1250,
+   "h": 872,
+   "title": "40 · the hanging verdict · dark",
+   "page": "after-the-viewing"
+  },
+  "41-the-handoff.dc.html": {
+   "x": 0,
+   "y": 6260,
+   "w": 1250,
+   "h": 872,
+   "title": "41 · the handoff",
+   "page": "after-the-viewing"
+  },
+  "41-the-handoff.dark.dc.html": {
+   "x": 1330,
+   "y": 6260,
+   "w": 1250,
+   "h": 872,
+   "title": "41 · the handoff · dark",
+   "page": "after-the-viewing"
+  },
+  "42-closing-moment.dc.html": {
+   "x": 0,
+   "y": 7512,
+   "w": 1680,
+   "h": 872,
+   "title": "42 · the closing moment",
+   "page": "after-the-viewing"
+  },
+  "42-closing-moment.dark.dc.html": {
+   "x": 1760,
+   "y": 7512,
+   "w": 1680,
+   "h": 872,
+   "title": "42 · the closing moment · dark",
+   "page": "after-the-viewing"
+  },
+  "42-closing-moment.he.dc.html": {
+   "x": 3520,
+   "y": 7512,
+   "w": 390,
+   "h": 872,
+   "title": "42 · closing · hebrew rtl",
+   "page": "after-the-viewing"
+  },
+  "Expander.dc.html": {
+   "x": 2234,
+   "y": 3890,
+   "w": 360,
+   "h": 60,
+   "title": "expander",
+   "page": "components",
+   "is_interactive": true
+  },
+  "31-chat-list.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "31 · chat list",
+   "page": "chat-booking"
+  },
+  "31-chat-list.dark.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 872,
+   "title": "31 · chat list · dark",
+   "page": "chat-booking"
+  },
+  "32-chat-thread.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 1680,
+   "h": 872,
+   "title": "32 · chat thread",
+   "page": "chat-booking",
+   "is_interactive": true
+  },
+  "32-chat-thread.dark.dc.html": {
+   "x": 1760,
+   "y": 1252,
+   "w": 1680,
+   "h": 872,
+   "title": "32 · chat thread · dark",
+   "page": "chat-booking"
+  },
+  "32b-in-chat-call.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "32b · the in-chat call",
+   "page": "chat-booking"
+  },
+  "32b-in-chat-call.dark.dc.html": {
+   "x": 1330,
+   "y": 2504,
+   "w": 1250,
+   "h": 872,
+   "title": "32b · the in-chat call · dark",
+   "page": "chat-booking"
+  },
+  "33-calendar.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 820,
+   "h": 988,
+   "title": "33 · the calendar",
+   "page": "chat-booking"
+  },
+  "33-calendar.dark.dc.html": {
+   "x": 900,
+   "y": 3756,
+   "w": 820,
+   "h": 988,
+   "title": "33 · the calendar · dark",
+   "page": "chat-booking"
+  },
+  "33b-viewing-type.dc.html": {
+   "x": 0,
+   "y": 5124,
+   "w": 1250,
+   "h": 872,
+   "title": "33b · viewing type at booking",
+   "page": "chat-booking"
+  },
+  "33b-viewing-type.dark.dc.html": {
+   "x": 1330,
+   "y": 5124,
+   "w": 1250,
+   "h": 872,
+   "title": "33b · viewing type at booking · dark",
+   "page": "chat-booking"
+  },
+  "34-mutual-match.dc.html": {
+   "x": 0,
+   "y": 6376,
+   "w": 820,
+   "h": 872,
+   "title": "34 · mutual match",
+   "page": "chat-booking",
+   "is_interactive": true
+  },
+  "34-mutual-match.dark.dc.html": {
+   "x": 900,
+   "y": 6376,
+   "w": 820,
+   "h": 872,
+   "title": "34 · mutual match · dark",
+   "page": "chat-booking"
+  },
+  "34-mutual-match.he.dc.html": {
+   "x": 1800,
+   "y": 6376,
+   "w": 390,
+   "h": 872,
+   "title": "34 · finder side · hebrew rtl",
+   "page": "chat-booking"
+  },
+  "28-whatsapp-pings.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 2390,
+   "h": 872,
+   "title": "28 · notifications on whatsapp",
+   "page": "whatsapp-safety"
+  },
+  "28-whatsapp-pings.dark.dc.html": {
+   "x": 2470,
+   "y": 0,
+   "w": 2390,
+   "h": 872,
+   "title": "28 · notifications on whatsapp · dark",
+   "page": "whatsapp-safety"
+  },
+  "29-report-block.dc.html": {
+   "x": 0,
+   "y": 1252,
+   "w": 1680,
+   "h": 872,
+   "title": "29 · report and block",
+   "page": "whatsapp-safety"
+  },
+  "29-report-block.dark.dc.html": {
+   "x": 1760,
+   "y": 1252,
+   "w": 1680,
+   "h": 872,
+   "title": "29 · report and block · dark",
+   "page": "whatsapp-safety"
+  },
+  "30b-review-notice.dc.html": {
+   "x": 0,
+   "y": 2504,
+   "w": 390,
+   "h": 872,
+   "title": "30b · the review notice",
+   "page": "whatsapp-safety"
+  },
+  "30b-review-notice.dark.dc.html": {
+   "x": 470,
+   "y": 2504,
+   "w": 390,
+   "h": 872,
+   "title": "30b · the review notice · dark",
+   "page": "whatsapp-safety"
+  },
+  "59-settings.dc.html": {
+   "x": 0,
+   "y": 3756,
+   "w": 820,
+   "h": 872,
+   "title": "59 · settings",
+   "page": "whatsapp-safety",
+   "is_interactive": true
+  },
+  "59-settings.dark.dc.html": {
+   "x": 900,
+   "y": 3756,
+   "w": 820,
+   "h": 872,
+   "title": "59 · settings · dark",
+   "page": "whatsapp-safety",
+   "is_interactive": true
+  },
+  "59-settings.he.dc.html": {
+   "x": 1800,
+   "y": 3756,
+   "w": 390,
+   "h": 872,
+   "title": "59 · settings · hebrew rtl",
+   "page": "whatsapp-safety",
+   "is_interactive": true
+  },
+  "11-p1-interest.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 3520,
+   "h": 1000,
+   "title": "11 · p1 · interest",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p1-interest.dark.dc.html": {
+   "x": 3600,
+   "y": 0,
+   "w": 3520,
+   "h": 1000,
+   "title": "11 · p1 · interest · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p2-mutual-match.dc.html": {
+   "x": 0,
+   "y": 1380,
+   "w": 2580,
+   "h": 1000,
+   "title": "11 · p2 · mutual match",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p2-mutual-match.dark.dc.html": {
+   "x": 2660,
+   "y": 1380,
+   "w": 2580,
+   "h": 1000,
+   "title": "11 · p2 · mutual match · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p3-booking.dc.html": {
+   "x": 0,
+   "y": 2760,
+   "w": 3910,
+   "h": 1116,
+   "title": "11 · p3 · booking",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p3-booking.dark.dc.html": {
+   "x": 3990,
+   "y": 2760,
+   "w": 3910,
+   "h": 1116,
+   "title": "11 · p3 · booking · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p4-post-viewing.dc.html": {
+   "x": 0,
+   "y": 4256,
+   "w": 2150,
+   "h": 1000,
+   "title": "11 · p4 · post-viewing",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p4-post-viewing.dark.dc.html": {
+   "x": 2230,
+   "y": 4256,
+   "w": 2150,
+   "h": 1000,
+   "title": "11 · p4 · post-viewing · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p5-verdict.dc.html": {
+   "x": 0,
+   "y": 5636,
+   "w": 3010,
+   "h": 1000,
+   "title": "11 · p5 · verdict",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p5-verdict.dark.dc.html": {
+   "x": 3090,
+   "y": 5636,
+   "w": 3010,
+   "h": 1000,
+   "title": "11 · p5 · verdict · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p6-handoff.dc.html": {
+   "x": 0,
+   "y": 7016,
+   "w": 3910,
+   "h": 1000,
+   "title": "11 · p6 · handoff",
+   "page": "paired-panels",
+   "is_interactive": true
+  },
+  "11-p6-handoff.dark.dc.html": {
+   "x": 3990,
+   "y": 7016,
+   "w": 3910,
+   "h": 1000,
+   "title": "11 · p6 · handoff · dark",
+   "page": "paired-panels",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Button.dc.html",
+  "OptionChips.dc.html",
+  "Badge.dc.html",
+  "StateChip.dc.html",
+  "WhyChip.dc.html",
+  "Avatar.dc.html",
+  "TabBar.dc.html",
+  "Toggle.dc.html",
+  "CodeInput.dc.html",
+  "ChatBubble.dc.html",
+  "FriendLineCard.dc.html",
+  "InlineScheduling.dc.html",
+  "IntroComposer.dc.html",
+  "ChatListRow.dc.html",
+  "NoticeCard.dc.html",
+  "WhatsappFrame.dc.html",
+  "CallBar.dc.html",
+  "ListingCard.dc.html",
+  "ShortlistCard.dc.html",
+  "RevealCard.dc.html",
+  "RevealActions.dc.html",
+  "ScoutReport.dc.html",
+  "RentBreakdown.dc.html",
+  "WatchedCriteria.dc.html",
+  "DistanceRow.dc.html",
+  "FactRow.dc.html",
+  "PendingPartnerTag.dc.html",
+  "HomeSpecCard.dc.html",
+  "ReviewSheet.dc.html",
+  "SwapSheet.dc.html",
+  "ReportSheet.dc.html",
+  "PassToast.dc.html",
+  "WizardStepper.dc.html",
+  "BreakdownBuilder.dc.html",
+  "RoomChecklist.dc.html",
+  "HostCandidateCard.dc.html",
+  "VerdictCard.dc.html",
+  "CloseCard.dc.html",
+  "HouseholdCard.dc.html",
+  "LinkCard.dc.html",
+  "StayerProgressRow.dc.html",
+  "TheRead.dc.html",
+  "CalendarCell.dc.html",
+  "ViewingRow.dc.html",
+  "SettingsRow.dc.html",
+  "MicroChrome.dc.html",
+  "RtlListingTabBar.dc.html",
+  "Logo.dc.html",
+  "TextField.dc.html",
+  "Sheet.dc.html",
+  "ContactRow.dc.html",
+  "PhotoSlot.dc.html",
+  "ListRow.dc.html",
+  "Expander.dc.html",
+  "6-poster-onboarding.dc.html",
+  "6-poster-onboarding.dark.dc.html",
+  "6b-leaver-path.dc.html",
+  "6b-leaver-path.dark.dc.html",
+  "6c-stayer-link.dc.html",
+  "6c-stayer-link.dark.dc.html",
+  "43-household-setup.dc.html",
+  "43-household-setup.dark.dc.html",
+  "48b-host-link.dc.html",
+  "48b-host-link.dark.dc.html",
+  "48b-host-link.he.dc.html",
+  "48c-link-intake.dc.html",
+  "48c-link-intake.dark.dc.html",
+  "45-listing-wizard.dc.html",
+  "45-listing-wizard.dark.dc.html",
+  "45-listing-wizard.he.dc.html",
+  "46-verification-failure.dc.html",
+  "46-verification-failure.dark.dc.html",
+  "47-recorder.dc.html",
+  "47-recorder.dark.dc.html",
+  "48-kasa-matching.dc.html",
+  "48-kasa-matching.dark.dc.html",
+  "49-host-match.dc.html",
+  "49-host-match.dark.dc.html",
+  "49b-preference-prompt.dc.html",
+  "49b-preference-prompt.dark.dc.html",
+  "50-host-pass.dc.html",
+  "50-host-pass.dark.dc.html",
+  "51-host-dashboard.dc.html",
+  "51-host-dashboard.dark.dc.html",
+  "51-host-dashboard.he.dc.html",
+  "52-review-gate.dc.html",
+  "52-review-gate.dark.dc.html",
+  "53-host-review.dc.html",
+  "53-host-review.dark.dc.html",
+  "54-slot-close.dc.html",
+  "54-slot-close.dark.dc.html",
+  "55-post-close.dc.html",
+  "55-post-close.dark.dc.html",
+  "1-welcome.dc.html",
+  "1-welcome.dark.dc.html",
+  "1-welcome.he.dc.html",
+  "2-application-pending.dc.html",
+  "2-application-pending.dark.dc.html",
+  "2b-honest-decline.dc.html",
+  "2b-honest-decline.dark.dc.html",
+  "4-invites.dc.html",
+  "4-invites.dark.dc.html",
+  "10-acceptance.dc.html",
+  "10-acceptance.dark.dc.html",
+  "5-onboarding-conversation.dc.html",
+  "5-onboarding-conversation.dark.dc.html",
+  "5-onboarding-conversation.he.dc.html",
+  "8-the-door.dc.html",
+  "8-the-door.dark.dc.html",
+  "8c-abroad-parking.dc.html",
+  "8c-abroad-parking.dark.dc.html",
+  "14-reveal.dc.html",
+  "14-reveal.dark.dc.html",
+  "14-reveal.he.dc.html",
+  "14b-pass-toast.dc.html",
+  "14b-pass-toast.dark.dc.html",
+  "15b-cluster-ask.dc.html",
+  "15b-cluster-ask.dark.dc.html",
+  "16-swap-prompt.dc.html",
+  "16-swap-prompt.dark.dc.html",
+  "17-first-session.dc.html",
+  "17-first-session.dark.dc.html",
+  "18-shortlist.dc.html",
+  "18-shortlist.dark.dc.html",
+  "19-empty-state.dc.html",
+  "19-empty-state.dark.dc.html",
+  "22-anchors.dc.html",
+  "22-anchors.dark.dc.html",
+  "23-listing-detail.dc.html",
+  "23-listing-detail.dark.dc.html",
+  "23-listing-detail.he.dc.html",
+  "24-intro-composer.dc.html",
+  "24-intro-composer.dark.dc.html",
+  "25-scout-report.dc.html",
+  "25-scout-report.dark.dc.html",
+  "26-own-profile.dc.html",
+  "26-own-profile.dark.dc.html",
+  "26b-passed-list.dc.html",
+  "26b-passed-list.dark.dc.html",
+  "35-did-it-happen.dc.html",
+  "35-did-it-happen.dark.dc.html",
+  "36-the-dispute.dc.html",
+  "36-the-dispute.dark.dc.html",
+  "37-review-verdict.dc.html",
+  "37-review-verdict.dark.dc.html",
+  "39-need-a-day.dc.html",
+  "39-need-a-day.dark.dc.html",
+  "40-hanging-verdict.dc.html",
+  "40-hanging-verdict.dark.dc.html",
+  "41-the-handoff.dc.html",
+  "41-the-handoff.dark.dc.html",
+  "42-closing-moment.dc.html",
+  "42-closing-moment.dark.dc.html",
+  "42-closing-moment.he.dc.html",
+  "31-chat-list.dc.html",
+  "31-chat-list.dark.dc.html",
+  "32-chat-thread.dc.html",
+  "32-chat-thread.dark.dc.html",
+  "32b-in-chat-call.dc.html",
+  "32b-in-chat-call.dark.dc.html",
+  "33-calendar.dc.html",
+  "33-calendar.dark.dc.html",
+  "33b-viewing-type.dc.html",
+  "33b-viewing-type.dark.dc.html",
+  "34-mutual-match.dc.html",
+  "34-mutual-match.dark.dc.html",
+  "34-mutual-match.he.dc.html",
+  "28-whatsapp-pings.dc.html",
+  "28-whatsapp-pings.dark.dc.html",
+  "29-report-block.dc.html",
+  "29-report-block.dark.dc.html",
+  "30b-review-notice.dc.html",
+  "30b-review-notice.dark.dc.html",
+  "59-settings.dc.html",
+  "59-settings.dark.dc.html",
+  "59-settings.he.dc.html",
+  "11-p1-interest.dc.html",
+  "11-p1-interest.dark.dc.html",
+  "11-p2-mutual-match.dc.html",
+  "11-p2-mutual-match.dark.dc.html",
+  "11-p3-booking.dc.html",
+  "11-p3-booking.dark.dc.html",
+  "11-p4-post-viewing.dc.html",
+  "11-p4-post-viewing.dark.dc.html",
+  "11-p5-verdict.dc.html",
+  "11-p5-verdict.dark.dc.html",
+  "11-p6-handoff.dc.html",
+  "11-p6-handoff.dark.dc.html"
+ ],
+ "notes": {
+  "row0": {
+   "x": 0,
+   "y": -260,
+   "text": "actions & chips",
+   "kind": "title1",
+   "maxW": 2446,
+   "page": "components"
+  },
+  "row1": {
+   "x": 0,
+   "y": 210,
+   "text": "conversation",
+   "kind": "title1",
+   "maxW": 3470,
+   "page": "components"
+  },
+  "row2": {
+   "x": 0,
+   "y": 990,
+   "text": "listings",
+   "kind": "title1",
+   "maxW": 4530,
+   "page": "components"
+  },
+  "row3": {
+   "x": 0,
+   "y": 1690,
+   "text": "sheets & toasts",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "components"
+  },
+  "row4": {
+   "x": 0,
+   "y": 2710,
+   "text": "hosting",
+   "kind": "title1",
+   "maxW": 3480,
+   "page": "components"
+  },
+  "row5": {
+   "x": 0,
+   "y": 3630,
+   "text": "profile, calendar & chrome",
+   "kind": "title1",
+   "maxW": 1714,
+   "page": "components"
+  },
+  "row6": {
+   "x": 0,
+   "y": 4190,
+   "text": "rtl · hebrew",
+   "kind": "title1",
+   "maxW": 390,
+   "page": "components"
+  },
+  "hs-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "6 · the poster's onboarding",
+   "kind": "title1",
+   "maxW": 5160,
+   "page": "host-setup"
+  },
+  "hs-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "6b · the leaver's path",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "host-setup"
+  },
+  "hs-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "6c · the stayer's link",
+   "kind": "title1",
+   "maxW": 5160,
+   "page": "host-setup"
+  },
+  "hs-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "43 · household setup",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "host-setup"
+  },
+  "hs-row4": {
+   "x": 0,
+   "y": 4748,
+   "text": "48b · the host link",
+   "kind": "title1",
+   "maxW": 3050,
+   "page": "host-setup"
+  },
+  "hs-row5": {
+   "x": 0,
+   "y": 6000,
+   "text": "48c · the link intake, applicant side",
+   "kind": "title1",
+   "maxW": 6020,
+   "page": "host-setup"
+  },
+  "lw-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "45 · the listing wizard",
+   "kind": "title1",
+   "maxW": 4770,
+   "page": "listing-wizard"
+  },
+  "lw-row1": {
+   "x": 0,
+   "y": 2020,
+   "text": "46 · verification failure",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "listing-wizard"
+  },
+  "lw-row2": {
+   "x": 0,
+   "y": 3272,
+   "text": "47 · the recorder",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "listing-wizard"
+  },
+  "lw-row3": {
+   "x": 0,
+   "y": 4524,
+   "text": "48 · the listing enters kasa's matching",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "listing-wizard"
+  },
+  "hso-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "49 · host match",
+   "kind": "title1",
+   "maxW": 4300,
+   "page": "host-sorting"
+  },
+  "hso-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "49b · the preference prompt",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "host-sorting"
+  },
+  "hso-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "50 · host pass confirmation",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "host-sorting"
+  },
+  "hso-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "51 · host dashboard",
+   "kind": "title1",
+   "maxW": 3910,
+   "page": "host-sorting"
+  },
+  "hso-row4": {
+   "x": 0,
+   "y": 4748,
+   "text": "52 · the review gate",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "host-sorting"
+  },
+  "hso-row5": {
+   "x": 0,
+   "y": 6000,
+   "text": "53 · host review sheet",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "host-sorting"
+  },
+  "hso-row6": {
+   "x": 0,
+   "y": 7252,
+   "text": "54 · per-slot close",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "host-sorting"
+  },
+  "hso-row7": {
+   "x": 0,
+   "y": 8504,
+   "text": "55 · post-close",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "host-sorting"
+  },
+  "en-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "1 · welcome / apply",
+   "kind": "title1",
+   "maxW": 3910,
+   "page": "entry"
+  },
+  "en-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "2 · application pending",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "entry"
+  },
+  "en-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "2b · the honest decline",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "entry"
+  },
+  "en-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "4 · invites",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "entry"
+  },
+  "en-row4": {
+   "x": 0,
+   "y": 4748,
+   "text": "10 · acceptance",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "entry"
+  },
+  "fo-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "5 · the onboarding conversation",
+   "kind": "title1",
+   "maxW": 14230,
+   "page": "finder-onboarding"
+  },
+  "fo-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "8 · the door, the free welcome",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "finder-onboarding"
+  },
+  "fo-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "8c · the abroad parking line",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "finder-onboarding"
+  },
+  "fi-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "14 · the reveal",
+   "kind": "title1",
+   "maxW": 3050,
+   "page": "finding"
+  },
+  "fi-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "14b · the pass toast",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "finding"
+  },
+  "fi-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "15b · the cluster ask",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "finding"
+  },
+  "fi-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "16 · the swap prompt",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "finding"
+  },
+  "fi-row4": {
+   "x": 0,
+   "y": 4748,
+   "text": "17 · the first session",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "finding"
+  },
+  "fi-row5": {
+   "x": 0,
+   "y": 6000,
+   "text": "18 · the shortlist",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "finding"
+  },
+  "fi-row6": {
+   "x": 0,
+   "y": 7252,
+   "text": "19 · the empty state",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "finding"
+  },
+  "lp-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "22 · anchors",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "listing-profiles"
+  },
+  "lp-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "23 · listing detail",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "listing-profiles"
+  },
+  "lp-row2": {
+   "x": 0,
+   "y": 4232,
+   "text": "24 · the intro composer",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "listing-profiles"
+  },
+  "lp-row3": {
+   "x": 0,
+   "y": 5484,
+   "text": "25 · the scout report",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "listing-profiles"
+  },
+  "lp-row4": {
+   "x": 0,
+   "y": 7044,
+   "text": "26 · own profile",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "listing-profiles"
+  },
+  "lp-row5": {
+   "x": 0,
+   "y": 8296,
+   "text": "26b · the passed list",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "listing-profiles"
+  },
+  "av-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "35 · did it happen",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "after-the-viewing"
+  },
+  "av-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "36 · the dispute",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "after-the-viewing"
+  },
+  "av-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "37 · review and verdict",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "after-the-viewing"
+  },
+  "av-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "39 · need a day, 48 hours on",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "after-the-viewing"
+  },
+  "av-row4": {
+   "x": 0,
+   "y": 4748,
+   "text": "40 · the hanging verdict",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "after-the-viewing"
+  },
+  "av-row5": {
+   "x": 0,
+   "y": 6000,
+   "text": "41 · the handoff",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "after-the-viewing"
+  },
+  "av-row6": {
+   "x": 0,
+   "y": 7252,
+   "text": "42 · the closing moment",
+   "kind": "title1",
+   "maxW": 3910,
+   "page": "after-the-viewing"
+  },
+  "cb-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "31 · chat list",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "chat-booking"
+  },
+  "cb-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "32 · chat thread",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "chat-booking"
+  },
+  "cb-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "32b · the in-chat call",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "chat-booking"
+  },
+  "cb-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "33 · the calendar",
+   "kind": "title1",
+   "maxW": 1720,
+   "page": "chat-booking"
+  },
+  "cb-row4": {
+   "x": 0,
+   "y": 4864,
+   "text": "33b · viewing type at booking",
+   "kind": "title1",
+   "maxW": 2580,
+   "page": "chat-booking"
+  },
+  "cb-row5": {
+   "x": 0,
+   "y": 6116,
+   "text": "34 · mutual match",
+   "kind": "title1",
+   "maxW": 2190,
+   "page": "chat-booking"
+  },
+  "ws-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "28 · notifications on whatsapp",
+   "kind": "title1",
+   "maxW": 4860,
+   "page": "whatsapp-safety"
+  },
+  "ws-row1": {
+   "x": 0,
+   "y": 992,
+   "text": "29 · report and block",
+   "kind": "title1",
+   "maxW": 3440,
+   "page": "whatsapp-safety"
+  },
+  "ws-row2": {
+   "x": 0,
+   "y": 2244,
+   "text": "30b · the review notice",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "whatsapp-safety"
+  },
+  "ws-row3": {
+   "x": 0,
+   "y": 3496,
+   "text": "59 · settings",
+   "kind": "title1",
+   "maxW": 2190,
+   "page": "whatsapp-safety"
+  },
+  "pp-row0": {
+   "x": 0,
+   "y": -260,
+   "text": "p1 · interest · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 7120,
+   "page": "paired-panels"
+  },
+  "pp-row1": {
+   "x": 0,
+   "y": 1120,
+   "text": "p2 · mutual match · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 5240,
+   "page": "paired-panels"
+  },
+  "pp-row2": {
+   "x": 0,
+   "y": 2500,
+   "text": "p3 · booking · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 7900,
+   "page": "paired-panels"
+  },
+  "pp-row3": {
+   "x": 0,
+   "y": 3996,
+   "text": "p4 · post-viewing · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 4380,
+   "page": "paired-panels"
+  },
+  "pp-row4": {
+   "x": 0,
+   "y": 5376,
+   "text": "p5 · verdict · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 6100,
+   "page": "paired-panels"
+  },
+  "pp-row5": {
+   "x": 0,
+   "y": 6756,
+   "text": "p6 · handoff · finder → household → next moment",
+   "kind": "title1",
+   "maxW": 7900,
+   "page": "paired-panels"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "kasa",
+   "namespace": "kasa",
+   "artifact": "https://claude.ai/artifact/5ZLWxaDQH5bAC8nfvEMDwf",
+   "version": "1795439642-ae3c",
+   "copiedAt": "2026-11-23T13:18:05Z"
+  }
+ ]
+}

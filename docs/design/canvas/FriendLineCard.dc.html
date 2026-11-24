@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · friend line card</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="align-self: flex-start; max-width: 85%; background: {{c.surface}}; border-radius: 20px 20px 20px 6px; padding: 12px 16px; font-weight: 480; font-size: 17px; line-height: 1.3">{{ line }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ answers }}" as="a" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ a.pressed }}" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"line":{"editor":"text","default":"[the friend&#39;s line]"},"answerA":{"editor":"text","default":"[answer one]"},"answerB":{"editor":"text","default":"[answer two]"},"answers":{"editor":null},"selected":{"editor":"enum","options":["none","a","b","c","d"],"default":"none"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onAnswer":{"editor":null},"$preview":{"width":360,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const sel = (this.state && this.state.sel) ?? this.props.selected ?? 'none';
+    const base = 'font-family: inherit; font-variation-settings: inherit; font-size: 13px; border-radius: 12px; padding: 14px 16px; min-height: 44px; cursor: pointer;';
+    const keys = ['a', 'b', 'c', 'd'];
+    const given = Array.isArray(this.props.answers) && this.props.answers.length >= 2 ? this.props.answers.slice(0, 4) : null;
+    const pairs = given ? given.map((label, i) => [keys[i], String(label)]) : [['a', this.props.answerA ?? '[answer one]'], ['b', this.props.answerB ?? '[answer two]']];
+    const answers = pairs.map(([k, label]) => ({
+      label, pressed: (sel === k || sel === label) ? 'true' : 'false',
+      style: base + ((sel === k || sel === label) ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+      pick: () => { this.setState({ sel: k }); if (this.props.onAnswer) this.props.onAnswer(k); }
+    }));
+    return { c, line: this.props.line ?? "[the friend's line]", answers };
+  }
+}
+</script>
+</body>
+</html>

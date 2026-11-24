@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 2b the honest decline</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 820px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="decline" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">2b · the decline - reply open</span>
+<div data-screen-label="2b decline" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 8px 20px 0; display: flex">
+<dc-import name="Logo" size="s" theme="{{ theme }}" hint-size="80px,28px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="kasa's for people looking for a home or a roommate. this account looks like it's here for something else. if i got that wrong, reply here and a person will look." theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+
+<section aria-label="after replying" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">2b · after replying</span>
+<div data-screen-label="2b after replying" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 8px 20px 0; display: flex">
+<dc-import name="Logo" size="s" theme="{{ theme }}" hint-size="80px,28px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="kasa's for people looking for a home or a roommate. this account looks like it's here for something else. if i got that wrong, reply here and a person will look." theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="i'm looking for a room for myself. not an agent, promise." theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="a person will look." theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":820,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

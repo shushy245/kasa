@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · chat list row</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<a href="{{ href }}" style="width: 360px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 72px; background: {{rowBg}}; text-decoration: none; color: {{c.text}}; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<sc-if value="{{ isFriend }}" hint-placeholder-val="{{ true }}">
+<span style="width: 44px; height: 44px; border-radius: 9999px; background: {{c.accent}}; display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.onAccent}}" stroke-width="2" stroke-linejoin="round"><path d="M4 11 L12 4.5 L20 11 V19.5 H4 Z"></path></svg></span>
+</sc-if>
+<sc-if value="{{ isMember }}" hint-placeholder-val="{{ false }}">
+<image-slot id="{{ slotId }}" shape="circle" placeholder="face" style="width: 44px; height: 44px; display: block; flex: none"></image-slot>
+</sc-if>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 500">{{ title }}</span><span style="font-size: 11px; color: {{c.muted}}">{{ time }}</span></span>
+<span style="font-size: 13px; color: {{c.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ preview }}</span>
+</span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["friend","member"],"default":"friend"},"title":{"editor":"text","default":"kasa"},"time":{"editor":"text","default":"9:12"},"preview":{"editor":"text","default":"this just opened near dizengoff - it&#39;s very you"},"slotId":{"editor":"text","default":"chat-row-face"},"href":{"editor":"text","default":"#"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', onAccent: '#fdf8f0' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const kind = this.props.kind ?? 'friend';
+    const friend = kind === 'friend';
+    return {
+      c, isFriend: friend, isMember: !friend, rowBg: friend ? c.surface : c.raised,
+      title: this.props.title ?? (friend ? 'kasa' : 'old north · shira & yuval'),
+      time: this.props.time ?? (friend ? '9:12' : 'yesterday'),
+      preview: this.props.preview ?? (friend ? "this just opened near dizengoff - it's very you" : 'see you thursday at 18:30'),
+      slotId: this.props.slotId ?? 'chat-row-face', href: this.props.href ?? '#'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 6c the stayer's link</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 2540px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="opener" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · opener - rotem, from whatsapp</span>
+<div data-screen-label="6c opener" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="noam's finding someone for the open room. you'll be living with them, so a few questions about you. none of it is shown as yours." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="you're in" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · acceptance and guidelines - stayer version</span>
+<div data-screen-label="6c you're in" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="noam's finding someone for the open room. you'll be living with them, so a few questions about you. none of it is shown as yours." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{c.scrim}}"></div>
+<section aria-label="guidelines" style="position: absolute; inset-inline: 0; bottom: 0; box-sizing: border-box; background: {{c.surface}}; border-radius: 24px 24px 0 0; padding: 12px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="width: 36px; height: 4px; border-radius: 2px; background: {{c.muted}}; opacity: 0.4; align-self: center"></div>
+<h2 style="margin: 0; font-weight: 480; font-size: 24px; line-height: 1.2">you're in.</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.35">
+<li>profiles stay inside.</li>
+<li>numbers swap at the handoff, not before.</li>
+<li>show up, or say so early.</li>
+<li>be someone who'd make a viewing pleasant.</li>
+</ul>
+<dc-import name="Button" variant="primary" label="i'm in" theme="{{ theme }}" hint-size="350px,48px"></dc-import>
+</section>
+</div>
+</section>
+
+<section aria-label="whatsapp opt-in" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · whatsapp opt-in</span>
+<div data-screen-label="6c whatsapp opt-in" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="i'm in" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="Toggle" label="you'll get pings on whatsapp" caption="" on="{{ true }}" theme="{{ theme }}" hint-size="360px,44px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="habit taps" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · two habit taps</span>
+<div data-screen-label="6c habit taps" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="your ideal apartment at 23:00 on a tuesday:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" options="{{ tuesday }}" selected="{{ picked }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="a roommate's dishes from last night are in the sink. you:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" options="{{ secondHabit }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="the household read" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · the household read</span>
+<div data-screen-label="6c household read" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="quiet, everyone's in their rooms" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="TheRead" read="so the flat is someone cooking most nights, quiet mornings. right?" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="link expired" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">6c · link expired</span>
+<div data-screen-label="6c link expired" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="this link's expired. ask noam for a fresh one." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2540,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', scrim: 'rgba(38,38,36,0.32)' },
+      dark: { bg: '#262624', surface: '#32302d', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', scrim: 'rgba(0,0,0,0.5)' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme], none: [], picked: [0],
+      tuesday: ["quiet, everyone's in their rooms", "someone's cooking, music on", 'empty, we all have lives'],
+      secondHabit: ["honestly don't notice", 'notice but whatever', 'it lowkey stresses me']
+    };
+  }
+}
+</script>
+</body>
+</html>

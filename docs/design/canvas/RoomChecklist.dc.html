@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · recorder room checklist</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; background: #262624; border-radius: 16px; padding: 12px 14px; display: flex; gap: 8px; flex-wrap: wrap; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<sc-for list="{{ rooms }}" as="r" hint-placeholder-count="3">
+<span aria-current="{{ r.current }}" style="{{ r.style }}">{{ r.label }}</span>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"int","min":0,"max":5,"default":1},"rooms":{"editor":null,"tsType":"string[]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // sits on the camera viewfinder scrim, which is dark in both themes
+    const d = { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onPositive: '#262624' };
+    const labels = this.props.rooms ?? ['living room', 'room 1', 'balcony'];
+    const cur = this.props.current ?? 1;
+    const base = 'font-size: 13px; font-weight: 500; border-radius: 12px; padding: 6px 12px;';
+    const rooms = labels.map((label, i) => ({
+      label, current: i === cur ? 'step' : 'false',
+      style: base + (i < cur ? ` color: ${d.onPositive}; background: ${d.positive}; border: 1px solid ${d.positive};`
+        : i === cur ? ` color: ${d.text}; background: ${d.raised}; border: 1px solid ${d.accent};`
+        : ` color: ${d.muted}; background: ${d.raised}; border: 1px solid ${d.hairline};`)
+    }));
+    return { rooms };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · swap sheet</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section aria-label="swap" style="width: 390px; box-sizing: border-box; background: {{c.surface}}; border-radius: 24px 24px 0 0; padding: 12px 20px 24px; box-shadow: 0 -8px 28px {{c.sheetShadow}}; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 36px; height: 4px; border-radius: 2px; background: {{c.muted}}; opacity: 0.4; align-self: center; margin-bottom: 4px"></div>
+<sc-if value="{{ hasPrompt }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 4px; font-weight: 480; font-size: 17px; line-height: 1.3">{{ prompt }}</p></sc-if>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 20px; padding: 10px; box-shadow: 0 6px 20px {{c.shadow}}">
+<image-slot id="{{ r.slot }}" shape="rounded" radius="14" placeholder="{{ r.short }}" style="width: 72px; height: 72px; display: block; flex: none"></image-slot>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: 500">{{ r.title }}</span>
+<span style="font-size: 13px; color: {{c.muted}}">{{ r.sub }}</span>
+<sc-if value="{{ r.hasState }}" hint-placeholder-val="{{ false }}"><span style="display: flex; margin-top: 4px"><dc-import name="StateChip" state="{{ r.state }}" size="small" theme="{{ theme }}" hint-size="90px,20px"></dc-import></span></sc-if>
+</span>
+<button type="button" onClick="{{ r.pick }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 10px 12px; min-height: 44px; cursor: pointer; white-space: nowrap; flex: none">swap for this</button>
+</div>
+</sc-for>
+<button type="button" onClick="{{ onKeep }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center">keep my list</button>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"prompt":{"editor":"text","default":""},"rows":{"editor":null,"default":[{"listing":"old north"},{"listing":"lev hair"},{"listing":"noga"}]},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onSwap":{"editor":null},"onKeep":{"editor":null},"$preview":{"width":390,"height":440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb', shadow: 'rgba(138,131,120,0.16)', sheetShadow: 'rgba(138,131,120,0.18)' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138', shadow: 'rgba(0,0,0,0.28)', sheetShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const L = {
+      'florentin': { title: 'florentin · vitruv st', short: 'florentin', sub: '1 room open · ₪3,400', key: 'florentin' },
+      'old north': { title: 'old north · near basel square', short: 'old north', sub: '2 rooms open · ₪3,900', key: 'oldnorth' },
+      'lev hair': { title: 'lev hair · off king george', short: 'lev hair', sub: '1 room open · ₪4,200', key: 'levhair' },
+      'noga': { title: 'noga · jaffa border', short: 'noga', sub: '1 room open · ₪3,100', key: 'noga' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const src = this.props.rows ?? [{ listing: 'old north' }, { listing: 'lev hair' }, { listing: 'noga' }];
+    const rows = src.map((x) => {
+      const r = L[x.listing] ?? L['old north'];
+      return { ...r, state: x.state ?? '', hasState: !!x.state, slot: 'swap-' + r.key, pick: () => { if (this.props.onSwap) this.props.onSwap(r.key); } };
+    });
+    const prompt = this.props.prompt ?? '';
+    return { c: P[theme], theme, rows, prompt, hasPrompt: prompt !== '', onKeep: this.props.onKeep ?? (() => {}) };
+  }
+}
+</script>
+</body>
+</html>

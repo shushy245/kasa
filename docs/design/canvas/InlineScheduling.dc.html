@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · inline scheduling</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" style="width: 360px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<sc-if value="{{ showHeading }}" hint-placeholder-val="{{ true }}">
+<div style="align-self: flex-start; max-width: 88%; background: {{c.surface}}; border-radius: {{ bubbleRadius }}; padding: 12px 16px; font-size: 15px; line-height: 1.35">{{ heading }}</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ s.pressed }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ booked }}" hint-placeholder-val="{{ true }}">
+<span style="align-self: center; font-size: 13px; font-weight: 500; color: {{c.onAccent}}; background: {{c.positive}}; border-radius: 12px; padding: 8px 14px; text-align: center">{{ bookedLine }}</span>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"selected":{"editor":"enum","options":["none","wed 2 · 19:00","thu 3 · 17:30","fri 4 · 11:00","sun 6 · 18:00"],"default":"wed 2 · 19:00"},"booked":{"editor":"boolean","default":true},"heading":{"editor":"text","default":"when works for you? these are open:"},"slots":{"editor":null},"bookedLine":{"editor":"text","default":"booked - wednesday 19:00 · vitruv 12, florentin"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPick":{"editor":null},"$preview":{"width":360,"height":240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const all = Array.isArray(this.props.slots) && this.props.slots.length ? this.props.slots.map(String) : ['wed 2 · 19:00', 'thu 3 · 17:30', 'fri 4 · 11:00', 'sun 6 · 18:00'];
+    const sel = (this.state && this.state.sel) ?? this.props.selected ?? 'wed 2 · 19:00';
+    const rtl = this.props.dir === 'rtl';
+    const heading = this.props.heading ?? 'when works for you? these are open:';
+    const bookedLine = this.props.bookedLine ?? 'booked - wednesday 19:00 · vitruv 12, florentin';
+    const base = 'font-family: inherit; font-variation-settings: inherit; font-size: 13px; border-radius: 12px; padding: 14px 16px; min-height: 44px; cursor: pointer;';
+    const slots = all.map((label) => ({
+      label, pressed: sel === label ? 'true' : 'false',
+      style: base + (sel === label ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+      pick: () => { this.setState({ sel: label }); if (this.props.onPick) this.props.onPick(label); }
+    }));
+    return {
+      c, slots, booked: (this.props.booked ?? true) && bookedLine !== '', bookedLine,
+      heading, showHeading: heading !== '',
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
+      bubbleRadius: rtl ? '20px 20px 6px 20px' : '20px 20px 20px 6px'
+    };
+  }
+}
+</script>
+</body>
+</html>

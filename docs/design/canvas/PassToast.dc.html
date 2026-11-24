@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · pass toast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 92px; box-sizing: border-box; padding: 0 20px 20px; display: flex; align-items: flex-end; overflow: hidden; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div role="status" style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 6px 8px 6px 16px; box-shadow: 0 6px 20px {{c.shadow}}; transform: {{ transform }}; opacity: {{ opacity }}; transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms cubic-bezier(0.22, 1, 0.36, 1)">
+<span style="font-size: 15px; min-height: 44px; display: flex; align-items: center">{{ lead }}</span>
+<sc-if value="{{ hasAction }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onBringBack }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 15px; background: none; color: {{c.text}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; flex: 1; text-align: start">{{ action }}</button>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"text","default":"passed · wait, bring it back."},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onBringBack":{"editor":null},"$preview":{"width":390,"height":92}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._t = setTimeout(() => this.setState({ shown: true }), 60);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', hairline: '#e5dccb', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { raised: '#3b3833', text: '#ede7dc', hairline: '#454138', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const shown = !!(this.state && this.state.shown);
+    const text = this.props.text ?? 'passed · wait, bring it back.';
+    const cut = text.indexOf(' · ');
+    const lead = cut >= 0 ? text.slice(0, cut + 2) : text;
+    const action = cut >= 0 ? text.slice(cut + 3) : '';
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      transform: shown ? 'translateY(0)' : 'translateY(72px)', opacity: shown ? 1 : 0,
+      lead, action, hasAction: action !== '',
+      onBringBack: this.props.onBringBack ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

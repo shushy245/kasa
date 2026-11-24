@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · scout report block</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section style="width: 360px; box-sizing: border-box; background: {{c.surface}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 13px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<h3 style="margin: 0; font-weight: 500; font-size: 17px">{{ heading }}</h3>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+<div style="display: flex; gap: 11px; align-items: flex-start"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{ dot }}; flex: none; margin-top: 7px"></span><span style="font-size: 15px; line-height: 1.4">{{ it.text }}</span></div>
+</sc-for>
+</div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["why it fits","worth knowing"],"default":"why it fits"},"items":{"editor":null,"tsType":"string[]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":150}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', text: '#262624', accent: '#e07a5f', positive: '#7a8450' },
+      dark: { surface: '#32302d', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const kind = this.props.kind ?? 'why it fits';
+    const fits = kind === 'why it fits';
+    const items = (this.props.items ?? (fits
+      ? ['12 min walk to the beach you asked for', '₪3,900 all-in, inside your range']
+      : ["yuval's an early riser and you're a 23:00-kitchen person"])).map((text) => ({ text }));
+    return { c, heading: kind, items, dot: fits ? c.positive : c.accent };
+  }
+}
+</script>
+</body>
+</html>

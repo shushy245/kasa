@@ -1,0 +1,57 @@
+# the decision log
+
+every crossroads in kasa gets an architecture decision record (adr) before any code for it exists. the point is that every architecture decision in this repo is one i made, wrote down in my own words and can defend in an interview drill-down. source: `docs/goals.md` §6.
+
+## what counts as a crossroads
+
+a crossroads is a choice that is expensive to reverse, or one an interviewer would drill into. if either is true, it gets an adr.
+
+- **always a crossroads:**
+  - pulling a [traffic] item forward. the adr names the item and its §23 entry, the learning reason, and what the build covers. it changes when the item is built, never how it behaves: the bible still governs that.
+  - adding a technology to the stack, or dropping a target technology from `docs/goals.md` §5.
+  - splitting anything out of the modular monolith.
+  - anything that sets the shape of stored data or a boundary between modules, roles or households.
+- **not a crossroads:** naming, a local refactor, a small library pick behind an interface, a test helper. these go in the commit message.
+- **when unsure, it's a crossroads.** ask me.
+
+## who writes what
+
+- claude drafts: context, 2-3 options, trade-offs, scale, challenges, the hardest part.
+- the draft is neutral. no "recommended", no ranking, no leaning wording, and every option gets the same questions in the trade-offs.
+- i write: my pick and my reasoning first, then what would change my mind, in my own words. until i do, the adr stays `proposed`.
+- only after that, and only if i ask, claude gives its view in the adr's "claude's view" section and we compare.
+- after i accept, claude asks me 2-3 explain-back questions an interviewer would ask. my answers go into the adr.
+- one screen max per adr.
+
+## statuses
+
+- `proposed` - drafted, waiting on my decision. no code for this crossroads yet.
+- `accepted` - i wrote the decision. code may start.
+- `superseded by NNNN` - a later adr replaced it. the old one stays as written.
+
+an accepted adr is not edited, except to add explain-back answers or a superseded-by line. a changed mind is a new adr.
+
+## files
+
+- `NNNN-short-title.md`, numbered in order from 0001. `0000-template.md` is the template.
+- start every adr by copying the template.
+
+## the index
+
+one line per adr, newest last, kept below. format:
+
+`- [NNNN](NNNN-short-title.md) · title · status · date accepted (or -) · workplan phase`
+
+example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1`
+
+### index
+
+(empty until the first adr)
+
+## the hook
+
+a hook blocks code for a crossroads that has no `accepted` adr. claude code builds it in phase 0, before any other code, and how it maps code to a crossroads is part of phase 0's work with me. what it must do:
+
+- block, not warn.
+- when it blocks, name the adr it's waiting on, or say that no adr exists yet.
+- run on every code change claude makes, so no crossroads can be coded around it.

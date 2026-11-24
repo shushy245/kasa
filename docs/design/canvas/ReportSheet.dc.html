@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · report sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<section aria-label="report" style="width: 390px; box-sizing: border-box; background: {{c.surface}}; border-radius: 24px 24px 0 0; padding: 12px 20px 24px; box-shadow: 0 -8px 28px {{c.sheetShadow}}; display: flex; flex-direction: column; gap: 16px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 36px; height: 4px; border-radius: 2px; background: {{c.muted}}; opacity: 0.4; align-self: center"></div>
+<h2 style="margin: 0; font-weight: 480; font-size: 24px; line-height: 1.2">{{ title }}</h2>
+<div role="group" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="ch" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{ ch.pressed }}" onClick="{{ ch.pick }}" style="{{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+<label style="display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">anything else</span><input type="text" placeholder="anything else? (optional)" style="flex: 1; font-family: inherit; font-variation-settings: inherit; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 12px 14px; font-size: 15px; min-height: 48px; box-sizing: border-box"></label>
+<button type="button" onClick="{{ onSend }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 14px {{c.btnShadow}}">send</button>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"tell me what happened. a person here reads this. it never goes to them and never goes public."},"categories":{"editor":null,"tsType":"string[]","default":["fake listing","rude or unsafe","realtor or spam","something else"]},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onSend":{"editor":null},"$preview":{"width":390,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb', onAccent: '#fdf8f0', sheetShadow: 'rgba(138,131,120,0.18)', btnShadow: 'rgba(138,131,120,0.22)' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138', onAccent: '#fdf8f0', sheetShadow: 'rgba(0,0,0,0.28)', btnShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const cats = this.props.categories ?? ['fake listing', 'rude or unsafe', 'realtor or spam', 'something else'];
+    const sel = (this.state && this.state.sel !== undefined) ? this.state.sel : -1;
+    const base = 'font-family: inherit; font-variation-settings: inherit; font-size: 13px; border-radius: 12px; padding: 14px 16px; min-height: 44px; cursor: pointer;';
+    const chips = cats.map((label, i) => ({
+      label, pressed: sel === i ? 'true' : 'false',
+      style: base + (sel === i ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+      pick: () => this.setState({ sel: i })
+    }));
+    return { c, chips, title: this.props.title ?? 'tell me what happened. a person here reads this. it never goes to them and never goes public.', onSend: this.props.onSend ?? (() => {}) };
+  }
+}
+</script>
+</body>
+</html>

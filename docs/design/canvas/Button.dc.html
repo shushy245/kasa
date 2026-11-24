@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; flex-direction: column; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<sc-if value="{{ primaryBtn }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onPress }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer; box-shadow: 0 4px 14px {{c.btnShadow}}">{{label}}</button>
+</sc-if>
+<sc-if value="{{ secondaryBtn }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ onPress }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer">{{label}}</button>
+</sc-if>
+<sc-if value="{{ quietBtn }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ onPress }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: center">{{label}}</button>
+</sc-if>
+<sc-if value="{{ primaryLink }}" hint-placeholder-val="{{ false }}">
+<a href="{{ href }}" style="display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer; box-sizing: border-box; box-shadow: 0 4px 14px {{c.btnShadow}}">{{label}}</a>
+</sc-if>
+<sc-if value="{{ secondaryLink }}" hint-placeholder-val="{{ false }}">
+<a href="{{ href }}" style="display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 14px 20px; min-height: 48px; cursor: pointer; box-sizing: border-box">{{label}}</a>
+</sc-if>
+<sc-if value="{{ quietLink }}" hint-placeholder-val="{{ false }}">
+<a href="{{ href }}" style="display: flex; align-items: center; justify-content: center; text-align: center; font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 6px 10px; min-height: 44px; cursor: pointer; box-sizing: border-box; text-decoration: underline; text-underline-offset: 3px; align-self: center">{{label}}</a>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["primary","secondary","quiet"],"default":"primary"},"label":{"editor":"text","default":"i&#39;m interested"},"href":{"editor":"text","default":""},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPress":{"editor":null},"$preview":{"width":220,"height":56}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0', shadow: 'rgba(138,131,120,0.16)', btnShadow: 'rgba(138,131,120,0.22)' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0', shadow: 'rgba(0,0,0,0.28)', btnShadow: 'rgba(0,0,0,0.28)' }
+    };
+    const v = this.props.variant ?? 'primary';
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      label: this.props.label ?? "i'm interested",
+      href: this.props.href || '',
+      primaryBtn: v === 'primary' && !this.props.href, secondaryBtn: v === 'secondary' && !this.props.href, quietBtn: v === 'quiet' && !this.props.href,
+      primaryLink: v === 'primary' && !!this.props.href, secondaryLink: v === 'secondary' && !!this.props.href, quietLink: v === 'quiet' && !!this.props.href,
+      onPress: this.props.onPress ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · text field</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 20px">
+<label for="{{ fieldId }}" style="font-size: 13px; color: {{c.muted}}">{{ label }}</label>
+<sc-if value="{{ optional }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ onSkip }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 0 4px; min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">skip</button>
+</sc-if>
+</div>
+<input id="{{ fieldId }}" type="text" placeholder="{{ placeholder }}" defaultValue="{{ value }}" aria-invalid="{{ invalid }}" aria-describedby="{{ helperId }}" style="{{ field }}">
+<sc-if value="{{ showHelper }}" hint-placeholder-val="{{ false }}">
+<span id="{{ helperId }}" style="font-size: 13px; line-height: 1.35; color: {{c.muted}}">{{ helper }}</span>
+</sc-if>
+<sc-if value="{{ showError }}" hint-placeholder-val="{{ false }}">
+<span id="{{ helperId }}" role="alert" style="font-size: 13px; line-height: 1.35; color: {{c.text}}">{{ helper }}</span>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":"text","default":"invite code"},"value":{"editor":"text","default":""},"placeholder":{"editor":"text","default":"the code from your friend"},"helper":{"editor":"text","default":""},"error":{"editor":"boolean","default":false},"optional":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onSkip":{"editor":null},"$preview":{"width":360,"height":110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const error = this.props.error === true || this.props.error === 'true';
+    const optional = this.props.optional === true || this.props.optional === 'true';
+    const label = this.props.label ?? 'invite code';
+    const helper = this.props.helper ?? '';
+    const key = String(label).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const field = 'width: 100%; font-family: inherit; font-variation-settings: inherit; font-size: 15px; font-weight: 440; border-radius: 12px; padding: 12px 14px; min-height: 48px; box-sizing: border-box; outline-color: ' + c.accent + ';' +
+      ` background: ${c.raised}; color: ${c.text}; border: ${error ? `2px solid ${c.accent}` : `1px solid ${c.hairline}`};`;
+    return {
+      c, field, label, helper, optional,
+      value: this.props.value ?? '',
+      placeholder: this.props.placeholder ?? 'the code from your friend',
+      invalid: error ? 'true' : 'false',
+      showHelper: !error && helper !== '',
+      showError: error && helper !== '',
+      fieldId: 'tf-' + key, helperId: 'tf-' + key + '-help',
+      onSkip: this.props.onSkip ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

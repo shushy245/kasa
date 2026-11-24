@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · state chip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; align-items: flex-start; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<span style="{{ chipStyle }}">{{ label }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["interested","considering","matched","viewing scheduled","review pending","pending their answer","waiting on the household","yours"],"default":"interested"},"days":{"editor":"int","min":1,"max":30,"default":2},"size":{"editor":"enum","options":["regular","small"],"default":"regular"},"onPhoto":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":260,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const s = this.props.state ?? 'interested';
+    const days = this.props.days ?? 2;
+    const label = s === 'waiting on the household' ? `waiting on the household · ${days} ${days === 1 ? 'day' : 'days'}` : s;
+    const small = (this.props.size ?? 'regular') === 'small';
+    let fill;
+    if (s === 'interested') fill = `background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};`;
+    else if (s === 'matched' || s === 'viewing scheduled' || s === 'yours') fill = `background: ${c.positive}; color: ${c.onAccent}; border: 1px solid ${c.positive};`;
+    else fill = `background: ${c.raised}; color: ${c.text}; border: 1px solid ${this.props.onPhoto ? c.raised : c.hairline};`;
+    const chipStyle = `font-size: ${small ? '10px' : '11px'}; font-weight: 500; border-radius: 12px; padding: ${small ? '4px 9px' : '5px 10px'}; white-space: nowrap; ${fill}`;
+    return { label, chipStyle };
+  }
+}
+</script>
+</body>
+</html>

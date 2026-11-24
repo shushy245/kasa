@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · shortlist card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; display: block; width: {{ w }}; height: {{ h }}; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px {{c.shadow}}; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<image-slot id="{{ slot }}" shape="rect" placeholder="{{ l.short }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot>
+<div style="position: absolute; top: {{ inset }}; inset-inline-start: {{ inset }}">
+<dc-import name="StateChip" state="{{ state }}" days="{{ days }}" size="{{ chipSize }}" on-photo="{{ true }}" theme="{{ theme }}" hint-size="150px,22px"></dc-import>
+</div>
+<sc-if value="{{ isHero }}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; top: 11px; inset-inline-end: 11px; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: {{c.accent}}; background: {{c.raised}}; border-radius: 12px; padding: 5px 9px"><span style="width: 5px; height: 5px; border-radius: 50%; background: {{c.accent}}"></span>kasa verified</span>
+</sc-if>
+<sc-if value="{{ isGrid }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 11px 10px; background: linear-gradient(to top, rgba(38,38,36,0.88), rgba(38,38,36,0)); display: flex; flex-direction: column; gap: 1px"><span style="font-size: 13px; font-weight: 500; color: #fdf8f0; line-height: 1.15">{{ l.short }}</span><span style="font-size: 11px; color: rgba(253,248,240,0.82)">{{ gridSub }}</span></div>
+</sc-if>
+<sc-if value="{{ isWide }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: {{ scrimPad }}; background: linear-gradient(to top, rgba(38,38,36,0.88), rgba(38,38,36,0.1) 72%, rgba(38,38,36,0)); display: flex; justify-content: space-between; align-items: flex-end; gap: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: {{ titleSize }}; font-weight: 500; color: #fdf8f0; line-height: 1.15">{{ l.title }}</span><span style="font-size: 11px; color: rgba(253,248,240,0.82)">{{ sub }}</span><sc-if value="{{ chat }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ onChat }}" style="position: relative; z-index: 2; align-self: flex-start; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; color: #fdf8f0; background: none; border: none; padding: 0; margin-top: 2px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">open chat</button></sc-if></div>
+<span style="font-weight: 500; font-size: {{ priceSize }}; color: #fdf8f0; white-space: nowrap">{{ l.price }}</span>
+</div>
+</sc-if>
+<a href="{{ href }}" aria-label="{{ l.title }}" style="position: absolute; inset: 0; z-index: 1"></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"size":{"editor":"enum","options":["hero","grid","wide-compact"],"default":"hero"},"listing":{"editor":"enum","options":["florentin","old north","lev hair","noga"],"default":"florentin"},"state":{"editor":"enum","options":["interested","considering","matched","viewing scheduled","review pending","pending their answer","waiting on the household","yours"],"default":"interested"},"days":{"editor":"int","min":1,"max":30,"default":2},"href":{"editor":"text","default":"#"},"subtitle":{"editor":"text","default":""},"chat":{"editor":"boolean","default":false},"onChat":{"editor":null},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":356,"height":176}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', accent: '#e07a5f', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { raised: '#3b3833', accent: '#e07a5f', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const L = {
+      'florentin': { title: 'florentin · vitruv st', short: 'florentin', street: 'vitruv st', price: '₪3,400', rooms: '1 room open', key: 'florentin' },
+      'old north': { title: 'old north · near basel square', short: 'old north', street: 'basel sq', price: '₪3,900', rooms: '2 rooms open', key: 'oldnorth' },
+      'lev hair': { title: 'lev hair · off king george', short: 'lev hair', street: 'king george', price: '₪4,200', rooms: '1 room open', key: 'levhair' },
+      'noga': { title: 'noga · jaffa border', short: 'noga', street: 'jaffa border', price: '₪3,100', rooms: '1 room open', key: 'noga' }
+    };
+    const l = L[this.props.listing ?? 'florentin'] ?? L['florentin'];
+    const size = this.props.size ?? 'hero';
+    const s = this.props.state ?? 'interested';
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const hero = size === 'hero', grid = size === 'grid';
+    const sub = s === 'pending their answer' ? 'they saw 3 people this week · deciding' : s === 'interested' ? l.rooms + ' · posted 3h ago' : l.rooms;
+    const custom = this.props.subtitle || '';
+    return {
+      c: P[theme], theme, l, state: s, days: this.props.days ?? 2, sub: custom || sub, gridSub: custom || (l.street + ' · ' + l.price), href: this.props.href ?? '#',
+      chat: !!this.props.chat, onChat: this.props.onChat ?? (() => {}),
+      slot: 'sl-' + size + '-' + l.key,
+      isHero: hero, isGrid: grid, isWide: !grid,
+      w: grid ? '172px' : '356px', h: hero ? '176px' : grid ? '140px' : '132px',
+      inset: hero ? '11px' : grid ? '9px' : '10px', chipSize: hero ? 'regular' : 'small',
+      scrimPad: hero ? '18px 14px 12px' : '14px 14px 11px', titleSize: hero ? '16px' : '15px', priceSize: hero ? '19px' : '17px'
+    };
+  }
+}
+</script>
+</body>
+</html>

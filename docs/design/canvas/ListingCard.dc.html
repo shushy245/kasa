@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · listing card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<article style="width: 356px; background: {{c.surface}}; border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px {{c.shadow}}; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="position: relative; height: 150px">
+<image-slot id="{{ l.slot }}" shape="rect" placeholder="{{ l.photo }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot>
+<div style="position: absolute; top: 12px; inset-inline-start: 12px">
+<dc-import name="StateChip" state="{{ state }}" days="{{ days }}" on-photo="{{ true }}" theme="{{ theme }}" hint-size="180px,24px"></dc-import>
+</div>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-size: 17px; font-weight: 500">{{ l.title }}</span>
+<span style="font-weight: 500; font-size: 22px; white-space: nowrap">{{ l.price }}</span>
+</div>
+<div style="font-size: 13px; color: {{c.muted}}">{{ l.facts }}</div>
+<sc-if value="{{ showPosted }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<dc-import name="Badge" kind="fact" label="posted 3h ago" theme="{{ theme }}" hint-size="96px,24px"></dc-import>
+<dc-import name="Badge" kind="verified" size="small" label="kasa verified · we've been here" theme="{{ theme }}" hint-size="190px,24px"></dc-import>
+</div>
+</sc-if>
+<sc-if value="{{ showViewings }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><dc-import name="Badge" kind="fact" label="2 viewings scheduled" theme="{{ theme }}" hint-size="140px,24px"></dc-import></div>
+</sc-if>
+<sc-if value="{{ showReview }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex"><button type="button" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; color: {{c.text}}; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 8px 12px; min-height: 44px; cursor: pointer">did the viewing happen?</button></div>
+</sc-if>
+<sc-if value="{{ showDeciding }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><dc-import name="Badge" kind="fact" label="they saw 3 people this week · deciding" theme="{{ theme }}" hint-size="240px,24px"></dc-import></div>
+</sc-if>
+<sc-if value="{{ showWaiting }}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid {{c.hairline}}; padding-top: 10px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-weight: 480; font-size: 15px; line-height: 1.3">they're taking their time on this one - want me to keep it warm, or move on? your call.</div>
+<button type="button" onClick="{{ onMoveOn }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 6px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-end">move on</button>
+</div>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid {{c.hairline}}; padding-top: 10px">
+<div style="display: flex">
+<image-slot id="{{ l.slotA }}" shape="circle" placeholder="" style="width: 28px; height: 28px; display: block; border: 2px solid {{c.surface}}; border-radius: 9999px"></image-slot>
+<image-slot id="{{ l.slotB }}" shape="circle" placeholder="" style="width: 28px; height: 28px; display: block; border: 2px solid {{c.surface}}; border-radius: 9999px; margin-inline-start: -8px"></image-slot>
+</div>
+<span style="font-size: 13px; color: {{c.muted}}">{{ l.people }}</span>
+</div>
+</div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"listing":{"editor":"enum","options":["florentin","old north","lev hair","noga"],"default":"florentin"},"state":{"editor":"enum","options":["interested","considering","matched","viewing scheduled","review pending","pending their answer","waiting on the household"],"default":"interested"},"days":{"editor":"int","min":1,"max":30,"default":2},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onMoveOn":{"editor":null},"$preview":{"width":356,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb', shadow: 'rgba(138,131,120,0.16)' },
+      dark: { surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138', shadow: 'rgba(0,0,0,0.28)' }
+    };
+    const L = {
+      'florentin': { title: 'florentin · vitruv st', price: '₪3,400', facts: '3br · 1 room open · 2nd floor, no elevator · big shared balcony · all-in per month', people: 'tomer 27 · rotem 25', photo: 'florentin - warm light, plants, tile floors', key: 'florentin' },
+      'old north': { title: 'old north · near basel square', price: '₪3,900', facts: '4br · 2 rooms open · elevator · 12 min walk to the beach · all-in each, per month', people: 'yuval 29 · shira 26', photo: 'old north - balcony facing the street', key: 'oldnorth' },
+      'lev hair': { title: 'lev hair · off king george', price: '₪4,200', facts: '3br · 1 room open · renovated kitchen · tiny mirpeset · no pets · all-in per month', people: 'ariel 28 · dan 30', photo: 'lev hair - renovated kitchen, city light', key: 'levhair' },
+      'noga': { title: 'noga · jaffa border', price: '₪3,100', facts: '3br · 1 room open · rooftop access · older building with character · all-in per month', people: 'sasha 27 · lior 26', photo: 'noga - rooftop, sea breeze', key: 'noga' }
+    };
+    const base = L[this.props.listing ?? 'florentin'] ?? L['florentin'];
+    const l = { ...base, slot: 'photo-' + base.key, slotA: 'face-' + base.key + '-a', slotB: 'face-' + base.key + '-b' };
+    const s = this.props.state ?? 'interested';
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      c: P[theme], theme, l, state: s, days: this.props.days ?? 2,
+      showPosted: s === 'interested', showViewings: s === 'viewing scheduled', showReview: s === 'review pending',
+      showDeciding: s === 'pending their answer', showWaiting: s === 'waiting on the household',
+      onMoveOn: this.props.onMoveOn ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

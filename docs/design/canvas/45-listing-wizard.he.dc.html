@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>kasa · 45 שלב 3 מאפיינים</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="rtl" lang="he" style="width: 390px; height: 872px; display: flex; font-family: 'Frank Ruhl Libre', serif; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="שלב 3, מאפיינים" style="display: flex; flex-direction: column; gap: 8px">
+<span dir="ltr" style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}; align-self: flex-start">45 · step 3 · he rtl</span>
+<div data-screen-label="45 step 3 hebrew" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">לפרסם את החדר</h1>
+<dc-import name="WizardStepper" steps="{{ steps }}" current="{{ two }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">מה בעל הבית מבקש מדייר חדש?</span>
+<dc-import name="OptionChips" mode="single" options="{{ landlord }}" selected="{{ pick }}" theme="{{ theme }}" hint-size="420px,168px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="הבא - קיבולת" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme], two: 2, pick: [4],
+      steps: ['תמונות', 'שכירות וחשבונות', 'מאפיינים', 'קיבולת', 'ביקורים'],
+      landlord: ['ערבים', 'שטר חוב', 'פיקדון או ערבות בנקאית', 'שום דבר נוסף', 'אשאל את בעל הבית']
+    };
+  }
+}
+</script>
+</body>
+</html>

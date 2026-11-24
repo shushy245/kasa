@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 33b viewing type at booking</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="dana, a slot tapped" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">33b · dana - a slot tapped, in person leads</span>
+<div data-screen-label="33b dana viewing type" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="florentin · tomer &amp; rotem" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<dc-import name="InlineScheduling" selected="wed 2 · 19:00" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+<div style="position: absolute; inset: 0; background: {{c.scrim}}"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex">
+<dc-import name="Sheet" title="how are you seeing it?" button="" theme="{{ theme }}" hint-size="390px,260px"><dc-import name="OptionChips" mode="single" options="{{ inPersonFirst }}" selected="{{ first }}" theme="{{ theme }}" hint-size="350px,110px"></dc-import></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="lena, a slot tapped" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">33b · lena, abroad - live video leads</span>
+<div data-screen-label="33b lena viewing type" style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="old north · shira &amp; yuval" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<dc-import name="InlineScheduling" slots="{{ lenaSlots }}" selected="thu 10 · 18:00" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+<div style="position: absolute; inset: 0; background: {{c.scrim}}"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex">
+<dc-import name="Sheet" title="how are you seeing it?" button="" theme="{{ theme }}" hint-size="390px,260px"><dc-import name="OptionChips" mode="single" options="{{ videoFirst }}" selected="{{ first }}" theme="{{ theme }}" hint-size="350px,110px"></dc-import></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="the host's view of a live video booking" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">33b · the host's view - a live video booking</span>
+<div data-screen-label="33b host live video" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="lena's joining by video thu 10, 18:00. she's still abroad. one of you walks her through on the call." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="host" active="chats" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","finder","host-live-video"],"default":"all"},"$preview":{"width":1250,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('finder');
+    s.k2 = show === 'all';
+    s.k3 = on('host-live-video');
+    return { show, s, rootW: show === 'all' ? 1250 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb', scrim: 'rgba(38,38,36,0.28)' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138', scrim: 'rgba(0,0,0,0.45)' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme],
+      inPersonFirst: ['in person', 'live video with them'],
+      videoFirst: ['live video with them', 'in person'],
+      first: [0],
+      lenaSlots: ['thu 10 · 18:00', 'sun 13 · 11:00']
+    };
+  }
+}
+</script>
+</body>
+</html>

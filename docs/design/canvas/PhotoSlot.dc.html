@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · photo slot</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 360px; box-sizing: border-box; background: {{c.raised}}; border: {{ cardBorder }}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="font-size: 15px; font-weight: 500">{{ room }}</span>
+<span style="font-size: 13px; font-weight: {{ countWeight }}; color: {{ countColor }}">{{ countText }}</span>
+</div>
+<div style="border: {{ slotBorder }}; border-radius: 14px; display: flex">
+<image-slot id="{{ slotId }}" shape="rounded" radius="14" placeholder="{{ placeholder }}" style="width: 100%; height: 180px; display: block"></image-slot>
+</div>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+<span role="alert" style="font-size: 13px; line-height: 1.35; color: {{c.text}}">that looks like the kitchen, not the shower. try again?</span>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"room":{"editor":"enum","options":["living room","kitchen","room","shower","balcony","mamad"],"default":"living room"},"count":{"editor":"int","min":0,"max":12,"default":0},"state":{"editor":"enum","options":["empty","filled","error"],"default":"empty"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const room = this.props.room ?? 'living room';
+    const state = this.props.state ?? 'empty';
+    const n = Number(this.props.count ?? 0) || 0;
+    const filled = state === 'filled';
+    const error = state === 'error';
+    return {
+      c, room,
+      countText: n + (n === 1 ? ' photo' : ' photos'),
+      countColor: filled ? c.positive : c.muted,
+      countWeight: filled ? 500 : 440,
+      cardBorder: error ? `2px solid ${c.accent}` : `1px solid ${c.hairline}`,
+      slotBorder: state === 'empty' ? `1.5px dashed ${c.hairline}` : '0px solid transparent',
+      placeholder: 'add the ' + room,
+      slotId: 'photo-' + room.replace(/[^a-z0-9]+/g, '-'),
+      isError: error
+    };
+  }
+}
+</script>
+</body>
+</html>

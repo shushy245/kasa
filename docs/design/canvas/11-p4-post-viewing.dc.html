@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 11 the paired panels · p4 · post-viewing</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 2150px; height: 1000px; display: flex; flex-direction: column; gap: 24px; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="height: 48px; display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="previous step" onClick="{{ prev }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid {{ c.hairline }}; background: transparent; color: {{ c.text }}; font-family: inherit; font-size: 15px; cursor: pointer">back</button>
+<button type="button" aria-label="next step" onClick="{{ next }}" style="height: 44px; padding: 0 22px; border-radius: 22px; border: none; background: {{ c.accent }}; color: #fdf8f0; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">{{ nextLabel }}</button>
+<span style="font-family: ui-monospace, monospace; font-size: 12px; color: {{ c.muted }}">{{ stepLabel }}</span>
+</div>
+<div style="position: relative; display: flex; gap: 80px; align-items: flex-start">
+<span aria-hidden="true" style="position: absolute; left: 16px; right: 0; top: 20px; height: 1px; background: {{ c.hairline }}"></span>
+<section aria-label="step 1, both sides" style="position: relative; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; opacity: {{ o.s1 }}; transition: opacity 200ms">
+<div style="height: 40px; display: flex; align-items: center; gap: 12px; background: {{ c.ground }}; padding-right: 12px; align-self: flex-start">
+<span style="width: 32px; height: 32px; border-radius: 16px; box-sizing: border-box; border: 1.5px solid {{ c.accent }}; background: {{ m.s1.bg }}; color: {{ m.s1.fg }}; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 13px">1</span>
+<span style="font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: {{ c.muted }}">both sides</span>
+<span style="font-size: 17px; font-weight: 500">35 · did it happen</span>
+</div>
+<div style="display: flex; gap: 40px; align-items: flex-start"><dc-import name="35-did-it-happen" theme="{{ theme }}" show="finder" hint-size="390px,872px"></dc-import><dc-import name="35-did-it-happen" theme="{{ theme }}" show="host" hint-size="390px,872px"></dc-import></div>
+</section>
+<section aria-label="step 2, both sides" style="position: relative; display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; opacity: {{ o.s2 }}; transition: opacity 200ms">
+<div style="height: 40px; display: flex; align-items: center; gap: 12px; background: {{ c.ground }}; padding-right: 12px; align-self: flex-start">
+<span style="width: 32px; height: 32px; border-radius: 16px; box-sizing: border-box; border: 1.5px solid {{ c.accent }}; background: {{ m.s2.bg }}; color: {{ m.s2.fg }}; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 13px">2</span>
+<span style="font-family: ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; color: {{ c.muted }}">both sides</span>
+<span style="font-size: 17px; font-weight: 500">36 · the dispute</span>
+</div>
+<dc-import name="36-the-dispute" theme="{{ theme }}" hint-size="390px,872px"></dc-import>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2150,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { ground: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb', accent: '#e07a5f' },
+      dark: { ground: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138', accent: '#e07a5f' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const c = P[theme];
+    const labels = ["both sides \u00b7 35 \u00b7 did it happen", "both sides \u00b7 36 \u00b7 the dispute"];
+    const n = 2;
+    const step = (this.state && this.state.step) || 0;
+    const o = {}, m = {};
+    for (let i = 1; i <= n; i++) {
+      o['s' + i] = step === 0 || step === i ? 1 : 0.28;
+      const on = step === 0 || step === i;
+      m['s' + i] = { bg: on ? c.accent : 'transparent', fg: on ? '#fdf8f0' : c.accent };
+    }
+    return {
+      theme, c, o, m,
+      stepLabel: step === 0 ? 'the whole moment · press play to step through it' : 'step ' + step + ' of ' + n + ' · ' + labels[step - 1],
+      nextLabel: step === 0 ? 'play' : step === n ? 'start over' : 'next',
+      next: () => this.setState({ step: step >= n ? 0 : step + 1 }),
+      prev: () => this.setState({ step: step <= 1 ? 0 : step - 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>

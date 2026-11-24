@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 22 anchors</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="anchors, the list" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">22 · anchors - from profile · each one removable</span>
+<div data-screen-label="22 anchors list" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="anchors" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the places you actually care about. everything i measure, i measure from here." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<dc-import name="ListRow" title="the beach" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="gan meir" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="tel aviv university" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<dc-import name="Button" variant="secondary" label="add a place" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="profile" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="anchors, add a place open" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">22 · "add a place" opens a search field</span>
+<div data-screen-label="22 anchors add a place" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="anchors" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the places you actually care about. everything i measure, i measure from here." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<dc-import name="ListRow" title="the beach" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="gan meir" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="tel aviv university" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<dc-import name="TextField" label="add a place" value="" placeholder="" helper="" error="{{ false }}" optional="{{ false }}" theme="{{ theme }}" hint-size="360px,80px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="profile" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="anchors, place not found" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">22 · error - the place isn't on the map</span>
+<div data-screen-label="22 anchors error" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="anchors" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the places you actually care about. everything i measure, i measure from here." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 8px">
+<dc-import name="ListRow" title="the beach" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="gan meir" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="tel aviv university" caption="" action="remove" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<dc-import name="TextField" label="add a place" value="the corner place" placeholder="" helper="i can't find that one on the map. try the street name?" error="{{ true }}" optional="{{ false }}" theme="{{ theme }}" hint-size="360px,110px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="profile" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1250,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme] };
+  }
+}
+</script>
+</body>
+</html>

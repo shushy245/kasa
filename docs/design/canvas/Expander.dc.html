@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · expander</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; display: flex; flex-direction: column; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<button type="button" aria-expanded="{{ expanded }}" onClick="{{ toggle }}" style="font-family: inherit; font-variation-settings: inherit; background: none; border: none; border-top: 1px solid {{c.hairline}}; padding: 14px 4px 4px; min-height: 48px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: {{c.muted}}">
+<span style="font-size: 13px">{{ title }}</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{ chevron }}"><path d="M6 9 L12 15 L18 9"></path></svg>
+</button>
+<sc-if value="{{ isOpen }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 4px 4px; font-size: 14px; line-height: 1.45; white-space: pre-line">{{ content }}</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"title":{"editor":"text","default":"the full picture"},"open":{"editor":"boolean","default":false},"content":{"editor":"text","default":"[what opens here]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onToggle":{"editor":null},"$preview":{"width":360,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const open = (this.state && this.state.open !== undefined) ? this.state.open : !!this.props.open;
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      title: this.props.title ?? 'the full picture',
+      content: this.props.content ?? '[what opens here]',
+      isOpen: open, expanded: open ? 'true' : 'false',
+      chevron: open ? 'rotate(180deg)' : 'none',
+      toggle: () => { this.setState({ open: !open }); if (this.props.onToggle) this.props.onToggle(!open); }
+    };
+  }
+}
+</script>
+</body>
+</html>

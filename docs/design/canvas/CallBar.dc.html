@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · call bar</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootWidth }}; box-sizing: border-box; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<sc-if value="{{ isHeader }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: {{c.bg}}; border-bottom: 1px solid {{c.hairline}}; min-height: 72px; box-sizing: border-box">
+<button type="button" aria-label="back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: {{c.text}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5 L7 12 L14 19"></path></svg></button>
+<image-slot id="{{ slotId }}" shape="circle" placeholder="" style="width: 40px; height: 40px; display: block; flex: none"></image-slot>
+<span style="flex: 1; font-size: 17px; font-weight: 520">{{ person }}</span>
+<button type="button" aria-label="voice call" onClick="{{ onVoice }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: {{c.surface}}; border: none; border-radius: 9999px; color: {{c.text}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4 H9.5 L11 8.5 L8.8 10 C9.8 12.2 11.8 14.2 14 15.2 L15.5 13 L20 14.5 V17.5 C20 18.9 18.9 20 17.5 20 C10.6 20 4 13.4 4 6.5 C4 5.1 5.1 4 6.5 4 Z"></path></svg></button>
+<button type="button" aria-label="video call" onClick="{{ onVideo }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: {{c.surface}}; border: none; border-radius: 9999px; color: {{c.text}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="6.5" width="12" height="11" rx="3"></rect><path d="M15.5 10.5 L20.5 7.5 V16.5 L15.5 13.5 Z"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ isInCall }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 18px; background: {{c.positive}}; color: {{c.onAccent}}; min-height: 64px; box-sizing: border-box; border-radius: 20px">
+<span style="width: 8px; height: 8px; border-radius: 9999px; background: {{c.onAccent}}; flex: none"></span>
+<span style="flex: 1; display: flex; align-items: baseline; gap: 8px; font-size: 15px; font-weight: 500">{{ person }}<sc-if value="{{ hasTimer }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 440; font-variant-numeric: tabular-nums">{{ timer }}</span></sc-if></span>
+<button type="button" aria-label="hang up" onClick="{{ onHangUp }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: {{c.accent}}; border: none; border-radius: 9999px; color: {{c.onAccent}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14 C3.5 11 7.3 9 12 9 C16.7 9 20.5 11 20.5 14 L18 15.5 L15.5 14.5 V12.5 C13.3 11.9 10.7 11.9 8.5 12.5 V14.5 L6 15.5 Z"></path></svg></button>
+</div>
+</sc-if>
+<sc-if value="{{ isNotice }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; text-align: center">
+<p style="margin: 0; font-size: 13px; line-height: 1.4; color: {{c.muted}}">{{ noticeText }}</p>
+<button type="button" onClick="{{ onAction }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.raised}}; color: {{c.text}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 10px 16px; min-height: 44px; cursor: pointer">{{ noticeAction }}</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["header","idle","in-call","missed","dropped","in call"],"default":"header"},"name":{"editor":"text","default":"shira"},"person":{"editor":null},"timer":{"editor":"text","default":""},"slotId":{"editor":"text","default":"call-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onVoice":{"editor":null},"onVideo":{"editor":null},"onHangUp":{"editor":null},"onAction":{"editor":null},"$preview":{"width":390,"height":72}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+    };
+    const raw = this.props.state ?? 'header';
+    const st = raw === 'header' ? 'idle' : raw === 'in call' ? 'in-call' : raw;
+    const noop = () => {};
+    const person = this.props.person ?? this.props.name ?? 'shira';
+    const timer = this.props.timer ?? '';
+    const notice = st === 'missed' || st === 'dropped';
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      isHeader: st === 'idle', isInCall: st === 'in-call', isNotice: notice,
+      rootWidth: notice ? '360px' : '390px',
+      person, timer, hasTimer: timer !== '',
+      noticeText: st === 'missed' ? person + ' tried you. call back?' : 'the call dropped. try again, or just message.',
+      noticeAction: st === 'missed' ? 'call back' : 'try again',
+      onAction: this.props.onAction ?? noop,
+      slotId: this.props.slotId ?? 'call-face',
+      onVoice: this.props.onVoice ?? noop, onVideo: this.props.onVideo ?? noop, onHangUp: this.props.onHangUp ?? noop
+    };
+  }
+}
+</script>
+</body>
+</html>

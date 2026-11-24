@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 35 did it happen</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="35 finder prompt" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · finder - the prompt</span>
+<div data-screen-label="35 finder prompt" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 0 15px 40px">
+<p style="margin: 0; padding: 0 8px; font-size: 13px; line-height: 1.4; color: {{c.muted}}; text-align: center">florentin · vitruv st · wednesday, 19:00</p>
+<dc-import name="FriendLineCard" line="did wednesday happen?" answer-a="it happened" answer-b="it didn&#39;t" selected="none" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+<p style="margin: 0; padding: 0 8px; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">ten seconds of debrief, then the big question</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="35 it did not happen" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · after &quot;it didn&#39;t&quot; - who couldn&#39;t make it?</span>
+<div data-screen-label="35 it did not happen" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="FriendLineCard" line="did wednesday happen?" answer-a="it happened" answer-b="it didn&#39;t" selected="b" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+<dc-import name="FriendLineCard" line="who couldn&#39;t make it?" answers="{{ whoOpts }}" selected="none" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="35 another go" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · after &quot;it didn&#39;t&quot; - another go, the free slots</span>
+<div data-screen-label="35 another go" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="want another go? here&#39;s what&#39;s free." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="InlineScheduling" heading="" slots="{{ rebookSlots }}" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,140px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="35 host prompt" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · host side - the same prompt</span>
+<div data-screen-label="35 host prompt" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 0 15px 40px">
+<p style="margin: 0; padding: 0 8px; font-size: 13px; line-height: 1.4; color: {{c.muted}}; text-align: center">dana · wednesday, 19:00</p>
+<dc-import name="FriendLineCard" line="did wednesday happen?" answer-a="it happened" answer-b="it didn&#39;t" selected="none" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+<p style="margin: 0; padding: 0 8px; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">ten seconds of debrief, then the big question</p>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","finder","host"],"default":"all"},"$preview":{"width":1680,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return Object.assign(this.screenVals(), this.showVals());
+  }
+  showVals() {
+    const show = this.props.show ?? 'all';
+    const on = (k) => show === 'all' || show === k;
+    const s = {};
+    s.k1 = on('finder');
+    s.k2 = show === 'all';
+    s.k3 = show === 'all';
+    s.k4 = on('host');
+    return { show, s, rootW: show === 'all' ? 1680 : 390 };
+  }
+  screenVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return { theme, c: P[theme], whoOpts: ['me', 'them', 'we moved it together'], noSel: [], rebookSlots: ['thu 3 · 17:30', 'fri 4 · 11:00', 'sun 6 · 18:00'] };
+  }
+}
+</script>
+</body>
+</html>

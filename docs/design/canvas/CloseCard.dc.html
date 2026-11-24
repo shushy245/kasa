@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · close card</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 170px; display: flex; flex-direction: column; gap: 10px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<button type="button" onClick="{{ onPick }}" style="font-family: inherit; font-variation-settings: inherit; color: {{c.text}}; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 18px 12px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; cursor: pointer">
+<image-slot id="{{ slotId }}" shape="circle" placeholder="face" style="width: 76px; height: 76px; display: block"></image-slot>
+<span style="font-size: 17px; font-weight: 500">{{ name }}</span>
+</button>
+<button type="button" onClick="{{ onElsewhere }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; color: {{c.muted}}; background: none; border: none; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0">filled elsewhere</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"name":{"editor":"text","default":"dana"},"person":{"editor":null},"slotId":{"editor":"text","default":"close-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPick":{"editor":null},"onElsewhere":{"editor":null},"$preview":{"width":170,"height":180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'], name: this.props.person ?? this.props.name ?? 'dana', slotId: this.props.slotId ?? 'close-face',
+      onPick: this.props.onPick ?? (() => {}), onElsewhere: this.props.onElsewhere ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

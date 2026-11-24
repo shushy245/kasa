@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · verified badge and true-fact chip</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="display: flex; align-items: flex-start; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<sc-if value="{{ isVerified }}" hint-placeholder-val="{{ true }}">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: {{fs}}; font-weight: 500; color: {{c.accent}}; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: {{pad}}; white-space: nowrap"><span style="width: {{dot}}; height: {{dot}}; border-radius: 50%; background: {{c.accent}}; flex: none"></span>{{label}}</span>
+</sc-if>
+<sc-if value="{{ isFact }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 11px; color: {{c.muted}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 5px 10px; white-space: nowrap">{{label}}</span>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["verified","fact"],"default":"verified"},"size":{"editor":"enum","options":["regular","small"],"default":"regular"},"label":{"editor":"text","default":"kasa verified · we&#39;ve been here"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":40}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', hairline: '#e5dccb' },
+      dark: { raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', hairline: '#454138' }
+    };
+    const kind = this.props.kind ?? 'verified';
+    const small = (this.props.size ?? 'regular') === 'small';
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      isVerified: kind === 'verified', isFact: kind === 'fact',
+      label: this.props.label ?? (kind === 'fact' ? 'posted 3h ago' : "kasa verified · we've been here"),
+      fs: small ? '11px' : '13px', pad: small ? '5px 10px' : '6px 12px', dot: small ? '5px' : '6px'
+    };
+  }
+}
+</script>
+</body>
+</html>

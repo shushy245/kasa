@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 25 the scout report</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; height: 1180px; display: flex; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="the scout report, old north" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">25 · the scout report - old north · equal weight · no score anywhere</span>
+<div data-screen-label="25 scout report" style="width: 390px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="old north · near basel square" subtitle="what i see for you here" theme="{{ theme }}" hint-size="390px,74px"></dc-import>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 12px 15px 24px">
+<div style="display: flex; gap: 11px; align-items: flex-start">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #e07a5f; display: flex; align-items: center; justify-content: center; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fdf8f0" stroke-width="2" stroke-linejoin="round"><path d="M4 11 L12 4.5 L20 11 V19.5 H4 Z"></path></svg></span>
+<p style="margin: 0; font-weight: 480; font-size: 16px; line-height: 1.35">i weighed this one honestly - here's the good and the real, side by side.</p>
+</div>
+
+<dc-import name="ScoutReport" kind="why it fits" items="{{ fits }}" theme="{{ theme }}" hint-size="360px,380px"></dc-import>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<dc-import name="ScoutReport" kind="worth knowing" items="{{ worth }}" theme="{{ theme }}" hint-size="360px,300px"></dc-import>
+<div style="padding: 0 4px; display: flex">
+<dc-import name="PendingPartnerTag" theme="{{ theme }}" hint-size="300px,24px"></dc-import>
+</div>
+</div>
+
+<dc-import name="Expander" title="the full picture" open="{{ false }}" theme="{{ theme }}" hint-size="100%,48px"></dc-import>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    return {
+      theme, c: P[theme],
+      fits: [
+        "someone's cooking, music on - friday lunches are a ritual here",
+        '12 min walk to the beach you asked for',
+        '₪3,900 all-in, inside your range',
+        "shira's english is native - soft landing while your hebrew warms up",
+        'shira studied at tau too',
+        'noa vouched for both of you'
+      ],
+      worth: [
+        "two rooms open - they'd love a pair, and you're searching solo",
+        "yuval's an early riser and you're a 23:00-kitchen person",
+        "no fellow-olim in the flat, and you said you'd prefer that",
+        "the landlord wants a guarantor. you don't have one - a digital guarantee covers it, and i'll set it up."
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

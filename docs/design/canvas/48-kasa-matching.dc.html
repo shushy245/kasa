@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · 48 the listing enters kasa's matching</title>
+<script src="./support.js"></script>
+<script src="./image-slot.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 820px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+
+<section aria-label="in matching" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48 · in kasa's matching</span>
+<div data-screen-label="48 in matching" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="your flat's in kasa's own matching now, not just your link. i'll bring you people one at a time, only the ones who fit. nobody's browsing you." theme="{{ theme }}" hint-size="360px,136px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="with matches" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48 · with matches</span>
+<div data-screen-label="48 with matches" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="your flat's in kasa's own matching now, not just your link. i'll bring you people one at a time, only the ones who fit. nobody's browsing you." theme="{{ theme }}" hint-size="360px,136px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="{{ fitLine }}" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<div style="padding: 12px 15px 12px; display: flex; flex-direction: column">
+<dc-import name="Button" variant="primary" label="meet the first one" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"fits":{"editor":"int","min":1,"max":20,"default":4},"$preview":{"width":820,"height":872}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', text: '#262624', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
+    };
+    const theme = this.props.theme === 'dark' ? 'dark' : 'light';
+    const n = Number(this.props.fits ?? 4) || 4;
+    return { theme, c: P[theme], fitLine: n + (n === 1 ? ' person already fits it' : ' people already fit it') + ". first one's waiting." };
+  }
+}
+</script>
+</body>
+</html>
