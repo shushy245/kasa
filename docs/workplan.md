@@ -3,6 +3,7 @@
 - **status:** approved by shalev, 24 november 2026.
 - **the first rule:** shalev's technical practice matters more than the project or the code. claude never skips a stage of his involvement (`CLAUDE.md`, "my practice comes first"), and phase 0.1's hook enforces it.
 - **date:** 24 november 2026
+- **additions:** the interview layer (§7b), phase 1.2 split into 1.2a and 1.2b with 1.2a moved after 0.6, and deeper 0.6, 0.9, 1.4, 1.5, 3.2 and 5.1. approved by shalev, 1 december 2026. source: `docs/study_guide.md`
 - **sources:** `docs/goals.md`, `docs/product/bible.md` v3.1, `docs/product/mvp-screens-spec.md`, `docs/product/mvp-journey-map.md`, `docs/product/working-state.md` §2c and §4.11, `docs/design/README.md`
 
 this file is the thing to follow. if you're ever lost, come back here: §1 says where we are, the phase card says what to do, §3 says what was already agreed.
@@ -53,13 +54,14 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | 0.4 | the domain model and data boundaries | m0 | not started | - |
 | 0.5 | events, the outbox and privacy by design | m0 | not started | - |
 | 0.6 | the broker and the walking skeleton | m0 | not started | - |
+| 1.2a | whatsapp, sending reliably (runs here, after 0.6) | m1 | not started | - |
 | 0.7 | the synthetic cast | m0 | not started | - |
 | 0.8 | geo ingestion | m0 | not started | - |
 | 0.9 | routing and derived distances | m0 | not started | - |
 | 0.10 | the llm foundation and the allergy check | m0 | not started | - |
 | 0.11 | the frontend foundation | m0 | not started | - |
 | 1.1 | entry and sign-in | m1 | not started | - |
-| 1.2 | whatsapp, for real | m1 | not started | - |
+| 1.2b | whatsapp, receiving replies and statuses | m1 | not started | - |
 | 1.3 | the conversation engine and host onboarding | m1 | not started | - |
 | 1.4 | the host link, the intake and the host match screen | m1 | not started | - |
 | 1.5 | the listing wizard and media | m1 | not started | - |
@@ -104,12 +106,12 @@ checked against standard industry planning practice, as a product lead and a tec
 
 1. **a walking skeleton first.** phase 0.6 sends one thin request through every layer (http, postgres, the outbox, the broker, a python worker, whatsapp, the ui) before any feature exists. every later phase adds depth to a path that already works, so integration never comes as a surprise at the end.
 2. **vertical slices after that.** from m1 on, every phase ends with something a person can do, from the screen down to the database. no phase builds a layer nobody uses yet. the exceptions are 0.8, 0.9 and 0.10 (geo, routing, the llm check), which run with no screen on the synthetic cast. their output reaches screens in 1.5, 2.1 and 2.6. that's the price of principle 10.
-3. **risk first.** the product's biggest risk is the host side (working state §6, r2), so m1 is the host side. the biggest technical unknowns (the routing engine, llm quality, whatsapp webhooks) all land by phase 1.2, early enough to change course.
+3. **risk first.** the product's biggest risk is the host side (working state §6, r2), so m1 is the host side. the biggest technical unknowns (the routing engine, llm quality, whatsapp webhooks) all land by phase 1.2b, early enough to change course.
 4. **decisions at the last responsible moment.** each crossroads sits in the phase that needs it, not earlier. deciding the embedding model in phase 0 would mean deciding blind.
 5. **milestones you can demo.** every milestone ends on a journey-map lane run as an end-to-end test. "done" means the story works, not just that the code exists.
 6. **shift left on quality.** tdd, security and observability start in phase 0 and are part of every phase's definition of done (§7). they aren't a cleanup phase at the end. m5 measures and drills them; it doesn't introduce them.
 7. **no real users: a synthetic cast.** goals §2 says no real users for now. phase 0.7 builds the journey map's cast plus a generator for load, so every flow is tested against realistic fake people in hebrew and english.
-8. **one session per phase.** each phase is sized to fit, and is split if it doesn't. 34 mvp phases means about 34 sessions before post-mvp.
+8. **one session per phase.** each phase is sized to fit, and is split if it doesn't. 35 mvp phases means at least 35 sessions before post-mvp. an honest estimate is 1.5 to 2.5 phases a week, because each phase carries shalev's adrs, hand-written code, drill and explain-back.
 9. **a technology appears only where a bible feature forces it** (goals §0.3). §3 lists each target's home.
 10. **the target technologies come early.** redis, the broker, postgis and the llm check each get a real home in the first third of the mvp phases (0.1 to 0.11), before any feature ui: the broker in 0.6, postgis in 0.8, redis in 0.9 (the routing cache, then the rate limiter in 1.1) and the llm check in 0.10. the bible allows this order: geo and routing serve tier-1 listing facts (§9.2), the allergy check serves finder onboarding (§7), and none of them needs its screen first. it costs three phases with no screen (principle 2), and the allergy check's interface is set before the conversation that calls it (principle 4). that interface is small, text in and a validated result out, so the risk is low. set on 24 november 2026 at shalev's request.
 
@@ -135,13 +137,13 @@ decided in conversation on 24 november 2026. these are directions, not adrs: eac
 | postgres, in depth | 0.4, 0.5, 3.2, 5.2 | the verdict, cap and slot rules (§8.1, §9.1, §11.5). the outbox for every event. one zero-downtime migration |
 | postgis and the geo stack | 0.8, 0.9, 2.2 | tier-1 derived facts (§9.2), anchors (§7.3), neighbourhoods (§15) |
 | pgvector | 2.2 | matching rag |
-| redis | 0.9, 0.10, 1.1, 1.2, 1.4, 2.2, 2.3, 2.4, 3.1 | the routing cache, the llm quota limiter and result cache, phone codes and sessions with expiry, the rate limiter on phone codes and the link intake, idempotency keys for webhooks and taps, the burst cache on the public link page, the embedding and re-rank caches, the reveal queue as a sorted set, chat fan-out and the connection registry |
+| redis | 0.9, 0.10, 1.1, 1.2a, 1.2b, 1.4, 2.2, 2.3, 2.4, 3.1 | the routing cache, the whatsapp send pacing (if 1.2a's adr puts it there), the llm quota limiter and result cache, phone codes and sessions with expiry, the rate limiter on phone codes and the link intake, idempotency keys for webhooks and taps, the burst cache on the public link page, the embedding and re-rank caches, the reveal queue as a sorted set, chat fan-out and the connection registry |
 | the broker | 0.6, 0.9, then every m1-m3 phase | derived distances, re-embedding, timed sends, whatsapp |
 | llm, rag, agent, mcp | 0.10, 1.6, 2.1, 2.2, 2.3, 4.3 | the uses in the list above. the agent and the mcp server live in the case desk (4.3), with approval before any action |
 | operations | 0.2, 0.6, 5.1, 5.2 | traces across every hop, one slo, k6, the drills |
 | authorization and rls | 0.4, every phase after | the boundaries in §6 below |
 | ai-native workflow | 0.1 and every phase | the hook, the adrs, the eval harness |
-| whatsapp | 1.2 | §17, §22.10 |
+| whatsapp | 1.2a, 1.2b | §17, §22.10 |
 | i18n | 0.11 and every ui phase | §14 |
 | temporal | p1 | the viewing lifecycle (§11.2, §12.3) |
 | aws and terraform | p2 | the mandatory videos in s3 (§8.3), then the deploy |
@@ -167,7 +169,7 @@ decided in conversation on 24 november 2026. these are directions, not adrs: eac
 | the broker: kafka or rabbitmq | 0.6 |
 | where an llm, rag, agent or mcp server belongs | the direction in §3. each use is its own adr in 0.10, 1.6, 2.1, 2.2, 2.3 and 4.3 |
 | the routing engine | 0.9 |
-| the whatsapp number setup | 1.2 |
+| the whatsapp number setup | 1.2b |
 | the order of work | this file, approved by shalev |
 | a listing scraper, as a learning project (raised 1 december 2026). bible lines 573, 769 and 1000 ban scraping, so it needs an adr shalev signs first. kept separate from kasa's real data, local only, with redaction at ingestion. no facebook (its terms ban it); public telegram channels through the official api, or sites whose robots.txt and terms allow it. 0.7 stays fully synthetic | after m5 |
 
@@ -184,7 +186,7 @@ each one is raised again in the phase where it bites.
 | 1 | load-ready engineering (goals §2) against "build for the traffic you have" (§18.21): founder jobs stay manual | 4.2, 4.3 |
 | 2 | an llm near the friend's voice or the fact base (§4.1, §21) | 2.1, 2.3 |
 | 3 | product analytics against the ban on engagement metrics (§21) | 0.5, 4.2 |
-| 4 | real whatsapp templates against §22.10 still being open | 1.2, p3 |
+| 4 | real whatsapp templates against §22.10 still being open | 1.2b, p3 |
 | 5 | free-tier llm prompts against real members' privacy: allergies are health data, and host videos show homes | 0.10, 1.6, p3 |
 | 6 | street view against $0: dropped from the mvp | 2.6 |
 | 7 | phone verification for every account against $0 (about $0.005 per whatsapp authentication message in israel, medium confidence) | 1.1, p3 |
@@ -219,6 +221,35 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - §10's engineering practices hold. anything that bends one is flagged in the phase notes, never bent silently
 - the phase notes are complete: the hand-written piece, numbers, drill, explain-back gaps, phase-end review
 - §1 is updated and `CLAUDE.md` points at the next phase
+- a short stuck/unstuck log in the phase notes: where shalev got stuck and how he got unstuck
+- one readme line per decision: what was chosen, its benefit, its risk and the mitigation
+
+---
+
+## 7b. the interview layer
+
+added 1 december 2026. the standard is `docs/study_guide.md`: its decision template (§3), backend concepts (§4), 25 drill-down questions (§5) and side-project mistakes (§6). shalev's interviews start by about 1 february 2027, so the interview-heavy phases come first where the bible allows it.
+
+**the pack phases.** these phases cover a common interview topic and get an interview pack: 0.4, 0.5, 0.6, 0.8, 0.9, 1.1, 1.2a, 1.2b, 1.4, 1.5, 2.2, 2.4, 2.5, 3.1, 3.2, 3.3, 4.3, 5.1, 5.2. other phases keep the one-page story (§7).
+
+**the interview pack.** in a pack phase it replaces the one-page story, at the same path (`docs/stories/{id}-{name}.md`), and shalev writes it. claude may draft only the skeleton headings and the quiz questions. it holds:
+
+1. the decision in the guide's §3 order: opening line, problem, constraints, role (built, designed or inherited), options, the decision and the single criterion that tipped it, the trade-off including the bad consequences, validation, what breaks at 100x, one thing he'd do differently
+2. a 2-minute walkthrough script in that order, naming the design's weak spot before anyone asks
+3. the quiz log: each question, shalev's answer, the gap, a better answer in his words
+4. the drill: what broke and how he found it
+5. the numbers, each with the machine it ran on (cpu, memory, docker resources)
+6. the stuck/unstuck log
+
+**the phase-end ritual in a pack phase.** shalev gives the 2-minute walkthrough without the repo open. then claude quizzes him from the guide's 25 questions that fit the phase, basic to hard, one at a time, and pushes back on weak answers. this replaces the 3 drill-down questions of the explain-back (§7). about 1.5 hours per pack phase.
+
+**the adr template gets the guide's missing fields:** my role (built, designed or inherited), the single criterion that tipped it, the bad consequences, validation, what breaks at 100x, and one thing i'd do differently. shalev writes those fields, like the decision. the template change belongs to phase 0.1's crossroads on how adrs work.
+
+**load is framed by one scenario, never invented.** "kasa at full size in tel aviv": volumes built from public numbers (for example, how many people look for a room in tel aviv each month), each with its source, written down and labelled as a scenario. phase 0.7's load generator produces it, and every load test uses it. a burst is described as a real event, for example one strong listing that fits many finders at once, with its size taken from the scenario.
+
+**compare, don't boast.** where a test can compare two options (with and without the cache, one worker against four), the comparison is the number that goes in the pack.
+
+**dropped on 1 december 2026, so they are not proposed again:** an email channel (the bible makes whatsapp the only mvp channel), a cache on the reveal card (one card per member, sliced per viewer, so a near-zero hit rate and a leak risk), expiring booking holds (booking is one tap with no checkout step), and an anti-spam limit on contacting hosts (the 4-listing shortlist already caps contact).
 
 ---
 
@@ -289,9 +320,25 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **crossroads:** **the broker: kafka or rabbitmq**, chosen from kasa's requirements (ordering per viewing, delayed sends, replays when the routing engine changes, mvp volume). the python service's shape (fastapi, the worker runtime).
 - **interview:** message bus semantics: delivery guarantees, ordering, replays.
 - **drill:** kill a consumer mid-batch.
-- **i write:** **the idempotent consumer with retries and the dead-letter queue,** including the consumer that stores dead events.
+- **i write:** **the idempotent consumer with retries and the dead-letter queue,** including the consumer that stores dead events, and **the written retry rulebook:** which errors are retried and which never are, exponential backoff with jitter, the attempt cap.
+- **retry decision points (added 1 december 2026):** retry delays done by the broker or by the app. how many attempts before the dead-letter queue. retries at one layer only, and which one. requirement: a failed message is retried sensibly and never retried forever.
 - **numbers:** end-to-end latency. throughput on a k6 smoke run. redelivery counts.
-- **done when:** one request goes from a page through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table.
+- **done when:** one request goes from a page through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table. a permanent error is never retried, and a transient one is retried with backoff and jitter up to the cap.
+
+#### 1.2a whatsapp, sending reliably (runs right after 0.6)
+
+moved here on 1 december 2026, so the notification story exists before interviews start. it needs no screen.
+
+- **requirement:** a viewing reminder or a match-confirmed message is never lost or sent twice, and urgent messages go first.
+- **covers:** §17 and screen 28's outbound messages: fresh-reveal pings, the morning digest, viewing reminders, verdict answers, host applicant pings, the host review link, check-ins. whatsapp is the only channel (no email, §7b).
+- **exercises:** a fake whatsapp provider that injects latency, 429s, 5xx errors, timeouts and duplicate acknowledgements. outbound pacing against meta's daily limit on new business-initiated conversations for a new number (and the 80 messages a second ceiling). priorities. the $0 hard send cap. workers scaled as competing consumers.
+- **crossroads:** where the pacing counter lives (redis, the database, the broker's own limit). priorities as separate queues or a field on the message. what happens when the daily limit is hit (wait, or drop the digest first). how one person's messages keep their order when several workers run, and how the database behind them is protected. how a send is guaranteed once (an idempotency key per message, a sent-record check, both).
+- **interview:** design a notification system (monday.com). rate control for a mailing service (wix). guide questions 4-6, 9-11, 18, 21, 23.
+- **drill:** the fake provider acknowledges a send, then times out and the worker retries. find the double send.
+- **i write:** **the paced, prioritised sender.**
+- **numbers:** duplicate and lost sends per 10k (zero is the target). enqueue-to-send p50 and p95. throughput per worker count (1, 2, 4). backlog drain time. recovery time after killing a worker, postgres, redis and the provider. the machine each test ran on.
+- **done when:** a burst from the §7b scenario drains with zero lost or doubled sends, urgent messages leave before the digest, the daily limit and the send cap hold, and each kill test recovers on its own.
+- **size:** 10-14 hours. an interview pack phase (§7b).
 
 #### 0.7 the synthetic cast
 
@@ -302,7 +349,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **drill:** a seed that isn't repeatable. find the hidden randomness.
 - **i write:** the seeded, repeatable generator core.
 - **numbers:** time to seed 1,000 members and 200 listings.
-- **done when:** one command seeds the journey map's cast. a second command generates load-test volume. both are development-only and can't run against anything else.
+- **done when:** one command seeds the journey map's cast. a second command generates load-test volume from the "kasa at full size in tel aviv" scenario (§7b), with the scenario's numbers and sources written down. both are development-only and can't run against anything else.
 
 #### 0.8 geo ingestion
 
@@ -323,6 +370,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **interview:** caching. fan-out work.
 - **drill:** the routing engine goes down. no distance may appear rather than a wrong one.
 - **i write:** **cache-aside with stampede protection** for routes.
+- **added 1 december 2026:** what happens when redis is down (load on the routing engine and postgres, fail open or closed). route p95 and database load with and without the cache, as a comparison (§7b). stale reads after an anchor change.
 - **numbers:** route p95. cache hit rate. time to compute one listing's full set.
 - **done when:** a seeded listing's address (0.7) produces exact walking times to shelter, rail, bus and supermarket. an anchor change recomputes only what it affects.
 
@@ -363,16 +411,20 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **numbers:** limiter overhead p95. codes blocked in an abuse run.
 - **done when:** all three entry paths work (code, vouch, plain application), pending and decline included, and acceptance lands "you're in" once.
 
-#### 1.2 whatsapp, for real
+#### 1.2b whatsapp, receiving replies and statuses
 
+the sending half moved to 1.2a on 1 december 2026.
+
+- **requirement:** a reply or a status from whatsapp is handled once and ends in the right final state, even when it arrives twice or out of order.
 - **covers:** §17, §22.10. screen 28. the five opt-in capture points.
-- **exercises:** the whatsapp cloud api, webhook signature checks, idempotency keys, delivery statuses, inbound replies, a hard send cap.
-- **crossroads:** **the whatsapp number setup.** how the send cap enforces $0. how inbound replies are routed (check-in replies, "reply here" appeals).
-- **interview:** reliable webhooks. idempotency.
-- **drill:** fail the webhooks, then replay a burst of duplicates.
-- **i write:** the webhook signature check and the idempotency-key dedupe.
-- **numbers:** webhook acknowledgement p95. duplicates absorbed. sends against the cap.
-- **done when:** a real message reaches the test number and its delivery status comes back. opt-in is recorded at each capture point. the cap refuses a send loudly.
+- **exercises:** the whatsapp cloud api, webhook signature checks, answering 200 fast and processing afterwards (meta retries anything else for up to 7 days), deduplication (messages by id, statuses by id plus status), delivery statuses that arrive out of order (a "read" with no "delivered" before it), inbound replies. 1.2a's fake provider now also sends duplicate and out-of-order webhooks, at about 3x the send volume.
+- **crossroads:** **the whatsapp number setup.** how inbound replies are routed (check-in replies, "reply here" appeals). how delivery status is stored: a forward-only state machine, an event log, or last-write-wins. where the dedupe record lives and for how long.
+- **interview:** reliable webhooks. idempotency. guide questions 9, 16, 19, 21.
+- **drill:** fail the webhooks, then replay a burst of duplicates and out-of-order statuses.
+- **i write:** the webhook signature check, the dedupe, and **the forward-only status tracker** (or whichever model the adr picks).
+- **numbers:** webhook acknowledgement p95. duplicates absorbed. out-of-order statuses that ended in the right state (all is the target). sends against the cap.
+- **done when:** a real message reaches the test number and its delivery status comes back. opt-in is recorded at each capture point. a duplicate or late status never moves a message backwards.
+- **size:** the original phase plus about 4 hours. an interview pack phase (§7b).
 
 #### 1.3 the conversation engine and host onboarding
 
@@ -390,6 +442,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **covers:** §9.4, §9.1's consent gate. screens 48b, 48c, 49, 50. the strong-applicant ping.
 - **exercises:** the python matcher's first version (deterministic: dealbreakers, then habits), the typescript-python boundary, the scout-report slice. a redis cache in front of the public link page, because one post in a big group can send hundreds of clicks in an hour, and k6 replays that burst.
 - **crossroads:** how the matcher's first version scores. how typescript and python talk for ranking (a request or events). how the link page cache is invalidated when the household changes.
+- **the cache is a measurement story (added 1 december 2026).** requirement: a facebook post's click burst never slows the page or shows old household details. measure the page under the burst without a cache first. "don't cache" is an allowed answer. if it's cached: p95 and database load with and without it, hit rate, stale reads while the household is edited, stampede on expiry, behaviour when redis is down.
 - **interview:** ranking design.
 - **drill:** an applicant sorted above a dealbreaker clash. find why.
 - **i write:** the matcher's first scoring function: dealbreakers, then habits.
@@ -399,7 +452,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 #### 1.5 the listing wizard and media
 
 - **covers:** §9.2, §8.3. screens 45, 47, and 46's states.
-- **exercises:** in-browser recording, resumable uploads to s3 (the aws emulator locally), a video processing worker.
+- **exercises:** in-browser recording, resumable uploads to s3 (the aws emulator locally), a video processing worker, stripping location data (exif) from photos so a photo never reveals where the home is (§13, added 1 december 2026).
 - **crossroads:** the upload design (pre-signed urls, resumable). how video is processed and stored.
 - **interview:** design large-file uploads.
 - **drill:** cut an upload at 80%.
@@ -510,7 +563,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **drill:** 50 concurrent taps on one slot.
 - **i write:** the slot booking: the exclusion constraint and its transaction.
 - **numbers:** conflicts resolved. booking p95.
-- **done when:** no double booking under the race test, and the address and the call unlock at booking.
+- **done when:** no double booking under the race test (n concurrent taps on one slot, exactly one wins), a double tap or a retried request books once (added 1 december 2026), and the address and the call unlock at booking.
 
 #### 3.3 the viewing lifecycle and strikes
 
@@ -603,6 +656,7 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 - **i write:** the k6 scenario for lena's first session.
 - **numbers:** requests per second at the slo, p95 per key route, cache hit rate, cost per ai request.
 - **done when:** a capacity table exists, and the first bottleneck is named.
+- **to discuss, maybe drop (added 1 december 2026):** push load past the §7b scenario until something breaks, and record what broke and at what number. it backs the "what breaks at 100x" answer (guide questions 18 and 25) with a measurement instead of a guess. it stays outside the tdd flow. shalev decides at the start of this phase whether it stays.
 
 #### 5.2 failure drills, security and the zero-downtime migration
 
@@ -682,12 +736,12 @@ measured against the gaps in goals §1 and the market count in goals §3.
 | queues and events (6) | ordering, consumer groups or competing consumers, retries, the dead-letter queue, replays, idempotency, a consumer killed mid-batch | 0.6 onward |
 | ai coding tools (6) | the decision hook, adrs, claude.md, skills, the eval harness, visible in the repo | 0.1 onward |
 | docker (6) | a compose stack of about ten services | 0.2 |
-| redis (5) | a token-bucket rate limiter, an outbound quota limiter, cache-aside with stampede protection, keys with expiry, idempotency keys, a sorted-set queue, pub/sub fan-out | 0.9, 0.10, 1.1, 1.2, 1.4, 2.4, 3.1 |
+| redis (5) | a token-bucket rate limiter, an outbound quota limiter, cache-aside with stampede protection, keys with expiry, idempotency keys, a sorted-set queue, pub/sub fan-out | 0.9, 0.10, 1.1, 1.2a, 1.2b, 1.4, 2.4, 3.1 |
 | python backend (5, plus 3) | fastapi services, the geo pipeline, the matcher, the llm layer, all tdd'd and strictly typed | 0.6-0.10, 1.4, 2.2, 2.3 |
 | temporal (2) | one workflow against choreography, measured | p1 |
 | owning an architecture end to end (goals §1) | every adr written by you, explained back, and turned into a one-page story | every phase |
 
-**the design-round questions, each with a phase behind it:** caching (0.9), the rate limiter (1.1), message bus semantics (0.6), workflows and timers (3.3, p1), agent design (4.3), proximity search (0.8), data modelling (0.4), authorization and isolation (0.4), plus four classics kasa forces: a chat system (3.1), a booking system (3.2), large-file uploads (1.5) and a feed (2.4).
+**the design-round questions, each with a phase behind it:** caching (0.9), the rate limiter (1.1), message bus semantics (0.6), workflows and timers (3.3, p1), agent design (4.3), proximity search (0.8), data modelling (0.4), authorization and isolation (0.4), plus five classics kasa forces: a notification system with rate control (1.2a, 1.2b), a chat system (3.1), a booking system (3.2), large-file uploads (1.5) and a feed (2.4).
 
 **what makes it hold up in a drill-down:** the "i write" pieces are code you wrote yourself, so you can whiteboard them. the drills are real incident stories you debugged without ai. the numbers come from your own load tests. cost and operations, which 2026 design rounds grade explicitly (goals §3), are measured: cost per llm call, the $0 send cap, one slo.
 
