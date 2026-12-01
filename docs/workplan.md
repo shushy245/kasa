@@ -169,6 +169,7 @@ decided in conversation on 24 november 2026. these are directions, not adrs: eac
 | the routing engine | 0.9 |
 | the whatsapp number setup | 1.2 |
 | the order of work | this file, approved by shalev |
+| a listing scraper, as a learning project (raised 1 december 2026). bible lines 573, 769 and 1000 ban scraping, so it needs an adr shalev signs first. kept separate from kasa's real data, local only, with redaction at ingestion. no facebook (its terms ban it); public telegram channels through the official api, or sites whose robots.txt and terms allow it. 0.7 stays fully synthetic | after m5 |
 
 ---
 
