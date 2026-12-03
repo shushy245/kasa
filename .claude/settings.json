@@ -8,6 +8,32 @@
             "type": "command",
             "command": "uv run --quiet --frozen --project \"$CLAUDE_PROJECT_DIR/tools/decision-log-hook\" python -m decision_log_hook || exit 2",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "uv run --quiet --frozen --project \"$CLAUDE_PROJECT_DIR/tools/involvement-gate\" python -m involvement_gate.edit_block || exit 2",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --frozen --project \"$CLAUDE_PROJECT_DIR/tools/involvement-gate\" python -m involvement_gate.close_gate || exit 2",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --quiet --frozen --project \"$CLAUDE_PROJECT_DIR/tools/involvement-gate\" python -m involvement_gate.close_gate || exit 2",
+            "timeout": 30
           }
         ]
       }

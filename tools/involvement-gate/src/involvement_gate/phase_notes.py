@@ -52,9 +52,16 @@ def read_stage(*, notes: str, stage: Stage) -> str:
     return next((body for heading, body in sections if heading.startswith(prefix)), "")
 
 
+def read_i_write_files(notes: str) -> tuple[str, ...]:
+    """the files the hand-written piece lists, recorded before its commits exist so claude can't touch them."""
+    lines = read_stage(notes=notes, stage=Stage.I_WRITE).splitlines()
+
+    return tuple(_BACKTICKED.findall(_value_after(lines=lines, prefix=_FILES_PREFIX)))
+
+
 def read_i_write(notes: str) -> IWritePiece:
     lines = read_stage(notes=notes, stage=Stage.I_WRITE).splitlines()
-    files = tuple(_BACKTICKED.findall(_value_after(lines=lines, prefix=_FILES_PREFIX)))
+    files = read_i_write_files(notes)
     commits = tuple(sha for sha in _SHA_SEPARATOR.split(_value_after(lines=lines, prefix=_COMMITS_PREFIX)) if sha)
     if files and commits:
         return IWriteDone(files=files, commits=commits)

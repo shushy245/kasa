@@ -1,0 +1,3 @@
+# the keys whose signature proves shalev wrote an "i write" commit (workplan 0.1, the involvement gate).
+# one line per key: `shalev <key type> <public key>`. only shalev edits this file, by hand; the edit block refuses claude.
+# empty means no "i write" commit can pass yet: add the public half of a passphrase-protected key before the first one.

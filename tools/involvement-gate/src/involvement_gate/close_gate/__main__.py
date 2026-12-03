@@ -6,11 +6,11 @@ from decision_log_hook.hook import Allow
 
 from involvement_gate.close_gate.gate import evaluate
 from involvement_gate.git_commits import inspect_commit
+from involvement_gate.repo_paths import ALLOWED_SIGNERS
 
 # claude code blocks only on exit code 2: for PreToolUse it refuses the skill call, for UserPromptSubmit it drops
 # the prompt. stderr goes to claude or to the user. every other non-zero code lets the call through.
 _BLOCK = 2
-_ALLOWED_SIGNERS = Path("tools") / "involvement-gate" / "allowed_signers"
 
 
 def main() -> None:
@@ -22,7 +22,7 @@ def main() -> None:
     verdict = evaluate(
         raw_input=sys.stdin.read(),
         repo_root=repo_root,
-        allowed_signers=repo_root / _ALLOWED_SIGNERS,
+        allowed_signers=repo_root / ALLOWED_SIGNERS,
         inspect_commit=inspect_commit,
     )
     if isinstance(verdict, Allow):

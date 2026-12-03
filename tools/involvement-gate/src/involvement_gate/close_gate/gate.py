@@ -18,6 +18,7 @@ from involvement_gate.gaps import (
     find_gaps,
 )
 from involvement_gate.phase_notes import IWriteDone, read_i_write
+from involvement_gate.repo_paths import PHASES_DIR
 
 # a phase id and slug, like 0.1-repo-tooling-ci-hook. no slash and no leading dot, so it can't leave docs/phases/.
 _STORY_NAME = re.compile(r"[0-9a-z][0-9a-z.-]*")
@@ -44,7 +45,7 @@ def _decide(*, raw_input: str, repo_root: Path, allowed_signers: Path, inspect_c
     story = next(iter(args.split()), "")
     if _STORY_NAME.fullmatch(story) is None:
         return Block(reason=f"involvement gate: /story-done needs a phase's story name, got '{args}'")
-    notes_path = f"docs/phases/{story}.md"
+    notes_path = f"{PHASES_DIR}/{story}.md"
     notes_file = repo_root / notes_path
     if not notes_file.is_file():
         return Block(reason=f"involvement gate: no phase notes at {notes_path}, so {story} can't close")
