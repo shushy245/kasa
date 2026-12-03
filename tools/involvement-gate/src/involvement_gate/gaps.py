@@ -46,9 +46,7 @@ _TEXT_STAGES = (Stage.EXPLAIN_BACK, Stage.DRILL, Stage.PHASE_END_REVIEW)
 
 def find_gaps(*, notes: str, commits: Mapping[str, CommitFacts]) -> list[Gap]:
     """every involvement stage the phase notes don't prove, in a fixed order. empty means the phase may close."""
-    empty_stages: list[Gap] = [
-        StageEmpty(stage=stage) for stage in _TEXT_STAGES if not read_stage(notes=notes, stage=stage)
-    ]
+    empty_stages: list[Gap] = [StageEmpty(stage=stage) for stage in _TEXT_STAGES if _is_empty(notes=notes, stage=stage)]
 
     return [*empty_stages, *_i_write_gaps(notes=notes, commits=commits)]
 

@@ -21,7 +21,8 @@ def _decide(*, raw_input: str, repo_root: Path) -> Verdict:
     path = to_repo_relative(path=changed_path(parse_tool_call(raw_input)), repo_root=repo_root)
     if path is None:
         return Allow()
-    owner = _protected_paths(repo_root).get(path)
+    # without case, since macOS file systems ignore it: ALLOWED_SIGNERS is allowed_signers
+    owner = _protected_paths(repo_root).get(path.casefold())
     if owner is None:
         return Allow()
 
@@ -31,11 +32,11 @@ def _decide(*, raw_input: str, repo_root: Path) -> Verdict:
 
 
 def _protected_paths(repo_root: Path) -> Mapping[str, str]:
-    """every protected path, mapped to where it is listed."""
+    """every protected path, casefolded, mapped to where it is listed."""
     listed = {
-        file: f"listed in {PHASES_DIR}/{notes_file.name}"
+        file.casefold(): f"listed in {PHASES_DIR}/{notes_file.name}"
         for notes_file in sorted((repo_root / PHASES_DIR).glob("*.md"))
         for file in read_i_write_files(notes_file.read_text())
     }
 
-    return {**listed, ALLOWED_SIGNERS: "the allowed signers file, the trust anchor for his signed commits"}
+    return {**listed, ALLOWED_SIGNERS.casefold(): "the allowed signers file, the trust anchor for his signed commits"}

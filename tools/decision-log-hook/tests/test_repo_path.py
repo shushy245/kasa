@@ -23,3 +23,12 @@ def test_a_path_outside_the_repo_has_no_repo_relative_form(tmp_path: Path) -> No
     repo_root.mkdir()
 
     assert to_repo_relative(path=str(tmp_path / "elsewhere.ts"), repo_root=repo_root) is None
+
+
+def test_a_path_spelled_in_another_case_still_matches_the_repo_root(tmp_path: Path) -> None:
+    # macOS file systems ignore case: /Users/x/Repo/apps is the same folder as /users/x/repo/apps
+    repo_root = tmp_path / "Repo"
+    repo_root.mkdir()
+    file = Path(str(repo_root).upper()) / "apps" / "main.ts"
+
+    assert to_repo_relative(path=str(file), repo_root=repo_root) == "apps/main.ts"

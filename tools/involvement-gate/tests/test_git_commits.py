@@ -44,3 +44,13 @@ def test_a_signed_commit_replaced_by_an_amend_is_no_longer_in_history(repo: GitR
 @pytest.mark.parametrize("sha", ["0000000", "not-a-sha", "--all", "HEAD~5"])
 def test_a_sha_git_cannot_resolve_is_missing(*, repo: GitRepo, sha: str) -> None:
     assert inspect_commit(repo_root=repo.root, sha=sha, allowed_signers=repo.allowed_signers) == CommitMissing()
+
+
+def test_a_local_git_config_pointing_at_a_fake_verifier_does_not_count_as_signed(repo: GitRepo) -> None:
+    sha = repo.commit(path="apps/relay.py", signer=Signer.OTHER)
+    repo.use_an_always_happy_verifier()
+
+    facts = inspect_commit(repo_root=repo.root, sha=sha, allowed_signers=repo.allowed_signers)
+
+    assert isinstance(facts, CommitFound)
+    assert facts.signed_by_allowed_key is False

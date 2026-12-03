@@ -87,3 +87,13 @@ def test_a_relative_or_dotted_path_still_matches(repo_root: Path) -> None:
 
 def test_unreadable_input_blocks(repo_root: Path) -> None:
     _assert_blocked_saying(evaluate(raw_input="not json", repo_root=repo_root), "crashed")
+
+
+def test_a_protected_path_spelled_in_another_case_is_blocked(repo_root: Path) -> None:
+    _given_phase(repo_root=repo_root, name="0.5-events", i_write=f"- **files:** `{_RELAY}`")
+
+    verdict = _claude_edits(repo_root=repo_root, path=repo_root / "tools/involvement-gate/ALLOWED_SIGNERS")
+    relay_verdict = _claude_edits(repo_root=repo_root, path=repo_root / _RELAY.upper())
+
+    _assert_blocked_saying(verdict, "ALLOWED_SIGNERS")
+    _assert_blocked_saying(relay_verdict, _RELAY.upper())

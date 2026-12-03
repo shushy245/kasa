@@ -19,8 +19,11 @@ def find_blockers(
 
 
 def _governs_any(*, crossroads: Crossroads, paths: Sequence[str]) -> bool:
-    # full_match: `**` spans any number of folders, and a bare file name matches only at the repo root
-    return any(PurePosixPath(path).full_match(glob) for path in paths for glob in crossroads.globs)
+    # full_match: `**` spans any number of folders, and a bare file name matches only at the repo root.
+    # without case, since macOS file systems ignore it: Apps/x.py is apps/x.py
+    return any(
+        PurePosixPath(path).full_match(glob, case_sensitive=False) for path in paths for glob in crossroads.globs
+    )
 
 
 def _blocker_for(*, crossroads: Crossroads, adr_statuses: Mapping[int, str]) -> Blocker | None:

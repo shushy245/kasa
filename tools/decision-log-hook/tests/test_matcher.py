@@ -47,3 +47,9 @@ def test_every_blocking_crossroads_is_named_once() -> None:
     )
 
     assert blockers == [AdrNotAccepted(crossroads=_CI, adr=3, status="proposed"), NoAdrYet(crossroads=_BROKER)]
+
+
+def test_a_path_spelled_in_another_case_is_still_matched() -> None:
+    blockers = find_blockers(paths=["Apps/Worker/consumer.py"], registry=[_BROKER], adr_statuses={})
+
+    assert blockers == [NoAdrYet(crossroads=_BROKER)]

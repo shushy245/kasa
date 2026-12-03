@@ -42,6 +42,14 @@ class GitRepo:
 
         return self._git("rev-parse", "HEAD")
 
+    def use_an_always_happy_verifier(self) -> None:
+        """a local gpg.ssh.program that claims every signature is good, as claude could set in .git/config."""
+        fake = self.root.parent / "happy-verifier.sh"
+        fake.write_text("#!/bin/sh\necho 'Good \"git\" signature for shalev with ED25519 key SHA256:x'\nexit 0\n")
+        fake.chmod(0o755)
+        self._git("config", "gpg.ssh.program", str(fake))
+        self._git("config", "gpg.program", str(fake))
+
     def amend_unsigned(self) -> str:
         self._git("commit", "-q", "--amend", "--no-gpg-sign", "-m", "amended")
 
