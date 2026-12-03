@@ -57,7 +57,7 @@ option 1, own flags in postgres. keep anchor's design: an append-only history ta
 
 ## what would change my mind (mine)
 
-_written by me._
+if flag reads get slow or the cache causes stale bugs, and if flag read issues go silent and hard to define
 
 ## claude's view (only if i ask, after my decision)
 
