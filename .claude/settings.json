@@ -32,7 +32,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "uv run --quiet --frozen --project \"$CLAUDE_PROJECT_DIR/tools/involvement-gate\" python -m involvement_gate.close_gate || exit 2",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/tools/involvement-gate/prompt-hook.sh\"",
             "timeout": 30
           }
         ]
