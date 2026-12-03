@@ -56,3 +56,4 @@ a hook blocks code for a crossroads that has no `accepted` adr. claude code buil
 - block, not warn.
 - when it blocks, name the adr it's waiting on, or say that no adr exists yet.
 - run on every code change claude makes, so no crossroads can be coded around it.
+- [0003](0003-the-ci-provider.md) · the ci provider · proposed · - · phase 0.1
