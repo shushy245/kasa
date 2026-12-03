@@ -1,7 +1,7 @@
 # 0005 - how feature flags work
 
-- **status:** proposed
-- **date:** 2026-12-03 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-03 (accepted: 2026-12-03)
 - **workplan phase:** 0.2
 - **bible sections and screens:** none directly. goals §5, "product signals": feature flags for rollouts
 - **interview question it maps to:** how do you ship a risky change without a risky deploy?
