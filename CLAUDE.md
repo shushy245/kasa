@@ -52,6 +52,8 @@ the bible tags everything [mvp] or [traffic · §23.n]. build [mvp] only, plus a
 | `docs/design/` | the finished mvp design; `README.md` first | any ui work |
 | `docs/design/design-master-prompt-v2.md` | how the design was briefed and checked | only to trace a design intent |
 | `docs/decisions/` | adrs, the index, the rules (`README.md`) | before any crossroads |
+| `docs/python-conventions.md` | the house rules in python form (adr 0002) | before writing or reviewing python |
+| `docs/python-primer.md` | python mapped to typescript, grown per phase | when python lands; add the phase's new constructs |
 
 the docs under `docs/product/` and `docs/design/` are copies of the project's docs. don't edit them in the repo. if one needs a change, tell me what and why.
 
