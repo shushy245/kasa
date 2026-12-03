@@ -1,7 +1,7 @@
 # 0003 - the ci provider
 
-- **status:** proposed
-- **date:** 2026-12-03 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-03 (accepted: 2026-12-03)
 - **workplan phase:** 0.1
 - **bible sections and screens:** none directly. goals §6 (the decision log and its checks), §9 ($0 setup)
 - **interview question it maps to:** how do you keep ci fast, cheap and trustworthy as a codebase grows?
@@ -50,7 +50,7 @@ go with github actions, it needs to be free or very cheap
 
 ## what would change my mind (mine)
 
-_written by me._
+if i find circleci better for my needs
 
 ## claude's view (only if i ask, after my decision)
 
