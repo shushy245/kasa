@@ -202,6 +202,15 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 
 `docs/phases/{id}-{name}.md`: goal · adrs raised and their status · what was built · the hand-written piece and what review found · the numbers · the drill (what broke, how it was found) · the explain-back gaps · the phase-end review (decisions made without an adr) · what's next.
 
+the involvement gate (built in 0.1, `tools/involvement-gate/`) reads this file when `/story-done` runs. the drill, the explain-back gaps and the phase-end review each need text under their heading. the hand-written piece needs these lines, which shalev writes:
+
+```
+- **files:** `apps/worker/src/relay.py`, `apps/worker/src/relay_test.py`
+- **commits:** 1a2b3c4
+```
+
+each commit signed with a key in `tools/involvement-gate/allowed_signers` (`git commit -S`), or, for a phase with no hand-written piece, `- **waived:** <why>`. claude can't edit a listed file from the moment it's listed.
+
 ---
 
 ## 7. the definition of done, shared by every phase
