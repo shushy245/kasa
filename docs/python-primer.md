@@ -114,6 +114,49 @@ lessons the earlier repo paid for, kept because they are the python-specific tra
 - **`itertools.pairwise(seq)`** gives `(a, b), (b, c), ...`. ruff `RUF007` refuses `zip(seq, seq[1:])` for it.
 - **`__init__.py`** makes a folder a package. without it mypy can see one file under two module names and refuse the whole run.
 
+## the interview track
+
+the sections above grow only when kasa's code uses something. interviews start by about 1 february 2027, and some standard python topics land late in kasa or never. this track lists them, the phase that exercises each, and the python questions for each phase's explain-back (adr 0002, e2). "self-study" means kasa doesn't honestly force it: learn it from a short exercise outside the repo, never by shoehorning it into kasa (goals §0.3).
+
+| topic | where it lands | status |
+| --- | --- | --- |
+| type hints, `Protocol`, mypy strict | 0.6 (the worker's consumer, my "i write" piece) | open |
+| pydantic models and validators | 0.6 (the event schema at the boundary) | open |
+| `async def`, `await`, the event loop, `asyncio.gather` | 0.6 (the async worker) | open |
+| a blocking call inside `async def` | 0.6 (the explain-back miss in adr 0002 is revisited here) | open |
+| context managers (`with`, `__enter__` / `__exit__`, `contextlib.contextmanager`) | 0.6 (a session or connection per message) | open |
+| exceptions, `try / except / else / finally`, custom exception classes | 0.6 (permanent against transient errors, the dlq) | open |
+| pytest fixtures, scopes, `parametrize` | 0.6 onward | open |
+| generators, `yield`, lazy iteration | 0.7 (streaming a large fake cast without holding it in memory) | open |
+| comprehensions (list, dict, set, generator expressions) | 0.7 | open |
+| `dataclasses`, `frozen=True`, `replace` | 0.7 (builders and the cast's people) | open |
+| `itertools`, `collections` (`Counter`, `defaultdict`, `deque`) | 0.7, 1.4 | open |
+| the gil, threads against processes, cpu-bound work | 0.8 (geo is cpu-bound) | open |
+| `concurrent.futures` (`ThreadPoolExecutor`, `ProcessPoolExecutor`) | 0.8, if the ingestion is measured as slow. else self-study | open |
+| wrapping an untyped library without leaking `Any` | 0.8 (geopandas, shapely), 0.10 (the llm sdk) | open |
+| hashing for stable keys (`hashlib`, never `hash()`) | 0.10 (the llm cache key) | open |
+| pure functions, sorting with `key=`, `functools` (`lru_cache`, `partial`) | 1.4 (the matcher) | open |
+| decorators: writing one, `functools.wraps`, decorators with arguments | self-study (kasa only uses framework decorators) | open |
+| dunder methods (`__eq__`, `__hash__`, `__repr__`, `__iter__`) | self-study | open |
+| mutable default arguments (`def f(x=[])`) | self-study, 15 minutes | open |
+| `*args` / `**kwargs`, unpacking | self-study, 15 minutes | open |
+| python's data model: everything is an object, references, `is` against `==`, mutability | self-study, before 0.6 | open |
+| `__slots__`, `abc.ABC` against `Protocol` | self-study | open |
+| the free-threaded build (no gil) in 3.15 | self-study, one read | open |
+
+**how it's used.** at each phase's explain-back, claude asks 2-3 questions from that phase's rows, and the status moves to `covered` once i've answered well. the gap and a better answer go in the phase's notes. self-study rows are asked at the nearest phase end, once i say i've done them.
+
+### question bank
+
+drafted by claude, per adr 0002 e2. asked one at a time, basic to hard.
+
+- **0.6:** what does the event loop do while a coroutine awaits? what happens if one handler calls `time.sleep(5)`? what does `with` guarantee that `try / finally` also does, and why prefer it? when do you retry an exception and when do you dead-letter it?
+- **0.7:** what's the difference between a list comprehension and a generator expression, and when does it matter? what happens when you iterate a generator twice? why does `with_*` on a builder return a new object?
+- **0.8:** why don't threads speed up cpu-bound python? what does a process pool cost that a thread pool doesn't? how do you keep `Any` from an untyped library out of the rest of the code?
+- **0.10:** why is `hash()` wrong for a cache key? how does pydantic turn an llm's json into a typed value, and what happens when it doesn't fit?
+- **1.4:** how do you sort by two keys, one descending? what does `lru_cache` need from its arguments, and why?
+- **self-study:** what does `def f(x=[])` do on the second call? write a decorator that logs a function's run time, and explain why it needs `functools.wraps`. `Protocol` or `abc.ABC`: when each?
+
 ## added in 0.1
 
 nothing yet: no python code has landed.
