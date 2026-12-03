@@ -24,7 +24,7 @@ after any context summary, re-read this section and the current phase card befor
 
 ## what's next
 
-phase 0.1 in `docs/workplan.md` (approved 24 november 2026).
+phase 0.2 in `docs/workplan.md`. 0.1 closed 3 december 2026; its notes are `docs/phases/0.1-repo-tooling-ci-hook.md`.
 
 ## precedence (goals §0)
 
