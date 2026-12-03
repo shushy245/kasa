@@ -71,7 +71,7 @@ _empty unless i ask. claude writes it only after my decision is in, then we comp
 
 _after acceptance, claude asks 2-3 drill-down questions an interviewer would ask. my answers go here._
 
-1. **q:**
-   **a:**
-2. **q:**
-   **a:**
+1. **q:** your learning tests only run when something changes. the plugin's single maintainer quietly stops working on it, nothing fails, and a year later uv moves on without it. how would you notice, and what would you do?
+   **a:** run the learning tests whenever the lockfile is updated and periodically. dependabot is good, we used it in anchor. this could be added in the future, not for an mvp.
+2. **q:** why nx instead of each language's own tools (pnpm and uv) plus a few hand-written ci path rules, with no third-party plugin and no single-maintainer risk?
+   **a:** nx keeps track of inner dependencies and who imports what, automatically. it removes the need for manual updating of folders and files by name, and makes more sense than writing the same mechanism from scratch manually
