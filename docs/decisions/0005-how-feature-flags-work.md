@@ -53,7 +53,7 @@ option 1, own flags in postgres. keep anchor's design: an append-only history ta
 1. no cache, as in anchor: every flag check reads the table, so a flip takes effect on the next read. at kasa's size (tens of flags, low traffic) the read is cheap. (changed 3 december 2026 at shalev's request: "the cheapest simplest solution". a cache and postgres notify were weighed and dropped as over-engineering.)
 2. when the store is down, a flag serves the registry's default and the error is logged loudly. call sites never pass their own default.
 3. the per-request override works only outside production.
-4. percentage rollouts, with sticky bucketing: the same member always lands in the same bucket.
+4. no per-member, per-city or percentage targeting: one on/off value for everyone. anchor's per-business override is dropped. shalev, 3 december 2026: "none, on/off for everyone, will adjust one day if needed. yagni - no need to solve a problem that does not exist yet".
 
 ## what would change my mind (mine)
 
