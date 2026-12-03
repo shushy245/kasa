@@ -57,3 +57,9 @@ a hook blocks code for a crossroads that has no `accepted` adr. claude code buil
 - block, not warn.
 - when it blocks, name the adr it's waiting on, or say that no adr exists yet.
 - run on every code change claude makes, so no crossroads can be coded around it.
+
+### how it maps a change to a crossroads
+
+- `crossroads.json` in this folder lists every crossroads: an id, its phase, a title, the path globs it governs (code and tests) and its adr number, or `null` if none exists yet. a new crossroads gets its entry here when it's raised, before its adr is drafted.
+- the adr's status lives only in the adr file. the registry points at the adr and never copies its status.
+- the code is in `tools/decision-log-hook/`. it reads the tool call claude code sends, makes the path repo-relative, reads the registry and each adr's status line, and asks the matcher (`matcher.py`) which crossroads block the change. any crash blocks too.

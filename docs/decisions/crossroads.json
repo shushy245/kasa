@@ -1,0 +1,32 @@
+[
+  {
+    "id": "0.1-monorepo-layout",
+    "phase": "0.1",
+    "title": "the monorepo layout and package tooling for two languages",
+    "globs": [
+      "nx.json",
+      "package.json",
+      "pnpm-workspace.yaml",
+      "pyproject.toml",
+      "tsconfig.base.json",
+      "apps/*/project.json",
+      "packages/*/project.json",
+      "tools/*/project.json"
+    ],
+    "adr": 1
+  },
+  {
+    "id": "0.1-python-house-rules",
+    "phase": "0.1",
+    "title": "the python house rules",
+    "globs": ["pyproject.toml", "docs/python-conventions.md"],
+    "adr": 2
+  },
+  {
+    "id": "0.1-ci-provider",
+    "phase": "0.1",
+    "title": "the ci provider",
+    "globs": [".github/workflows/**"],
+    "adr": 3
+  }
+]
