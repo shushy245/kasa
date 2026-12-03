@@ -60,7 +60,7 @@ _empty unless i ask. claude writes it only after my decision is in, then we comp
 
 _after acceptance, claude asks 2-3 drill-down questions an interviewer would ask. my answers go here._
 
-1. **q:**
-   **a:**
+1. **q:** your "what would change my mind" says "if i find circleci better for my needs". an interviewer asks: better how? name one or two things you'd measure that would make you switch.
+   **a:** cheaper, more reliable, less bugs, less overhead in config
 2. **q:**
    **a:**
