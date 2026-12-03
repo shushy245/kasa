@@ -46,7 +46,7 @@ deterministic, sticky bucketing for percentage rollouts, and what happens when t
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+option 1, own flags in postgres, copied from anchor's design
 
 ## what would change my mind (mine)
 
