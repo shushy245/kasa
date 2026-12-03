@@ -89,7 +89,8 @@ _empty unless i ask. claude writes it only after my decision is in, then we comp
 
 _after acceptance, claude asks 2-3 drill-down questions an interviewer would ask. my answers go here._
 
-1. **q:**
-   **a:**
-2. **q:**
-   **a:**
+1. **q:** a teammate puts `requests.get(...)` inside an `async def` endpoint. what happens to the service, and why?
+   **a:** it would be able to perform actions while get is still running. if there is a put action concurrently, there's less certainty about what data would be returned, but that's solvable with timestamps on the db layer
+   **correction (claude):** `requests` blocks, so inside `async def` it holds the event loop's one thread and every request stalls until it returns. the fix is an async client (`httpx.AsyncClient`) or a plain `def` endpoint, which runs on a thread. revisit in 0.6, once i've written python.
+2. **q:** python doesn't check types at runtime. why a strict type checker in the commit gate, and what does it cost?
+   **a:** it costs me flexibility, but it gives me more control and clarity over the code, less errors and exceptions. like moving from js to ts
