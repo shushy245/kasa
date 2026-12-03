@@ -1,7 +1,7 @@
 # 0002 - the python house rules
 
-- **status:** proposed
-- **date:** 2026-12-03 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-03 (accepted: 2026-12-03)
 - **workplan phase:** 0.1 (workplan §10, meeting point 5)
 - **bible sections and screens:** none directly. goals §1 (python is a gap to close), §4 (python owns geo and ai), §5 (python held to the same tdd and typing standard as typescript)
 - **interview question it maps to:** how do you keep a python codebase as safe as a strict typescript one, and when do you reach for async?
@@ -68,11 +68,18 @@ keeping strict typing intact at the edge of untyped libraries (geo, llm sdks) wi
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+- **a (a1):** mypy. i wanna focus on building valuable experience for myself through is project, even more important than quality
+- **b (b3):** async where it is actually needed and as commonly used in the industry, i don't have enough knowledge to decide myself at the moment
+- **c (mirror the ts rules):** configure the linter ruff same as our usual lint rules that exist for ts. yes, and maybe add some suggested oned, but focus and base it on ours current ones
+- **d (d1):** our never null rule is more applicable to ts. just do what's commonly done
+- **e (e2):** e2
 
 ## what would change my mind (mine)
 
-_written by me._
+- **a:** if mypy shows gaps that another option would close (which i doubt would happen since it's an industry standard)
+- **b:** if i see inconsistencies in results or bugs that always async would solve
+- **c:** if i see our existing rules simply do not fit python
+- **d:** as i get more into python i will see what none/null does there and if it's similar enough to what i know from ts
 
 ## claude's view (only if i ask, after my decision)
 
