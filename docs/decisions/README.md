@@ -47,6 +47,7 @@ example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1
 ### index
 
 - [0001](0001-the-monorepo-layout-and-tooling.md) · the monorepo layout and package tooling · accepted · 2026-12-03 · phase 0.1
+- [0002](0002-the-python-house-rules.md) · the python house rules · proposed · - · phase 0.1
 
 ## the hook
 
