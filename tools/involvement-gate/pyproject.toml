@@ -1,0 +1,17 @@
+[project]
+name = "involvement-gate"
+version = "0.1.0"
+description = "refuses to close a phase with a missing involvement stage, and blocks claude's edits to shalev's hand-written files (workplan 0.1, the involvement gate)"
+requires-python = ">=3.13"
+dependencies = ["pydantic", "decision-log-hook"]
+
+[tool.uv.sources]
+decision-log-hook = { workspace = true }
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.mutmut]
+source_paths = ["src/involvement_gate"]
+pytest_add_cli_args_test_selection = ["tests/"]

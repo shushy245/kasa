@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "involvement-gate",
+  "tags": ["lang:python"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run ruff check . && uv run ruff format --check .", "cwd": "tools/involvement-gate" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run mypy src tests", "cwd": "tools/involvement-gate" }
+    }
+  }
+}
