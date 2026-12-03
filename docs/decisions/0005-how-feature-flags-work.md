@@ -70,5 +70,6 @@ _after acceptance, claude asks 2-3 drill-down questions an interviewer would ask
 1. **q:** right after you switch a flag off, how long can a service keep acting as if it's still on, and what decides that window? if an interviewer asked "can that be zero?", what would you say?
    **a:** it persists for as long as the user session is active - it resets after logout or refresh
    **gap:** the window is server side, not tied to the user's session. each service caches flags in its own memory, so the window is that cache's expiry time (seconds), and two services can disagree until both expire. zero needs either a database read on every check (anchor's way, a round trip per read) or a push when a flag changes (postgres notify or redis pub/sub). even then it is near zero, not zero: a request already in flight finishes on the old value.
+   **after the decision changed (no cache):** every check reads the table, so a flip takes effect on the next check in every service. the only lag left is a request already in flight, which finishes on the old value. logging users out never mattered: the value was never in the user's session.
 2. **q:**
    **a:**
