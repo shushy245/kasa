@@ -1,7 +1,7 @@
 # 0001 - the monorepo layout and package tooling
 
-- **status:** proposed
-- **date:** 2026-11-24 (accepted: -)
+- **status:** accepted
+- **date:** 2026-11-24 (accepted: 2026-12-03)
 - **workplan phase:** 0.1
 - **bible sections and screens:** none directly. goals §4 (a modular monolith in typescript, python for geo and ai), §5.7 (the ai-native workflow visible in the repo)
 - **interview question it maps to:** how do you structure one codebase that holds several services in two languages, and how does ci stay fast as it grows?
@@ -57,11 +57,11 @@ the event schemas cross the language line. whichever layout wins, one place has 
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+so we decided to use nx in order to only run ci and tests for packages of code that was changed in that commit plus anything that depends on or imports from it rather than run everything. we will have services written in python which nx does not natively support, so we will rely on a community plugin. we usually prefer to avoid those and write native code, but it seems like a solid, proven, supported solution that will help us avoid 'reinventing the wheel' - this is always a dilemma where there is a balance to be struck, and this time we chose the tradeoff of using 3rd party code. if possible we will have some sort of infra learning tests to make sure it works and never breaks as we update it. in terms of layout i chose to separate deployables in apps/ and common code in packages/, because 'apps' is more readable and standard than 'deployables', and packages is the naming convention so we'll go with it. we usually wanna avoid such constraints on naming and we find it an underrated and important part of this work, but the names we picked are good enough. schemas will live in a neutral 3rd space between the app publishing events and the app recieving it- to be determined if we use a tool like protobuf of keep it native. this way no party has more control over the neutral data - each side will have a dto and translators layer to tailor the data to their needs.
 
 ## what would change my mind (mine)
 
-_written by me._
+i would switch if i see that the 3rd parties code we use is unreliable - if it fails the learning tests we set up for it
 
 ## claude's view (only if i ask, after my decision)
 
