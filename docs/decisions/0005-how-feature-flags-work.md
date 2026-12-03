@@ -46,7 +46,14 @@ deterministic, sticky bucketing for percentage rollouts, and what happens when t
 
 ## decision (mine)
 
-option 1, own flags in postgres, copied from anchor's design
+_worded by claude at shalev's request on 3 december 2026 ("just fix it to what you think"), after he agreed with the review of anchor's design in the 0.2 notes._
+
+option 1, own flags in postgres. keep anchor's design: an append-only history table, a code registry where every flag has an owner, one contract test suite shared by the fake and the real client, kill switches kept apart from rollout flags, and a removal checklist. fix its four gaps:
+
+1. each service keeps a short in-process cache, so a flag read never costs a database round trip.
+2. when the store is down, a flag serves its last known value, and if there is none, the registry's default. the error is logged loudly. call sites never pass their own default.
+3. the per-request override works only outside production.
+4. percentage rollouts, with sticky bucketing: the same member always lands in the same bucket.
 
 ## what would change my mind (mine)
 
