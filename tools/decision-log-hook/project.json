@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "decision-log-hook",
+  "tags": ["lang:python"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run ruff check . && uv run ruff format --check .", "cwd": "tools/decision-log-hook" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run mypy src tests", "cwd": "tools/decision-log-hook" }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# the uv workspace root. it names no package, so nx does not treat it as a project.
+# the ruff, mypy and pytest settings here are the house rules in python form (docs/python-conventions.md, adr 0002).
+
+[tool.uv.workspace]
+members = ["apps/*", "packages/*", "tools/*"]
+
+[dependency-groups]
+dev = ["ruff", "mypy", "pytest", "mutmut"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+# preview is on only so the two preview rules selected by full code below can run. no other preview rule activates.
+preview = true
+explicit-preview-rules = true
+select = [
+    "E", "W", "F",   # pycodestyle and pyflakes: the baseline (F401 unused import, F841 unused variable, E711 `== None`)
+    "I",             # import order (perfectionist/sort-imports)
+    "N",             # pep 8 naming (the naming table)
+    "UP",            # modern syntax: `T | None`, not `Optional[T]` (explicit optionality)
+    "ANN",           # annotations on every boundary (explicit-module-boundary-types), ANN401 bans `Any`
+    "ARG",           # unused arguments (no-unused-vars)
+    "RET",           # guard clauses, RET505 no else after return (no-else-return)
+    "PLR0913",       # too many arguments
+    "PLR0917",       # too many positional arguments: 2+ params go keyword-only (named options object)
+    "PLR1702",       # nesting depth (max-depth)
+    "FBT",           # no boolean parameters (noBooleanParam)
+    "T20",           # no print (no-console)
+    "ERA",           # no commented-out code (delete aggressively)
+    "TID",           # banned imports: wrap borrowed code once (no-restricted-imports)
+    "PGH",           # PGH003: no blanket `# type: ignore`
+    "S",             # security footguns, incl. S101 assert
+]
+
+[tool.ruff.lint.pylint]
+max-positional-args = 1
+max-nested-blocks = 2
+
+[tool.ruff.lint.per-file-ignores]
+# assert is the test assertion. it belongs in tests (drivers, or a pure module's unit test), never in production code.
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+disallow_any_explicit = true
+disallow_any_decorated = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["error"]

@@ -1,0 +1,14 @@
+[project]
+name = "decision-log-hook"
+version = "0.1.0"
+description = "blocks claude's code edits for a crossroads whose adr is not accepted (docs/decisions/README.md, the hook)"
+requires-python = ">=3.13"
+dependencies = ["pydantic"]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.mutmut]
+source_paths = ["src/decision_log_hook"]
+pytest_add_cli_args_test_selection = ["tests/"]

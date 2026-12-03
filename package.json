@@ -1,0 +1,25 @@
+{
+  "name": "kasa",
+  "private": true,
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "nx run-many -t lint",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nx run-many -t typecheck",
+    "test": "nx run-many -t test",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@nx/devkit": "24.1.0",
+    "@nxlv/python": "^23.6.0",
+    "eslint": "^9.39.5",
+    "eslint-config-shalev": "^2.0.0",
+    "husky": "^9.1.7",
+    "nx": "^24.1.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

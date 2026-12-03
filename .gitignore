@@ -1,1 +1,12 @@
 docs/stories/
+node_modules/
+.nx/
+dist/
+reports/
+mutants/
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env
