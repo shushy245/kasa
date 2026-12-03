@@ -62,5 +62,5 @@ _after acceptance, claude asks 2-3 drill-down questions an interviewer would ask
 
 1. **q:** your "what would change my mind" says "if i find circleci better for my needs". an interviewer asks: better how? name one or two things you'd measure that would make you switch.
    **a:** cheaper, more reliable, less bugs, less overhead in config
-2. **q:**
-   **a:**
+2. **q:** ci runs only what a change affects, by comparing against an earlier commit. on a push straight to main, which commit should it compare against, and why?
+   **a:** skipped.
