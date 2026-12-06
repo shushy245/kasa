@@ -1,0 +1,19 @@
+[project]
+name = "flag-demo"
+version = "0.1.0"
+description = "0.2's walking proof: sends a sample trace and log to grafana, and later shows a flag flipping behaviour without a deploy"
+requires-python = ">=3.13"
+dependencies = [
+    "opentelemetry-sdk",
+    "opentelemetry-exporter-otlp-proto-http",
+    "opentelemetry-instrumentation-logging>=0.67b1",
+]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+# warnings stay failures, as in the root pyproject. one narrow exception: opentelemetry-instrumentation-logging 0.67b1
+# (the latest) imports otel's own deprecated `opentelemetry._logs`. kasa's code doesn't; drop this when the library updates.
+filterwarnings = ["error", "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning"]
