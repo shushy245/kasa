@@ -10,6 +10,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
+    "test:eval": "cd packages/flags && uv run pytest tests/test_evaluation.py -q",
     "prepare": "husky"
   },
   "devDependencies": {
