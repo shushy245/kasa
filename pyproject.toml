@@ -5,7 +5,14 @@
 members = ["apps/*", "packages/*", "tools/*"]
 
 [dependency-groups]
-dev = ["ruff", "mypy", "pytest", "mutmut"]
+dev = [
+    "ruff",
+    "mypy",
+    "pytest",
+    "mutmut",
+    "pytest-sugar>=1.1.1",
+    "pytest-watcher>=0.6.3",
+]
 
 [tool.ruff]
 line-length = 120
