@@ -8,17 +8,20 @@ from decision_log_hook.hook import Allow, Block, Verdict
 from involvement_gate.close_gate.hook_input import parse_hook_event, story_done_args
 from involvement_gate.commit_facts import CommitFacts
 from involvement_gate.gaps import (
+    BoardNotDone,
     CommitNotFound,
     CommitNotInHistory,
     CommitNotSigned,
     FileNotCommitted,
     Gap,
     IWriteNotRecorded,
+    NotOnBoard,
     StageEmpty,
     find_gaps,
 )
 from involvement_gate.phase_notes import IWriteDone, read_i_write
-from involvement_gate.repo_paths import PHASES_DIR
+from involvement_gate.repo_paths import PHASES_DIR, WORKPLAN
+from involvement_gate.status_board import read_board
 
 # a phase id and slug, like 0.1-repo-tooling-ci-hook. no slash and no leading dot, so it can't leave docs/phases/.
 _STORY_NAME = re.compile(r"[0-9a-z][0-9a-z.-]*")
@@ -53,11 +56,17 @@ def _decide(*, raw_input: str, repo_root: Path, allowed_signers: Path, inspect_c
     piece = read_i_write(notes)
     shas = piece.commits if isinstance(piece, IWriteDone) else ()
     commits = {sha: inspect_commit(repo_root=repo_root, sha=sha, allowed_signers=allowed_signers) for sha in shas}
-    gaps = find_gaps(notes=notes, commits=commits)
+    board = read_board((repo_root / WORKPLAN).read_text())
+    gaps = find_gaps(notes=notes, commits=commits, phase=_phase_of(story), board=board)
     if not gaps:
         return Allow()
 
     return Block(reason=_describe(story=story, notes_path=notes_path, gaps=gaps))
+
+
+def _phase_of(story: str) -> str:
+    """the phase id a story name starts with: 0.5-events-outbox is phase 0.5."""
+    return story.split("-", 1)[0]
 
 
 def _describe(*, story: str, notes_path: str, gaps: Sequence[Gap]) -> str:
@@ -68,6 +77,10 @@ def _describe(*, story: str, notes_path: str, gaps: Sequence[Gap]) -> str:
 
 def _describe_gap(gap: Gap) -> str:
     match gap:
+        case NotOnBoard(phase=phase):
+            return f"the status board: docs/workplan.md §1 has no row for phase {phase}"
+        case BoardNotDone(phase=phase):
+            return f"the status board: phase {phase}'s row in docs/workplan.md §1 must say done before it closes"
         case StageEmpty(stage=stage):
             return f"{stage}: its section is missing or empty"
         case IWriteNotRecorded():

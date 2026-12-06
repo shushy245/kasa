@@ -8,6 +8,8 @@ class Stage(StrEnum):
     DRILL = "the drill"
     PHASE_END_REVIEW = "the phase-end review"
     I_WRITE = "the hand-written piece"
+    OLD_GAPS = "the old gaps re-asked"
+    MILESTONE_MOCK = "the milestone mock"
 
 
 # each stage's heading in the phase notes shape (workplan §6). a heading counts when it starts with this text.
@@ -16,6 +18,8 @@ _HEADING_PREFIX_MAP: dict[Stage, str] = {
     Stage.DRILL: "the drill",
     Stage.PHASE_END_REVIEW: "the phase-end review",
     Stage.I_WRITE: "the hand-written piece",
+    Stage.OLD_GAPS: "the old gaps re-asked",
+    Stage.MILESTONE_MOCK: "the milestone mock",
 }
 
 _FILES_PREFIX = "- **files:**"

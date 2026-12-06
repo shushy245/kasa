@@ -1,8 +1,9 @@
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
 from involvement_gate.commit_facts import CommitFacts, CommitFound
 from involvement_gate.phase_notes import IWriteDone, IWriteUnrecorded, IWriteWaived, Stage, read_i_write, read_stage
+from involvement_gate.status_board import BoardRow, milestone_end_phases
 
 
 @dataclass(frozen=True)
@@ -39,16 +40,58 @@ class FileNotCommitted:
     path: str
 
 
-Gap = StageEmpty | IWriteNotRecorded | CommitNotFound | CommitNotSigned | CommitNotInHistory | FileNotCommitted
+@dataclass(frozen=True)
+class NotOnBoard:
+    """the workplan's status board has no row for the phase being closed."""
 
-_TEXT_STAGES = (Stage.EXPLAIN_BACK, Stage.DRILL, Stage.PHASE_END_REVIEW)
+    phase: str
 
 
-def find_gaps(*, notes: str, commits: Mapping[str, CommitFacts]) -> list[Gap]:
+@dataclass(frozen=True)
+class BoardNotDone:
+    """the phase's row on the status board doesn't say done, so the board would go stale."""
+
+    phase: str
+
+
+Gap = (
+    NotOnBoard
+    | BoardNotDone
+    | StageEmpty
+    | IWriteNotRecorded
+    | CommitNotFound
+    | CommitNotSigned
+    | CommitNotInHistory
+    | FileNotCommitted
+)
+
+_TEXT_STAGES = (Stage.EXPLAIN_BACK, Stage.OLD_GAPS, Stage.DRILL, Stage.PHASE_END_REVIEW)
+_STATUS_DONE = "done"
+
+
+def find_gaps(*, notes: str, commits: Mapping[str, CommitFacts], phase: str, board: Sequence[BoardRow]) -> list[Gap]:
     """every involvement stage the phase notes don't prove, in a fixed order. empty means the phase may close."""
-    empty_stages: list[Gap] = [StageEmpty(stage=stage) for stage in _TEXT_STAGES if _is_empty(notes=notes, stage=stage)]
+    stages = _required_text_stages(phase=phase, board=board)
+    empty_stages: list[Gap] = [StageEmpty(stage=stage) for stage in stages if _is_empty(notes=notes, stage=stage)]
 
-    return [*empty_stages, *_i_write_gaps(notes=notes, commits=commits)]
+    return [*_board_gaps(phase=phase, board=board), *empty_stages, *_i_write_gaps(notes=notes, commits=commits)]
+
+
+def _required_text_stages(*, phase: str, board: Sequence[BoardRow]) -> tuple[Stage, ...]:
+    if phase in milestone_end_phases(board):
+        return (*_TEXT_STAGES, Stage.MILESTONE_MOCK)
+
+    return _TEXT_STAGES
+
+
+def _board_gaps(*, phase: str, board: Sequence[BoardRow]) -> list[Gap]:
+    row = next((row for row in board if row.phase == phase), None)
+    if row is None:
+        return [NotOnBoard(phase=phase)]
+    if row.status != _STATUS_DONE:
+        return [BoardNotDone(phase=phase)]
+
+    return []
 
 
 def _is_empty(*, notes: str, stage: Stage) -> bool:

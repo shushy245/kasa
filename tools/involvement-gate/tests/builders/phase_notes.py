@@ -9,6 +9,8 @@ class _PhaseNotesBuilder:
     drill: str = "killed the relay mid-batch; found the duplicate by its idempotency key."
     phase_end_review: str = "- the relay polls every 500ms."
     i_write: str = "- **files:** `apps/worker/src/relay.py`\n- **commits:** abc1234"
+    old_gaps: str = "- adr 0004 q2 (0.2): now names the safe default per flag."
+    milestone_mock: str = ""
 
     def with_explain_back(self, body: str) -> "_PhaseNotesBuilder":
         return replace(self, explain_back=body)
@@ -21,6 +23,12 @@ class _PhaseNotesBuilder:
 
     def with_i_write(self, body: str) -> "_PhaseNotesBuilder":
         return replace(self, i_write=body)
+
+    def with_old_gaps(self, body: str) -> "_PhaseNotesBuilder":
+        return replace(self, old_gaps=body)
+
+    def with_milestone_mock(self, body: str) -> "_PhaseNotesBuilder":
+        return replace(self, milestone_mock=body)
 
     def build(self) -> str:
         return "\n".join(
@@ -42,6 +50,14 @@ class _PhaseNotesBuilder:
                 "## the explain-back gaps",
                 "",
                 self.explain_back,
+                "",
+                "## the old gaps re-asked",
+                "",
+                self.old_gaps,
+                "",
+                "## the milestone mock",
+                "",
+                self.milestone_mock,
                 "",
                 "## the phase-end review (decisions made without an adr)",
                 "",

@@ -4,6 +4,7 @@ import pytest
 
 from tests.builders.commit_facts import a_commit
 from tests.builders.phase_notes import phase_notes
+from tests.builders.status_board import a_workplan
 from tests.drivers.close_gate_driver import CloseGateDriver
 
 _STORY = "0.5-events-outbox"
@@ -49,6 +50,26 @@ def test_every_gap_is_named_in_one_refusal(driver: CloseGateDriver) -> None:
     driver.when.claude_invokes_skill(skill="story-done", args=_STORY)
 
     driver.then.the_close_is_refused_saying("the explain-back", "the phase-end review", "the hand-written piece")
+
+
+def test_a_phase_still_open_on_the_status_board_is_refused(driver: CloseGateDriver) -> None:
+    driver.given.workplan(a_workplan().with_status(phase="0.5", status="in progress").build())
+    driver.given.phase_notes(story=_STORY, notes=phase_notes().build())
+    driver.given.a_commit(sha="abc1234", facts=a_commit().build())
+
+    driver.when.claude_invokes_skill(skill="story-done", args=_STORY)
+
+    driver.then.the_close_is_refused_saying("status board", "0.5", "done")
+
+
+def test_the_milestone_end_is_refused_without_the_mock(driver: CloseGateDriver) -> None:
+    driver.given.workplan(a_workplan().with_status(phase="0.6", status="done").build())
+    driver.given.phase_notes(story="0.6-broker", notes=phase_notes().build())
+    driver.given.a_commit(sha="abc1234", facts=a_commit().build())
+
+    driver.when.claude_invokes_skill(skill="story-done", args="0.6-broker")
+
+    driver.then.the_close_is_refused_saying("the milestone mock")
 
 
 def test_shalev_typing_story_done_is_gated_too(driver: CloseGateDriver) -> None:
