@@ -166,3 +166,17 @@ def test_a_recorded_milestone_mock_lets_the_milestone_close() -> None:
     notes = phase_notes().with_milestone_mock("- q: walk me through the outbox. gap: the relay's ordering.").build()
 
     assert _gaps(notes=notes, commits={"abc1234": a_commit().build()}, workplan=workplan, phase="0.6") == []
+
+
+def test_a_stage_holding_only_an_italic_placeholder_counts_as_empty() -> None:
+    notes = phase_notes().with_drill("_break the relay mid-batch, then find the duplicate._").build()
+
+    assert _gaps(notes=notes, commits={"abc1234": a_commit().build()}) == [StageEmpty(stage=Stage.DRILL)]
+
+
+def test_a_placeholder_followed_by_a_real_answer_counts_as_recorded() -> None:
+    notes = (
+        phase_notes().with_drill("_break the relay._\n\nkilled it at message 40; the key caught the duplicate.").build()
+    )
+
+    assert _gaps(notes=notes, commits={"abc1234": a_commit().build()}) == []

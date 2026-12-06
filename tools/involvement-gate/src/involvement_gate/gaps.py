@@ -1,3 +1,4 @@
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
@@ -67,6 +68,8 @@ Gap = (
 
 _TEXT_STAGES = (Stage.EXPLAIN_BACK, Stage.OLD_GAPS, Stage.DRILL, Stage.PHASE_END_REVIEW)
 _STATUS_DONE = "done"
+# a template prompt in the phase notes, like _break the relay mid-batch._
+_PLACEHOLDER = re.compile(r"_[^_].*_")
 
 
 def find_gaps(*, notes: str, commits: Mapping[str, CommitFacts], phase: str, board: Sequence[BoardRow]) -> list[Gap]:
@@ -95,7 +98,16 @@ def _board_gaps(*, phase: str, board: Sequence[BoardRow]) -> list[Gap]:
 
 
 def _is_empty(*, notes: str, stage: Stage) -> bool:
-    return read_stage(notes=notes, stage=stage) == ""
+    """a section holding only an italic placeholder (a whole line in _underscores_) is still empty."""
+    lines = read_stage(notes=notes, stage=stage).splitlines()
+
+    return all(_is_blank_or_placeholder(line) for line in lines)
+
+
+def _is_blank_or_placeholder(line: str) -> bool:
+    stripped = line.strip()
+
+    return stripped == "" or _PLACEHOLDER.fullmatch(stripped) is not None
 
 
 def _i_write_gaps(*, notes: str, commits: Mapping[str, CommitFacts]) -> list[Gap]:
