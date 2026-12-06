@@ -1,0 +1,10 @@
+[project]
+name = "kasa-flags"
+version = "0.1.0"
+description = "kasa's feature flags: anchor's design ported to python (adr 0005). one on/off value per flag, stored in postgres"
+requires-python = ">=3.13"
+dependencies = ["psycopg[binary]"]
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"

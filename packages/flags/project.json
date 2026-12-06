@@ -1,0 +1,23 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "flags",
+  "tags": ["lang:python"],
+  "targets": {
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run ruff check . && uv run ruff format --check .", "cwd": "packages/flags" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run mypy src tests", "cwd": "packages/flags" }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run pytest tests/ -m 'not integration'", "cwd": "packages/flags" }
+    },
+    "integration": {
+      "executor": "nx:run-commands",
+      "options": { "command": "uv run --env-file ../../.env pytest tests/ -m integration", "cwd": "packages/flags" }
+    }
+  }
+}
