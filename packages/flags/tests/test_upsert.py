@@ -1,45 +1,38 @@
-import logging
-from dataclasses import replace
+import pytest
 
-from kasa_flags.upsert import ID_PREFIX, upsert_flag
-
-from tests.builders.feature_flag import a_flag_draft
-from tests.fakes.feature_flag_repository import FakeFeatureFlagRepository
-
-_LOGGER = logging.getLogger("test_upsert")
+from tests.drivers.upsert_driver import UpsertDriver
 
 
-def test_a_new_key_creates_a_flag_with_a_prefixed_id() -> None:
-    saved = upsert_flag(repository=FakeFeatureFlagRepository(), draft=a_flag_draft().build(), logger=_LOGGER)
-
-    assert saved.id.startswith(f"{ID_PREFIX}_")
-
-
-def test_an_existing_key_gets_a_new_version_under_the_same_id() -> None:
-    repository = FakeFeatureFlagRepository()
-    draft = a_flag_draft().closed().build()
-    first = upsert_flag(repository=repository, draft=draft, logger=_LOGGER)
-
-    second = upsert_flag(repository=repository, draft=replace(draft, default_value=True), logger=_LOGGER)
-
-    assert second.id == first.id
-    assert second.default_value is True
+@pytest.fixture
+def driver() -> UpsertDriver:
+    return UpsertDriver()
 
 
-def test_a_deleted_flags_key_is_reused_under_its_old_id() -> None:
-    repository = FakeFeatureFlagRepository()
-    draft = a_flag_draft().deleted().build()
-    deleted = upsert_flag(repository=repository, draft=draft, logger=_LOGGER)
+def test_a_new_key_creates_a_flag_with_a_prefixed_id(driver: UpsertDriver) -> None:
+    driver.when.a_new_flag_is_upserted()
 
-    revived = upsert_flag(repository=repository, draft=replace(draft, deleted=False), logger=_LOGGER)
-
-    assert revived.id == deleted.id
-    assert revived.deleted is False
+    driver.then.the_id_has_the_flag_prefix()
 
 
-def test_the_key_is_trimmed_before_saving() -> None:
-    saved = upsert_flag(
-        repository=FakeFeatureFlagRepository(), draft=a_flag_draft().with_key("  KEY  ").build(), logger=_LOGGER
-    )
+def test_an_existing_key_gets_a_new_version_under_the_same_id(driver: UpsertDriver) -> None:
+    driver.given.a_saved_flag()
 
-    assert saved.key == "KEY"
+    driver.when.the_flag_is_switched_on()
+
+    driver.then.every_version_shares_one_id()
+    driver.then.the_flag_is_on()
+
+
+def test_a_deleted_flags_key_is_reused_under_its_old_id(driver: UpsertDriver) -> None:
+    driver.given.a_deleted_flag()
+
+    driver.when.the_flag_is_revived()
+
+    driver.then.every_version_shares_one_id()
+    driver.then.the_flag_is_not_deleted()
+
+
+def test_the_key_is_trimmed_before_saving(driver: UpsertDriver) -> None:
+    driver.when.a_flag_with_key_is_upserted("  KEY  ")
+
+    driver.then.the_saved_key_is("KEY")

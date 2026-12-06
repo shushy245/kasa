@@ -1,32 +1,26 @@
-import logging
-
 import pytest
-from kasa_flags.client import FeatureFlagClient
-from kasa_flags.overrides import NO_OVERRIDES
-from kasa_flags.upsert import upsert_flag
 
-from tests.builders.feature_flag import a_flag_draft
-from tests.fakes.feature_flag_repository import FakeFeatureFlagRepository
-from tests.fakes.unreachable_repository import UnreachableFeatureFlagRepository
-
-_LOGGER = logging.getLogger("test_client")
+from tests.drivers.client_driver import ClientDriver
 
 
-def test_the_snapshot_holds_the_stored_flags_and_the_requests_overrides() -> None:
-    repository = FakeFeatureFlagRepository()
-    saved = upsert_flag(repository=repository, draft=a_flag_draft().open().build(), logger=_LOGGER)
-
-    snapshot = FeatureFlagClient(repository=repository, logger=_LOGGER).get_all({"OTHER": True})
-
-    assert snapshot.flags == (saved,)
-    assert snapshot.overrides == {"OTHER": True}
+@pytest.fixture
+def driver(caplog: pytest.LogCaptureFixture) -> ClientDriver:
+    return ClientDriver(caplog)
 
 
-def test_a_store_failure_yields_an_empty_snapshot_and_an_error_log(caplog: pytest.LogCaptureFixture) -> None:
-    client = FeatureFlagClient(repository=UnreachableFeatureFlagRepository(), logger=_LOGGER)
+def test_the_snapshot_holds_the_stored_flags_and_the_requests_overrides(driver: ClientDriver) -> None:
+    driver.given.a_stored_flag()
 
-    snapshot = client.get_all(NO_OVERRIDES)
+    driver.when.flags_are_read({"OTHER": True})
 
-    assert snapshot.flags == ()
-    assert [record.levelno for record in caplog.records] == [logging.ERROR]
-    assert "store unreachable" in caplog.records[0].getMessage()
+    driver.then.the_snapshot_holds_the_stored_flags()
+    driver.then.the_snapshot_holds_the_overrides({"OTHER": True})
+
+
+def test_a_store_failure_yields_an_empty_snapshot_and_an_error_log(driver: ClientDriver) -> None:
+    driver.given.the_store_is_down()
+
+    driver.when.flags_are_read()
+
+    driver.then.the_snapshot_is_empty()
+    driver.then.one_error_was_logged_naming_the_unreachable_store()
