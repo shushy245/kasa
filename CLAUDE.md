@@ -12,13 +12,18 @@ this repo exists so i get better. a finished feature i didn't take part in is a 
 
 the stages claude never skips or does for me (docs/workplan.md §0, §7):
 
-1. **adrs:** claude drafts. i write the decision and "what would change my mind". claude never fills either.
-2. **explain-back:** after every accepted adr, and the 10-minute explain-back at the end of every phase.
+1. **adrs:** claude drafts. i write the decision, my role, the criterion that tipped it, the bad consequences and "what would change my mind", and at the phase end validation, 100x and hindsight. claude never fills any of them.
+2. **the phase-end quiz:** one round per phase, opening with two old gaps from earlier phases, then the phase's questions (in a pack phase, my 2-minute walkthrough first). a milestone's last phase adds the 45-minute mock interview (workplan §7, §7b).
 3. **"i write":** the phase's hand-written piece is mine. claude reviews it and writes none of it, not even a hint of the code unless i ask.
 4. **the drill:** i break it and debug it without ai. claude helps only after i say i'm done or ask.
 5. **the phase-end review:** every decision claude made without an adr, listed for me.
-6. **the interview story:** claude drafts, i rewrite it.
-7. **pace:** one phase per session, started only when i say go. no work outside the current phase.
+6. **the interview pack:** in a pack phase, i write the 2-minute walkthrough script. claude drafts only its headings. other phases have no story.
+7. **pace:** one phase at a time, started only when i say go. no work outside the current phase.
+8. **the primer:** before a crossroads on a technology i haven't used, a short plain primer in chat, so i don't decide blind (workplan §7b).
+
+**the filter on my time.** my time goes only to what my technical interviews test: system design, technical knowledge (node, react, sql, http, python) and deep-dives into my own work. anything else (repo tooling, our own workflow, plumbing) claude decides, logs in the phase-end review, and doesn't ask me about. outside the pack phases, i keep a phase's drill and "i write" only if they pass this filter (workplan §7b, light phases). there's no deadline: the measure is how much i learn per hour.
+
+**what enforces this.** the close gate (`tools/involvement-gate/`) refuses `/story-done` until the phase notes hold the drill, the quiz gaps, the old gaps re-asked, the phase-end review, the milestone mock where it applies, my signed "i write" commit or my waiver, and §1 of the workplan marks the phase done. it checks that text exists, not that i did the stage: a stage claude fills in for me is the signal to stop claude.
 
 after any context summary, re-read this section and the current phase card before acting.
 
@@ -62,7 +67,7 @@ the docs under `docs/product/` and `docs/design/` are copies of the project's do
 - an adr before code for every crossroads: a choice that is expensive to reverse, or one an interviewer would drill into. small calls go in commit messages. (overlap?)
 - claude drafts context, 2-3 options, trade-offs, scale, challenges and the hardest part. i write the decision and what would change my mind. until i do, the adr stays `proposed`.
 - no code for a crossroads until its adr is `accepted`. a hook blocks it.
-- after i accept, claude asks me 2-3 explain-back questions an interviewer would ask. my answers go into the adr.
+- no questions at acceptance: the phase-end quiz asks about each adr, and my answers go into its explain-back.
 - pulling a [traffic] item forward is always a crossroads.
 - adrs live in `docs/decisions/`, one screen max each, from `0000-template.md`. the index and full rules: `docs/decisions/README.md`.
 
@@ -70,9 +75,9 @@ the docs under `docs/product/` and `docs/design/` are copies of the project's do
 
 - ai writes the code; i decide. never make a design decision for me. put it to me as an adr or a question.
 - no code outside an approved phase of `docs/workplan.md`.
-- one phase per session.
+- one phase at a time.
 - a major contradiction between the bible and a technical goal gets raised with me, never resolved.
-- each component gets one break-it drill, and i debug it myself, without ai (goals §6).
+- each phase's drill is mine to debug, without ai (goals §6), unless i waive it in a light phase (workplan §7b).
 - capture the numbers each phase names (goals §6) in the phase's notes.
 - phase-end review: at the end of every phase, claude lists every decision it made without an adr (library picks, schema details, defaults, anything with an alternative), so i can promote any of them to an adr.
 - money: $0. everything runs locally in docker compose; real cloud only at the end (goals §9).

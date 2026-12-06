@@ -11,16 +11,18 @@ a crossroads is a choice that is expensive to reverse, or one an interviewer wou
   - adding a technology to the stack, or dropping a target technology from `docs/goals.md` §5.
   - splitting anything out of the modular monolith.
   - anything that sets the shape of stored data or a boundary between modules, roles or households.
-- **not a crossroads:** naming, a local refactor, a small library pick behind an interface, a test helper. these go in the commit message.
-- **when unsure, it's a crossroads.** ask me.
+- **not a crossroads:** naming, a local refactor, a small library pick behind an interface, a test helper, and anything about our own repo tooling or workflow (hooks, ci layout, where docs live). these go in the commit message and the phase notes' phase-end review.
+- **when unsure:** if an interviewer would drill into it, it's a crossroads. if not, claude decides, logs it in the phase-end review, and doesn't ask me (decided 3 december 2026).
 
 ## who writes what
 
 - claude drafts: context, 2-3 options, trade-offs, scale, challenges, the hardest part.
 - the draft is neutral. no "recommended", no ranking, no leaning wording, and every option gets the same questions in the trade-offs.
-- i write: my pick and my reasoning first, then what would change my mind, in my own words. until i do, the adr stays `proposed`.
+- before a crossroads on a technology i haven't used, claude gives me a short plain primer in chat first (workplan §7b), so i don't decide blind.
+- i write: my pick and my reasoning first, my role, the single criterion that tipped it and the bad consequences i accept, then what would change my mind, in my own words. until i do, the adr stays `proposed`. claude asks for each in chat and pastes my words in.
+- at the phase end i add validation, what breaks at 100x and hindsight, from the numbers and the drill.
 - only after that, and only if i ask, claude gives its view in the adr's "claude's view" section and we compare.
-- after i accept, claude asks me 2-3 explain-back questions an interviewer would ask. my answers go into the adr.
+- no questions at acceptance. the phase-end quiz (workplan §7) asks about every adr of the phase, and my answers go into each adr's explain-back.
 - one screen max per adr.
 
 ## statuses
@@ -29,7 +31,7 @@ a crossroads is a choice that is expensive to reverse, or one an interviewer wou
 - `accepted` - i wrote the decision. code may start.
 - `superseded by NNNN` - a later adr replaced it. the old one stays as written.
 
-an accepted adr is not edited, except to add explain-back answers or a superseded-by line. a changed mind is a new adr.
+an accepted adr is not edited, except to add the after-the-phase fields, explain-back answers or a superseded-by line. a changed mind is a new adr.
 
 ## files
 

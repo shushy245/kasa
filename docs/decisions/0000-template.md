@@ -10,6 +10,8 @@
 
 what kasa needs here and why it's a crossroads. cite the bible by section.
 
+if the crossroads needs a technology i hadn't used, three lines from the primer i got first (workplan §7b): what it is, the one problem it solves, how it fails.
+
 ## options
 
 neutral, in the order they came up. no "recommended", no ranking, no leaning words ("simply", "obvious", "safer bet").
@@ -38,6 +40,10 @@ the one thing that will take the most thinking or debugging.
 
 _written by me, in my own words. until this is filled, the status stays proposed._
 
+- **my role:** _built, designed, specified, integrated or inherited, per part._
+- **the single criterion that tipped it:**
+- **the bad consequences i accept:**
+
 ## what would change my mind (mine)
 
 _written by me._
@@ -46,9 +52,17 @@ _written by me._
 
 _empty unless i ask. claude writes it only after my decision is in, then we compare._
 
+## after the phase (mine)
+
+_filled at the phase end, from the numbers and the drill._
+
+- **validation:** _how i know it worked: a number before and after, a test, a drill it survived._
+- **at 100x:** _what breaks first, at roughly what number, and what i'd change._
+- **hindsight:** _one thing i'd do differently._
+
 ## explain-back
 
-_after acceptance, claude asks 2-3 drill-down questions an interviewer would ask. my answers go here._
+_the phase-end quiz asks about this decision (workplan §7). my answers go here._
 
 1. **q:**
    **a:**

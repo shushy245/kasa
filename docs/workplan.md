@@ -4,6 +4,7 @@
 - **the first rule:** shalev's technical practice matters more than the project or the code. claude never skips a stage of his involvement (`CLAUDE.md`, "my practice comes first"), and phase 0.1's hook enforces it.
 - **date:** 24 november 2026
 - **additions:** the interview layer (§7b), phase 1.2 split into 1.2a and 1.2b with 1.2a moved after 0.6, and deeper 0.6, 0.9, 1.4, 1.5, 3.2 and 5.1. approved by shalev, 1 december 2026. source: `docs/study_guide.md`
+- **revised 6 december 2026, after a full review against the goals:** one quiz at the phase end instead of questions after every adr, two old gaps re-asked every phase, a mock interview at each milestone's end, a short primer before deciding on a technology shalev hasn't used, the interview pack cut to the walkthrough script, no readme line or story outside pack phases, 0.10 moved to right after 1.2a, 0.10 and 2.3 made pack phases, and five missing bible items placed (49b, §5.3, §9.2's badge, §13's address check, §15). no deadline: the measure is learning per hour (shalev, 6 december 2026). the close gate enforces the new steps (§6).
 - **sources:** `docs/goals.md`, `docs/product/bible.md` v3.1, `docs/product/mvp-screens-spec.md`, `docs/product/mvp-journey-map.md`, `docs/product/working-state.md` §2c and §4.11, `docs/design/README.md`
 
 this file is the thing to follow. if you're ever lost, come back here: §1 says where we are, the phase card says what to do, §3 says what was already agreed.
@@ -16,18 +17,22 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 
 1. read §1, the status board. the next phase is the first one not `done`.
 2. read that phase's card in §8 or §9.
-3. run `/story-start` with the phase name. claude creates the phase notes file, `docs/phases/{id}-{name}.md`, from §6's shape.
-4. take the phase's crossroads with shalev, one at a time, as adrs. no code for a crossroads until its adr is `accepted`.
+3. run `/story-start` with the phase name. claude creates the phase notes file, `docs/phases/{id}-{name}.md`, from §6's shape, and marks the phase `in progress` on §1.
+4. outside the pack list (§7b), shalev says at the start whether the card's drill and "i write" stay or are waived: they stay only if they practise something a technical interview asks (§7b, light phases).
+5. before a crossroads that needs a technology shalev hasn't used, claude gives the primer (§7b).
+6. take the phase's crossroads with shalev, one at a time, as adrs. no code for a crossroads until its adr is `accepted`.
 
-**every session ends the same way.**
+**every phase ends the same way.**
 
 1. the phase's done criteria are met, including the shared definition of done (§7).
-2. the phase notes hold the numbers, the drill result, the explain-back gaps and the phase-end review: every decision claude made without an adr, so shalev can promote any of them.
-3. the interview story for the phase is drafted in `docs/stories/` and rewritten by shalev (§7).
-4. §1 is updated, and `CLAUDE.md` points at the next phase.
-5. `/story-done` with the phase name.
+2. the phase-end quiz (§7): two old gaps first, then the phase's own questions. answers about a decision go into that adr's explain-back; the gaps go into the phase notes.
+3. if the phase is the last of its milestone on §1, the milestone mock (§7b).
+4. the phase notes hold the numbers, the drill result, the gaps and the phase-end review: every decision claude made without an adr, so shalev can promote any of them.
+5. a pack phase has its interview pack (§7b) in `docs/stories/`, written by shalev.
+6. §1 marks the phase `done`, and `CLAUDE.md` points at the next phase.
+7. `/story-done` with the phase name. the close gate refuses it while any of steps 2-6 is missing (§6).
 
-**one phase per session.** a phase that doesn't fit one session is split into two phases here, and the board is updated, before the work continues.
+**one phase at a time.** a phase may take several sessions, but the next one starts only when this one is closed and shalev says go. a phase that grows past about a week of work is split into two phases here, and the board is updated, before the work continues.
 
 **what a phase card holds: the eight fields.** the kickoff asked every phase to name the same seven things, and an eighth was added on 24 november 2026 (i write), so each card has them in this order:
 
@@ -49,16 +54,16 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | phase | name | milestone | status | adrs |
 | --- | --- | --- | --- | --- |
 | 0.1 | repo, tooling, ci, the decision-log hook | m0 | done | 3 december 2026 |
-| 0.2 | docker compose, observability, feature flags | m0 | not started | - |
+| 0.2 | docker compose, observability, feature flags | m0 | in progress | 0004, 0005 |
 | 0.3 | backend framework, orm, ids | m0 | not started | - |
 | 0.4 | the domain model and data boundaries | m0 | not started | - |
 | 0.5 | events, the outbox and privacy by design | m0 | not started | - |
 | 0.6 | the broker and the walking skeleton | m0 | not started | - |
 | 1.2a | whatsapp, sending reliably (runs here, after 0.6) | m1 | not started | - |
+| 0.10 | the llm foundation and the allergy check (runs here, after 1.2a) | m0 | not started | - |
 | 0.7 | the synthetic cast | m0 | not started | - |
 | 0.8 | geo ingestion | m0 | not started | - |
 | 0.9 | routing and derived distances | m0 | not started | - |
-| 0.10 | the llm foundation and the allergy check | m0 | not started | - |
 | 0.11 | the frontend foundation | m0 | not started | - |
 | 1.1 | entry and sign-in | m1 | not started | - |
 | 1.2b | whatsapp, receiving replies and statuses | m1 | not started | - |
@@ -89,6 +94,8 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | p4 | [traffic] pull-forwards, as proposals | post | not started | - |
 | p5 | the articles | post | not started | - |
 
+the board's order is the order phases run in. statuses are `not started`, `in progress` or `done`. the close gate reads this table: a phase can't close until its row says `done`, and the last row of each milestone (0.11, 1.6, 2.6, 3.5, 4.4, 5.2 today) owes the milestone mock (§7b). keep the five columns.
+
 **milestones, each ending on a demo against the journey map:**
 
 - **m0 - foundations and the engines.** one thin request crosses every layer, traced end to end. the parts that need no screen (geo, routing, the llm check) run on the synthetic cast.
@@ -111,7 +118,7 @@ checked against standard industry planning practice, as a product lead and a tec
 5. **milestones you can demo.** every milestone ends on a journey-map lane run as an end-to-end test. "done" means the story works, not just that the code exists.
 6. **shift left on quality.** tdd, security and observability start in phase 0 and are part of every phase's definition of done (§7). they aren't a cleanup phase at the end. m5 measures and drills them; it doesn't introduce them.
 7. **no real users: a synthetic cast.** goals §2 says no real users for now. phase 0.7 builds the journey map's cast plus a generator for load, so every flow is tested against realistic fake people in hebrew and english.
-8. **one session per phase.** each phase is sized to fit, and is split if it doesn't. 35 mvp phases means at least 35 sessions before post-mvp. an honest estimate is 1.5 to 2.5 phases a week, because each phase carries shalev's adrs, hand-written code, drill and explain-back.
+8. **one phase at a time.** each phase is sized to about a week of work at most, and is split if it grows past that. there is no deadline (shalev, 6 december 2026): what's measured is how much shalev learns per hour, so a step that teaches him nothing he needs is cut, and a step that teaches him something isn't skipped to go faster.
 9. **a technology appears only where a bible feature forces it** (goals §0.3). §3 lists each target's home.
 10. **the target technologies come early.** redis, the broker, postgis and the llm check each get a real home in the first third of the mvp phases (0.1 to 0.11), before any feature ui: the broker in 0.6, postgis in 0.8, redis in 0.9 (the routing cache, then the rate limiter in 1.1) and the llm check in 0.10. the bible allows this order: geo and routing serve tier-1 listing facts (§9.2), the allergy check serves finder onboarding (§7), and none of them needs its screen first. it costs three phases with no screen (principle 2), and the allergy check's interface is set before the conversation that calls it (principle 4). that interface is small, text in and a validated result out, so the risk is low. set on 24 november 2026 at shalev's request.
 
@@ -200,9 +207,13 @@ sealed reviews, which nobody sees (§12.1) · a report never reaches its subject
 
 ### the phase notes shape
 
-`docs/phases/{id}-{name}.md`: goal · adrs raised and their status · what was built · the hand-written piece and what review found · the numbers · the drill (what broke, how it was found) · the explain-back gaps · the phase-end review (decisions made without an adr) · what's next.
+`docs/phases/{id}-{name}.md`: goal · adrs raised and their status · what was built · the hand-written piece and what review found · the numbers · the drill (what broke, how it was found) · the explain-back gaps · the old gaps re-asked · the milestone mock (only in a milestone's last phase) · the phase-end review (decisions made without an adr) · stuck/unstuck log · what's next.
 
-the involvement gate (built in 0.1, `tools/involvement-gate/`) reads this file when `/story-done` runs. the drill, the explain-back gaps and the phase-end review each need text under their heading. the hand-written piece needs these lines, which shalev writes:
+the involvement gate (built in 0.1, `tools/involvement-gate/`) reads this file and §1 when `/story-done` runs. it refuses the close, naming each gap, unless:
+
+- §1's row for the phase says `done`.
+- the drill, the explain-back gaps, the old gaps re-asked and the phase-end review each have text under their heading. so does the milestone mock, when §1 makes this phase its milestone's last row.
+- the hand-written piece has these lines, which shalev writes:
 
 ```
 - **files:** `apps/worker/src/relay.py`, `apps/worker/src/relay_test.py`
@@ -211,13 +222,15 @@ the involvement gate (built in 0.1, `tools/involvement-gate/`) reads this file w
 
 each commit signed with a key in `tools/involvement-gate/allowed_signers` (`git commit -S`), or, for a phase with no hand-written piece, `- **waived:** <why>`. claude can't edit a listed file from the moment it's listed.
 
+the gate checks that each section has text, not that shalev did the stage. a waiver or a quiz answer written by claude is the signal to stop claude (0.1's card).
+
 ---
 
 ## 7. the definition of done, shared by every phase
 
 - tdd, red-green-refactor. vitest for typescript, pytest for python. typed with strict typescript and mypy or pyright, pydantic at python boundaries, zod at typescript boundaries
 - lint and typecheck clean. ci green
-- every crossroads in the phase has an `accepted` adr with its explain-back answers
+- every crossroads in the phase has an `accepted` adr, with its explain-back answers from the phase-end quiz
 - every new boundary has an rls test. every new input is validated at entry. no secret anywhere but `.env`
 - every new flow is traced end to end and logs with correlation ids
 - every new llm call has a schema, an eval in ci, cost and latency tracing, and a prompt-injection test
@@ -225,13 +238,12 @@ each commit signed with a key in `tools/involvement-gate/allowed_signers` (`git 
 - ui phases: hebrew and english with rtl, light and dark, both design checks pass, `sha256sum -c SHA256SUMS` passes, and the independent visual review at 390, 768 and 1280
 - docs updated in the same commit
 - the phase's hand-written piece (the card's "i write") is written by shalev and reviewed by claude, who wrote none of it
-- a 10-minute explain-back: shalev explains the phase's design out loud without the repo open, then claude asks 3 drill-down questions an interviewer would ask. shalev puts the gaps in the phase notes
-- a one-page interview story in `docs/stories/{id}-{name}.md`: the problem, the constraints, the options, shalev's decision and why, the numbers, what broke in the drill and how he debugged it, what he'd change at 10x. claude drafts it from the adr, the phase notes and the explain-back; shalev rewrites it in his own words. `docs/stories/` stays out of git until shalev decides what's public
+- **the phase-end quiz,** the one round of questions per phase (adrs get no separate questions when accepted). it opens with two gaps from earlier phases' notes, picked by claude, oldest unfixed first, re-asked in new words. shalev's answers go under "the old gaps re-asked": fixed, or still a gap (which keeps it in the pool). then the phase's own questions: in a pack phase, the walkthrough and the guide quiz (§7b); otherwise 3 drill-down questions an interviewer would ask, at least one per adr. answers about a decision go into that adr's explain-back; the gaps go into the phase notes. one question at a time, asked in chat, shalev's words pasted verbatim
 - §10's engineering practices hold. anything that bends one is flagged in the phase notes, never bent silently
-- the phase notes are complete: the hand-written piece, numbers, drill, explain-back gaps, phase-end review
-- §1 is updated and `CLAUDE.md` points at the next phase
+- the phase notes are complete: the hand-written piece, numbers, drill, the gaps, the old gaps re-asked, the milestone mock where it applies, the phase-end review
+- §1 marks the phase `done` and `CLAUDE.md` points at the next phase
 - a short stuck/unstuck log in the phase notes: where shalev got stuck and how he got unstuck
-- one readme line per decision: what was chosen, its benefit, its risk and the mitigation
+- each decision has exactly one home, its adr. the phase notes, the pack and the readme link to it and never restate it
 
 ---
 
@@ -239,20 +251,19 @@ each commit signed with a key in `tools/involvement-gate/allowed_signers` (`git 
 
 added 1 december 2026. the standard is `docs/study_guide.md`: its decision template (§3), backend concepts (§4), 25 drill-down questions (§5) and side-project mistakes (§6). shalev's interviews start by about 1 february 2027, so the interview-heavy phases come first where the bible allows it.
 
-**the pack phases.** these phases cover a common interview topic and get an interview pack: 0.4, 0.5, 0.6, 0.8, 0.9, 1.1, 1.2a, 1.2b, 1.4, 1.5, 2.2, 2.4, 2.5, 3.1, 3.2, 3.3, 4.3, 5.1, 5.2. other phases keep the one-page story (§7).
+**the pack phases.** these phases cover a common interview topic and get an interview pack: 0.4, 0.5, 0.6, 0.8, 0.9, 0.10, 1.1, 1.2a, 1.2b, 1.4, 1.5, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 4.3, 5.1, 5.2. 0.10 and 2.3 were added on 6 december 2026: llms in production are the target role and the most-asked skill in goals §3, and design rounds now ask about them (goals §3).
 
-**the interview pack.** in a pack phase it replaces the one-page story, at the same path (`docs/stories/{id}-{name}.md`), and shalev writes it. claude may draft only the skeleton headings and the quiz questions. it holds:
+**the interview pack.** `docs/stories/{id}-{name}.md`, written by shalev; claude drafts only the headings. it holds one thing: **a 2-minute walkthrough script** in the guide's §3 order (opening line, problem, constraints, role, options, decision and its single criterion, trade-off and bad consequences, validation, what breaks at 100x, hindsight), naming the design's weak spot before anyone asks. it links the phase's adrs and notes for the detail and never copies them: the decision and its fields live in the adr, the quiz answers in the adr's explain-back, the drill, numbers (each with the machine it ran on) and stuck/unstuck log in the phase notes. `docs/stories/` stays out of git until shalev decides what's public.
 
-1. the decision in the guide's §3 order: opening line, problem, constraints, role (built, designed or inherited), options, the decision and the single criterion that tipped it, the trade-off including the bad consequences, validation, what breaks at 100x, one thing he'd do differently
-2. a 2-minute walkthrough script in that order, naming the design's weak spot before anyone asks
-3. the quiz log: each question, shalev's answer, the gap, a better answer in his words
-4. the drill: what broke and how he found it
-5. the numbers, each with the machine it ran on (cpu, memory, docker resources)
-6. the stuck/unstuck log
+**the phase-end quiz in a pack phase.** after the two old gaps (§7), shalev gives the 2-minute walkthrough without the repo open. then claude quizzes him from the guide's 25 questions that fit the phase, basic to hard, one at a time, and pushes back on weak answers. about an hour.
 
-**the phase-end ritual in a pack phase.** shalev gives the 2-minute walkthrough without the repo open. then claude quizzes him from the guide's 25 questions that fit the phase, basic to hard, one at a time, and pushes back on weak answers. this replaces the 3 drill-down questions of the explain-back (§7). about 1.5 hours per pack phase.
+**the milestone mock.** at the close of each milestone's last phase on §1, a 45-minute mock interview in two parts. first, claude plays two engineers drilling into all of kasa built so far, as in wix's "project drilling" (guide §1): "walk me through it", "who built that", "why", "what if it fails". second, one design question from the guide's §1 list that kasa's built parts answer, run in the guide's §2 format (clarify, high level, one deep dive, bottlenecks). one question at a time, with pushback. the gaps go under "the milestone mock" in that phase's notes, and they join the old-gaps pool. the close gate refuses the milestone's last phase without it. why: real loops drill one project across a whole hour, and a per-phase quiz never practises holding all of it in your head at once.
 
-**the adr template gets the guide's missing fields:** my role (built, designed or inherited), the single criterion that tipped it, the bad consequences, validation, what breaks at 100x, and one thing i'd do differently. shalev writes those fields, like the decision. the template change belongs to phase 0.1's crossroads on how adrs work.
+**the primer.** before a crossroads that needs a technology shalev hasn't used (redis, the broker, the routing engine, an embedding model, webrtc), claude gives a plain primer in chat, about 15 minutes: what it is, the one problem it solves, how it fails, and the two or three words an interviewer will use. then shalev gives his instinct and the adr follows. the adr's context keeps three lines of it. why: on 3 december shalev picked nx without having used it and couldn't say what it added. a decision made blind isn't one he can defend.
+
+**light phases.** a phase off the pack list gets adrs only for crossroads an interviewer would drill (`docs/decisions/README.md`). at `/story-start` shalev keeps its drill and "i write" only if they practise something a technical interview asks (system design, node, react, sql, http, python), and waives them otherwise, in his words. claude decides everything else, logs it in the phase-end review, and doesn't ask. the phase-end quiz still runs, so old gaps keep coming back.
+
+**the adr template has the guide's fields** (done 6 december 2026): my role, the single criterion that tipped it, the bad consequences, validation, what breaks at 100x, and hindsight. shalev writes the first three with the decision; the last three at the phase end, from the numbers and the drill.
 
 **load is framed by one scenario, never invented.** "kasa at full size in tel aviv": volumes built from public numbers (for example, how many people look for a room in tel aviv each month), each with its source, written down and labelled as a scenario. phase 0.7's load generator produces it, and every load test uses it. a burst is described as a real event, for example one strong listing that fits many finders at once, with its size taken from the scenario.
 
@@ -279,10 +290,10 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 #### 0.2 docker compose, observability, feature flags
 
 - **covers:** goals §5.5, §9. product signals (feature flags).
-- **exercises:** docker compose, postgres with postgis, redis or valkey, the opentelemetry collector, grafana, feature flags.
+- **exercises:** docker compose, postgres with postgis, redis, grafana's all-in-one opentelemetry box (adr 0004: the collector runs inside it, not as its own service), feature flags.
 - **crossroads:** the observability stack. how feature flags work.
 - **interview:** how do you observe a system before it has users?
-- **drill:** break the collector's config so traces silently vanish, then find where they stop.
+- **drill:** break the trace path so traces silently vanish (the app's otlp endpoint, or the collector config inside the all-in-one box), then find where they stop.
 - **i write:** the feature-flag evaluation: given a flag and a request, on or off.
 - **numbers:** cold start time of the whole stack. memory use per service.
 - **done when:** `docker compose up` starts everything from zero, with health checks. a sample trace and log reach grafana. a flag flips behaviour without a deploy.
@@ -347,6 +358,20 @@ moved here on 1 december 2026, so the notification story exists before interview
 - **done when:** a burst from the §7b scenario drains with zero lost or doubled sends, urgent messages leave before the digest, the daily limit and the send cap hold, and each kill test recovers on its own.
 - **size:** 10-14 hours. an interview pack phase (§7b).
 
+#### 0.10 the llm foundation and the allergy check (runs right after 1.2a)
+
+moved here on 6 december 2026: llm work is the target role and the most-asked skill in goals §3, and the check needs nothing built after 1.2a. its labelled answers are written in this phase; 0.7's cast reuses them.
+
+
+- **covers:** goals §5.4. bible §7 and §13 for the allergy check: what a finder types about allergies, and what may be kept. the conversation that asks it comes in 2.1.
+- **exercises:** a swappable provider (gemini free tier, ollama locally), structured outputs validated with pydantic, an eval harness in ci, tracing of tokens, latency and cost, prompt-injection tests. two redis jobs: a limiter that keeps outbound calls under the provider's free-tier quota, and a cache of llm results keyed by a hash of the input, so the same text never costs twice.
+- **crossroads:** the provider abstraction and the first model. how the outbound limiter shares one quota across workers. how the eval set is built. what the allergy classifier may store (allergies are health data, contradiction 5).
+- **interview:** llms in production: evals, cost, failure. llm classification with untrusted input.
+- **drill:** the llm returns malformed output, then times out. the check says it couldn't decide, never a made-up answer.
+- **i write:** **the pydantic-validated llm allergy check,** malformed output and timeouts included.
+- **numbers:** allergy-check eval accuracy. cost per check. p95.
+- **done when:** the check classifies a labelled set of typed allergy answers (hebrew and english, written in this phase) in ci, every call is traced with its cost, and malformed or late output is refused loudly.
+
 #### 0.7 the synthetic cast
 
 - **covers:** `docs/product/mvp-journey-map.md` (yuval, maya, omer, lena, daniel, noa, the founder). goals §2 (no real users).
@@ -380,17 +405,6 @@ moved here on 1 december 2026, so the notification story exists before interview
 - **added 1 december 2026:** what happens when redis is down (load on the routing engine and postgres, fail open or closed). route p95 and database load with and without the cache, as a comparison (§7b). stale reads after an anchor change.
 - **numbers:** route p95. cache hit rate. time to compute one listing's full set.
 - **done when:** a seeded listing's address (0.7) produces exact walking times to shelter, rail, bus and supermarket. an anchor change recomputes only what it affects.
-
-#### 0.10 the llm foundation and the allergy check
-
-- **covers:** goals §5.4. bible §7 and §13 for the allergy check: what a finder types about allergies, and what may be kept. the conversation that asks it comes in 2.1.
-- **exercises:** a swappable provider (gemini free tier, ollama locally), structured outputs validated with pydantic, an eval harness in ci, tracing of tokens, latency and cost, prompt-injection tests. two redis jobs: a limiter that keeps outbound calls under the provider's free-tier quota, and a cache of llm results keyed by a hash of the input, so the same text never costs twice.
-- **crossroads:** the provider abstraction and the first model. how the outbound limiter shares one quota across workers. how the eval set is built. what the allergy classifier may store (allergies are health data, contradiction 5).
-- **interview:** llms in production: evals, cost, failure. llm classification with untrusted input.
-- **drill:** the llm returns malformed output, then times out. the check says it couldn't decide, never a made-up answer.
-- **i write:** **the pydantic-validated llm allergy check,** malformed output and timeouts included.
-- **numbers:** allergy-check eval accuracy. cost per check. p95.
-- **done when:** the check classifies the cast's typed allergy answers against a labelled set in ci, every call is traced with its cost, and malformed or late output is refused loudly.
 
 #### 0.11 the frontend foundation
 
@@ -446,7 +460,7 @@ the sending half moved to 1.2a on 1 december 2026.
 
 #### 1.4 the host link, the intake and the host match screen
 
-- **covers:** §9.4, §9.1's consent gate. screens 48b, 48c, 49, 50. the strong-applicant ping.
+- **covers:** §9.4, §9.1's consent gate and preference prompt. screens 48b, 48c, 49, 49b, 50. the strong-applicant ping. 49b, the host preference prompt, asks the host once when one restriction blocks 3 strong applicants in 7 days (§9.1, §20), never on gender, kosher, step-free access, allergens or the protected space (§13); placed 6 december 2026.
 - **exercises:** the python matcher's first version (deterministic: dealbreakers, then habits), the typescript-python boundary, the scout-report slice. a redis cache in front of the public link page, because one post in a big group can send hundreds of clicks in an hour, and k6 replays that burst.
 - **crossroads:** how the matcher's first version scores. how typescript and python talk for ranking (a request or events). how the link page cache is invalidated when the household changes.
 - **the cache is a measurement story (added 1 december 2026).** requirement: a facebook post's click burst never slows the page or shows old household details. measure the page under the burst without a cache first. "don't cache" is an allowed answer. if it's cached: p95 and database load with and without it, hit rate, stale reads while the household is edited, stampede on expiry, behaviour when redis is down.
@@ -458,7 +472,7 @@ the sending half moved to 1.2a on 1 december 2026.
 
 #### 1.5 the listing wizard and media
 
-- **covers:** §9.2, §8.3. screens 45, 47, and 46's states.
+- **covers:** §9.2, §8.3, §5.3 (one apartment per account: a second listing is refused, the anti-realtor ceiling, placed 6 december 2026). screens 45, 47, and 46's states.
 - **exercises:** in-browser recording, resumable uploads to s3 (the aws emulator locally), a video processing worker, stripping location data (exif) from photos so a photo never reveals where the home is (§13, added 1 december 2026).
 - **crossroads:** the upload design (pre-signed urls, resumable). how video is processed and stored.
 - **interview:** design large-file uploads.
@@ -469,14 +483,14 @@ the sending half moved to 1.2a on 1 december 2026.
 
 #### 1.6 the room checks
 
-- **covers:** §9.2 tier 2 and screen 46, §8.3 (photos validated at upload).
+- **covers:** §9.2 tier 2 and screen 46, §8.3 (photos validated at upload). §13's listing-address verification (the concierge visit or a document) and §9.2's "kasa verified · we've been here" badge, earned by a checklist visit; both placed 6 december 2026.
 - **exercises:** vision models on 0.10's provider layer, frame sampling from video, room-type evals in 0.10's harness.
 - **crossroads:** the vision model. how video frames are sampled per room. what the founder spot-checks.
 - **interview:** multimodal llms in production.
 - **drill:** force llm timeouts. the host sees an honest wait, never a fake pass.
 - **i write:** the frame sampler: which frames of a video stand for each room.
 - **numbers:** cost per check. p95. eval accuracy per room type.
-- **done when:** a photo of the wrong room is named at upload. a balcony missing from the video gives 46's private line. every call is traced with its cost.
+- **done when:** a photo of the wrong room is named at upload. a balcony missing from the video gives 46's private line. every call is traced with its cost. a listing's address is verified, by a founder visit or a document, before it reveals to anyone, and a checklist visit earns the badge.
 
 **m1 demo:** yuval and maya's lanes, with the vitruv listing live and its facts computed.
 
@@ -484,14 +498,14 @@ the sending half moved to 1.2a on 1 december 2026.
 
 #### 2.1 finder onboarding
 
-- **covers:** §7, §6.2, §8.7, §13. screens 5, 8, 8c.
+- **covers:** §7, §6.2, §8.7, §13, §15 (neighbourhoods open only past a supply threshold; a closed one says so as a fact, "not open in jaffa yet - i'll tell you the day it is"; placed 6 december 2026). screens 5, 8, 8c.
 - **exercises:** the conversation engine for the five acts, 0.10's allergy check wired into its act, free text turned into structured answers, retrieval that picks a fact-base line.
 - **crossroads:** how the fact base is stored and versioned. how a "not quite" correction becomes a preference change.
 - **interview:** llm classification with untrusted input.
 - **drill:** the llm returns malformed output mid-conversation.
 - **i write:** turning a "not quite" correction into a preference change.
 - **numbers:** completion per act. allergy-check accuracy on whole conversations.
-- **done when:** lena's lane from the invite to the parking line, in english and hebrew.
+- **done when:** lena's lane from the invite to the parking line, in english and hebrew. a finder who picks a closed neighbourhood hears it is closed, and is told the day it opens.
 
 #### 2.2 matching rag, part 1: ingestion and retrieval
 
@@ -746,7 +760,7 @@ measured against the gaps in goals §1 and the market count in goals §3.
 | redis (5) | a token-bucket rate limiter, an outbound quota limiter, cache-aside with stampede protection, keys with expiry, idempotency keys, a sorted-set queue, pub/sub fan-out | 0.9, 0.10, 1.1, 1.2a, 1.2b, 1.4, 2.4, 3.1 |
 | python backend (5, plus 3) | fastapi services, the geo pipeline, the matcher, the llm layer, all tdd'd and strictly typed | 0.6-0.10, 1.4, 2.2, 2.3 |
 | temporal (2) | one workflow against choreography, measured | p1 |
-| owning an architecture end to end (goals §1) | every adr written by you, explained back, and turned into a one-page story | every phase |
+| owning an architecture end to end (goals §1) | every adr written by you and quizzed at the phase end, a 2-minute walkthrough per pack phase, and a full mock deep-dive at each milestone | every phase |
 
 **the design-round questions, each with a phase behind it:** caching (0.9), the rate limiter (1.1), message bus semantics (0.6), workflows and timers (3.3, p1), agent design (4.3), proximity search (0.8), data modelling (0.4), authorization and isolation (0.4), plus five classics kasa forces: a notification system with rate control (1.2a, 1.2b), a chat system (3.1), a booking system (3.2), large-file uploads (1.5) and a feed (2.4).
 
@@ -767,7 +781,7 @@ goals §0.3: no shoehorning. these are the places where something you wanted is 
 | generative llm features | classification, ranking, vision, retrieval | the llm never writes product copy (§4.1, §21). chat assistants and generated text, common in ai postings, stay out of the product |
 | rag over a large corpus | rag over member and listing profiles, and over founder cases | the fact base (60 lines) is too small to be rag. the corpora grow only with synthetic data |
 | product analytics | the bible's measures, computed from every stored event | no click, session or retention analytics (§21) |
-| aws | a real deploy at the end | no real traffic, and the local emulator doesn't simulate throttling or outages |
+| aws | a real deploy at the end | no real traffic, and the local emulator doesn't simulate throttling or outages. it stays last on purpose: the aws free plan ends about six months after the account opens (medium confidence), so an early account would expire before the deploy matters |
 | temporal | one workflow, as a comparison | a second implementation of work the broker already does, after the mvp |
 | map ui (maplibre) | none in the mvp | the bible's mvp has no map. it's a p4 proposal (§23.8) |
 | street view | none | dropped for cost |
@@ -775,4 +789,5 @@ goals §0.3: no shoehorning. these are the places where something you wanted is 
 | payments and billing (your domain background) | none | the mvp has no payment surface (§16.1). the rails vertical is frozen (§23.3) |
 | security as a domain | security basics, owasp, llm security | kasa isn't a security product, and the domain can't be faked |
 | native mobile | none | web first (§17) |
+| the coding round | none | live coding and leetcode-style rounds are practised outside kasa (the leetcode mentor), so no phase carries them |
 | kubernetes, microservices, graphql, mongodb, fine-tuning, heavy llm frameworks | none | on the skip list in goals §5 |
