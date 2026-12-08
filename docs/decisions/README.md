@@ -53,6 +53,7 @@ example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1
 - [0003](0003-the-ci-provider.md) · the ci provider · accepted · 2026-12-03 · phase 0.1
 - [0004](0004-the-observability-stack.md) · the observability stack · accepted · 2026-12-03 · phase 0.2
 - [0005](0005-how-feature-flags-work.md) · how feature flags work · accepted · 2026-12-03 · phase 0.2
+- [0006](0006-the-backend-framework.md) · the backend framework · proposed · - · phase 0.3
 
 ## the hook
 

@@ -54,5 +54,14 @@
       "apps/*/flags/**"
     ],
     "adr": 5
+  },
+  {
+    "id": "0.3-backend-framework",
+    "phase": "0.3",
+    "title": "the backend framework",
+    "globs": [
+      "apps/api/**"
+    ],
+    "adr": 6
   }
 ]
