@@ -50,15 +50,15 @@ one migration history that both languages trust, with forward-only fixes when it
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+option 1, drizzle (shalev, 8 december 2026: "drizzle it is then"). one owner for the schema: "one owner seems good. i guess drizzle can be language agnostic" (drizzle itself is typescript-only; what python shares is the database and the plain sql migrations drizzle-kit writes).
 
-- **my role:**
-- **the single criterion that tipped it:**
-- **the bad consequences i accept:**
+- **my role:** same as adr 0006 (shalev: "yes"): i will write certain parts of it, just enough to let me claim control and knowledge over this project and of drizzle, defensible in interviews
+- **the single criterion that tipped it:** it handles well, is lean, has no bugs compared to typeorm for example, and supports postgis unlike primer [prisma]
+- **the bad consequences i accept:** it's less supported and younger and less common than prisma, and is more 'low level' which in this instance i am fine with because sql is comfortable to write in
 
 ## what would change my mind (mine)
 
-_written by me._
+anything that would make prisma/typeorm or any alternative significantly better for our needs, particularly with postgis. we work with ports and adapters so it should be seamless. we will use it as long as it's the best fit and most reliable option.
 
 ## claude's view (only if i ask, after my decision)
 
