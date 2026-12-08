@@ -10,7 +10,6 @@ dev = [
     "mypy",
     "pytest",
     "mutmut",
-    "pytest-sugar>=1.1.1",
     "pytest-watcher>=0.6.3",
 ]
 
@@ -58,8 +57,9 @@ plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# -ra: a short summary of every non-pass. strict markers and config: a typo fails instead of silently selecting nothing.
-addopts = ["-ra", "--strict-markers", "--strict-config", "--tb=short"]
+# -ra: a short summary of every non-pass. --no-header: drops the platform and plugin lines.
+# strict markers and config: a typo fails instead of silently selecting nothing.
+addopts = ["-ra", "--no-header", "--strict-markers", "--strict-config", "--tb=short"]
 markers = ["integration: needs the compose postgres (docker compose up -d --wait)"]
 xfail_strict = true
 filterwarnings = ["error"]

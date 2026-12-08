@@ -8,3 +8,7 @@ dependencies = ["psycopg[binary]"]
 [build-system]
 requires = ["uv_build"]
 build-backend = "uv_build"
+
+[tool.mutmut]
+source_paths = ["src/kasa_flags"]
+pytest_add_cli_args_test_selection = ["tests/", "-m", "not integration"]

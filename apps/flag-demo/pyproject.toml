@@ -22,3 +22,7 @@ build-backend = "uv_build"
 # warnings stay failures, as in the root pyproject. one narrow exception: opentelemetry-instrumentation-logging 0.67b1
 # (the latest) imports otel's own deprecated `opentelemetry._logs`. kasa's code doesn't; drop this when the library updates.
 filterwarnings = ["error", "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning"]
+
+[tool.mutmut]
+source_paths = ["src/flag_demo"]
+pytest_add_cli_args_test_selection = ["tests/"]
