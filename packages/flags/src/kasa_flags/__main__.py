@@ -1,4 +1,4 @@
-# composition root for the flags command: reads config, opens the one connection, runs one command.
+# composition root for the flags command: reads config, wires the postgres repository, runs one command.
 # usage, from the repo root: uv run --env-file .env python -m kasa_flags set DEMO_NEW_GREETING on --by shalev
 import logging
 import os
@@ -18,9 +18,9 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     logger = logging.getLogger("kasa_flags")
     command = parse_command(sys.argv[1:])
-    with psycopg.connect(kasa_conninfo(os.environ), autocommit=True) as connection:
-        repository = PgFeatureFlagRepository(connection)
-        _run(command=command, repository=repository, logger=logger)
+    conninfo = kasa_conninfo(os.environ)
+    repository = PgFeatureFlagRepository(connect=lambda: psycopg.connect(conninfo, autocommit=True))
+    _run(command=command, repository=repository, logger=logger)
 
 
 def _run(*, command: Command, repository: PgFeatureFlagRepository, logger: logging.Logger) -> None:

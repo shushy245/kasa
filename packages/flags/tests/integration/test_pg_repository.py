@@ -1,5 +1,6 @@
 import os
 from collections.abc import Iterator
+from contextlib import nullcontext
 
 import psycopg
 import pytest
@@ -20,4 +21,5 @@ def connection() -> Iterator[psycopg.Connection[tuple[object, ...]]]:
 class TestPgRepository(RepositoryContract):
     @pytest.fixture
     def repository(self, connection: psycopg.Connection[tuple[object, ...]]) -> PgFeatureFlagRepository:
-        return PgFeatureFlagRepository(connection)
+        # every call shares the test's rolled-back transaction instead of opening its own connection.
+        return PgFeatureFlagRepository(connect=lambda: nullcontext(connection))

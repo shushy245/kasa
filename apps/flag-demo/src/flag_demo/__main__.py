@@ -19,13 +19,12 @@ _SERVICE_NAME = "flag-demo"
 def main() -> None:
     otlp_endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:4318")
     telemetry = start_telemetry(service_name=_SERVICE_NAME, exporters=make_otlp_exporters(otlp_endpoint))
-    with (
-        telemetry.tracer.start_as_current_span("flag_demo.run") as span,
-        psycopg.connect(kasa_conninfo(os.environ), autocommit=True, connect_timeout=3) as connection,
-    ):
+    conninfo = kasa_conninfo(os.environ)
+    repository = PgFeatureFlagRepository(connect=lambda: psycopg.connect(conninfo, autocommit=True, connect_timeout=3))
+    with telemetry.tracer.start_as_current_span("flag_demo.run") as span:
         trace_id = format(span.get_span_context().trace_id, "032x")
         telemetry.logger.info("flag_demo.run: started")
-        client = FeatureFlagClient(repository=PgFeatureFlagRepository(connection), logger=telemetry.logger)
+        client = FeatureFlagClient(repository=repository, logger=telemetry.logger)
         greeting = choose_greeting(client.get_all(NO_OVERRIDES))
         telemetry.logger.info("flag_demo.run: greeting chosen - greeting=%s", greeting)
         span.set_attribute("kasa.greeting", greeting)

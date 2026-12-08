@@ -1,5 +1,9 @@
 # the postgres adapter for FeatureFlagRepository (anchor's PgFeatureFlagRepository). reads the read table; writes append
 # to the history table, and the trigger in infra/postgres/init/002-feature-flags.sql updates the read table.
+# each call opens its own connection through `connect`, so a refused connection raises inside the read and reaches the
+# client's fallback (adr 0005, point 2). 0.3's connection pool fits the same shape: `pool.connection`.
+from collections.abc import Callable
+from contextlib import AbstractContextManager
 from datetime import datetime
 
 import psycopg
@@ -17,29 +21,37 @@ _INSERT = (
 )
 
 
+type Connection = psycopg.Connection[tuple[object, ...]]
+type Connect = Callable[[], AbstractContextManager[Connection]]
+
+
 class PgFeatureFlagRepository:
-    def __init__(self, connection: psycopg.Connection[tuple[object, ...]]) -> None:
-        self._connection = connection
+    def __init__(self, *, connect: Connect) -> None:
+        self._connect = connect
 
     def find_all(self) -> tuple[FeatureFlag, ...]:
-        with self._connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
+        with self._connect() as connection, connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
             cursor.execute(_SELECT_READ + " where not deleted order by key")
             return tuple(cursor.fetchall())
 
     def find_one_by_key(self, key: str) -> FeatureFlag | None:
-        with self._connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
+        with self._connect() as connection, connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
             cursor.execute(_SELECT_READ + " where key = %s", (key,))
             return cursor.fetchone()
 
     def find_history(self, flag_id: str) -> tuple[FeatureFlag, ...]:
-        with self._connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
+        with self._connect() as connection, connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
             cursor.execute(_SELECT_HISTORY + " where id = %s order by updated_at desc", (flag_id,))
             return tuple(cursor.fetchall())
 
     def save(self, *, flag_id: str, draft: FeatureFlagDraft, expected_updated_at: datetime | None) -> FeatureFlag:
-        with self._connection.transaction(), self._connection.cursor(row_factory=class_row(FeatureFlag)) as cursor:
+        with (
+            self._connect() as connection,
+            connection.transaction(),
+            connection.cursor(row_factory=class_row(FeatureFlag)) as cursor,
+        ):
             # the row lock is held only for this compare and insert, never across business logic.
-            stored = self._connection.execute(
+            stored = connection.execute(
                 "select updated_at from r_feature_flags where id = %s for update", (flag_id,)
             ).fetchone()
             stored_updated_at = None if stored is None else stored[0]
