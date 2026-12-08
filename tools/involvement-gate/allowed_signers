@@ -1,4 +1,5 @@
 # the keys whose signature proves shalev wrote an "i write" commit (workplan 0.1, the involvement gate).
 # one line per key: `shalev <key type> <public key>`. only shalev edits this file, by hand; the edit block refuses claude.
 # empty means no "i write" commit can pass yet: add the public half of a passphrase-protected key before the first one.
+shalev ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBM9seFRuvRhSNax5Iu/9K1x0HIQPjU33XG8w1GGrYxl8TWsPp70tmeGaomznTnPe39ruhtB3sPCkkcbgK/T/mF8= kasa-signing@secretive.Shalev’s-MacBook-Air.local
 shalev ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBFg6BDy0yPulZG/c7s4rHm/qZ6t0FKi4l3f+CKpvFYsHfU2Uh7xGYCYh5aPM2bssczwRc7WNZC5TsCG37j0P++8= kasa-signing@secretive.Shalev’s-MacBook-Air.local
