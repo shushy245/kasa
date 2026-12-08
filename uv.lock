@@ -352,16 +352,20 @@ name = "flag-demo"
 version = "0.1.0"
 source = { editable = "apps/flag-demo" }
 dependencies = [
+    { name = "kasa-flags" },
     { name = "opentelemetry-exporter-otlp-proto-http" },
     { name = "opentelemetry-instrumentation-logging" },
     { name = "opentelemetry-sdk" },
+    { name = "psycopg", extra = ["binary"] },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "kasa-flags", editable = "packages/flags" },
     { name = "opentelemetry-exporter-otlp-proto-http" },
     { name = "opentelemetry-instrumentation-logging", specifier = ">=0.67b1" },
     { name = "opentelemetry-sdk" },
+    { name = "psycopg", extras = ["binary"] },
 ]
 
 [[package]]

@@ -7,7 +7,12 @@ dependencies = [
     "opentelemetry-sdk",
     "opentelemetry-exporter-otlp-proto-http",
     "opentelemetry-instrumentation-logging>=0.67b1",
+    "kasa-flags",
+    "psycopg[binary]",
 ]
+
+[tool.uv.sources]
+kasa-flags = { workspace = true }
 
 [build-system]
 requires = ["uv_build"]
