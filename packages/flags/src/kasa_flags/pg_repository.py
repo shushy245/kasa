@@ -77,6 +77,11 @@ class PgFeatureFlagRepository:
                 raise DuplicateKeyError(
                     f"PgFeatureFlagRepository.save: key already used by another flag - id={flag_id}, key={draft.key}"
                 ) from error
+            except psycopg.errors.RaiseException as error:
+                raise OptimisticLockError(
+                    f"PgFeatureFlagRepository.save: the read table holds a newer version (clock stepped back?) - "
+                    f"id={flag_id}, expected={expected_updated_at}"
+                ) from error
             saved = cursor.fetchone()
             if saved is None:
                 raise RuntimeError(f"PgFeatureFlagRepository.save: insert returned no row - id={flag_id}")
