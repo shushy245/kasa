@@ -3,6 +3,8 @@
 
 [tool.uv.workspace]
 members = ["apps/*", "packages/*", "tools/*"]
+# typescript projects live in the same folders; uv must skip them.
+exclude = ["apps/api"]
 
 [dependency-groups]
 dev = [

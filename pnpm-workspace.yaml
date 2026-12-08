@@ -5,3 +5,4 @@ packages:
 allowBuilds:
   unrs-resolver: true
   nx: true
+  '@swc/core': set this to true or false
