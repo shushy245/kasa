@@ -11,7 +11,8 @@
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
     "test:coverage": "nx run-many -t test --skip-nx-cache --output-style=static -- --cov --cov-config=../../pyproject.toml",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:iwrite": "pnpm --filter @kasa/api exec vitest run src/validation src/errors"
   },
   "devDependencies": {
     "@nx/devkit": "24.1.0",
