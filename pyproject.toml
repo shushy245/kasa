@@ -12,6 +12,7 @@ dev = [
     "mutmut",
     "pytest-watcher>=0.6.3",
     "pytest-cov>=7.1.0",
+    "pytest-randomly>=5.1.0",
 ]
 
 [tool.ruff]

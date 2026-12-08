@@ -6,6 +6,9 @@ from typing import Self
 from kasa_flags.ids import generate_unique_id
 from kasa_flags.model import FeatureFlag, FeatureFlagDraft, FlagChange
 
+# a fixed clock: a test that reads the wall clock passes or fails by the hour it runs.
+BUILT_AT = datetime(2026, 1, 1, tzinfo=UTC)
+
 
 @dataclass(frozen=True)
 class _DraftBuilder:
@@ -73,7 +76,7 @@ def a_feature_flag() -> _FlagBuilder:
             default_value=draft.default_value,
             deleted=draft.deleted,
             updated_by=draft.updated_by,
-            updated_at=datetime.now(UTC),
+            updated_at=BUILT_AT,
         )
     )
 

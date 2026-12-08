@@ -19,6 +19,9 @@ requires = ["uv_build"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
+# this section replaces the root's whole, so the root's strict settings are repeated here.
+addopts = ["-ra", "--no-header", "--strict-markers", "--strict-config", "--tb=short"]
+xfail_strict = true
 # warnings stay failures, as in the root pyproject. one narrow exception: opentelemetry-instrumentation-logging 0.67b1
 # (the latest) imports otel's own deprecated `opentelemetry._logs`. kasa's code doesn't; drop this when the library updates.
 filterwarnings = ["error", "ignore:The opentelemetry._logs module is deprecated:DeprecationWarning"]
