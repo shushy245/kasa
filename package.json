@@ -10,8 +10,7 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "nx run-many -t typecheck",
     "test": "nx run-many -t test",
-    "test:eval": "cd packages/flags && uv run pytest tests/test_evaluation.py -v",
-    "test:eval:watch": "cd packages/flags && uv run ptw --now --clear . tests/test_evaluation.py -v",
+    "test:coverage": "nx run-many -t test --skip-nx-cache --output-style=static -- --cov --cov-config=../../pyproject.toml",
     "prepare": "husky"
   },
   "devDependencies": {

@@ -11,6 +11,7 @@ dev = [
     "pytest",
     "mutmut",
     "pytest-watcher>=0.6.3",
+    "pytest-cov>=7.1.0",
 ]
 
 [tool.ruff]
@@ -56,10 +57,26 @@ disallow_any_decorated = true
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+# each project runs pytest from its own folder (pnpm test); its tests/ packages share a name, so no repo-wide run.
+# mutants/ holds mutmut's copies of the tests, never collected.
+norecursedirs = [".*", "node_modules", "mutants", "__pycache__"]
 # -ra: a short summary of every non-pass. --no-header: drops the platform and plugin lines.
 # strict markers and config: a typo fails instead of silently selecting nothing.
 addopts = ["-ra", "--no-header", "--strict-markers", "--strict-config", "--tb=short"]
 markers = ["integration: needs the compose postgres (docker compose up -d --wait)"]
 xfail_strict = true
 filterwarnings = ["error"]
+
+# coverage is a map of untested branches, never a target: no fail_under (global testing doctrine).
+[tool.coverage.run]
+source = ["src"]
+branch = true
+# the entry shells run in a subprocess with a scrubbed env (test_main), which coverage cannot follow; listing them
+# would show a false 0%.
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+exclude_also = ["if TYPE_CHECKING:", "if __name__ == .__main__.:"]
