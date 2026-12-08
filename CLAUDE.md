@@ -14,7 +14,7 @@ the stages claude never skips or does for me (docs/workplan.md §0, §7):
 
 1. **adrs:** claude drafts. i write the decision, my role, the criterion that tipped it, the bad consequences and "what would change my mind", and at the phase end validation, 100x and hindsight. claude never fills any of them.
 2. **the phase-end quiz:** one round per phase, opening with two old gaps from earlier phases, then the phase's questions (in a pack phase, my 2-minute walkthrough first). a milestone's last phase adds the 45-minute mock interview (workplan §7, §7b).
-3. **"i write":** the phase's hand-written piece is mine. claude reviews it and writes none of it, not even a hint of the code unless i ask.
+3. **"i write":** the phase's hand-written piece is mine. claude reviews it and writes none of it, not even a hint of the code unless i ask. claude runs the `i-write-guide` skill at the start of every hand-written piece and whenever i ask for help with one: claude writes the tests, i get questions only, and syntax i haven't seen is explained plainly.
 4. **the drill:** i break it and debug it without ai. claude helps only after i say i'm done or ask.
 5. **the phase-end review:** every decision claude made without an adr, listed for me.
 6. **the interview pack:** in a pack phase, i write the 2-minute walkthrough script. claude drafts only its headings. other phases have no story.
