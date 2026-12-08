@@ -32,6 +32,7 @@ the python service's shape (fastapi or not, the worker runtime) is a 0.6 crossro
 | real store only in integration tests | `tests/integration/**` hits the compose postgres, each test inside a savepoint rolled back at the end. unit tests never open a connection. a `pytest_collection_modifyitems` hook marks every test under `tests/integration/` by location, so `pytest -m "not integration"` is a real database-free run | pytest hook (from 0.6) |
 | no state leaks between tests | fixtures are function-scoped by default | pytest |
 | warnings are failures | `filterwarnings = ["error"]` | pytest |
+| coverage maps untested branches, never a target | `pnpm test:coverage`: branch coverage, only files with gaps listed, no `fail_under` | pytest-cov |
 | async tests | only in the async service, through one async test plugin, chosen with the 0.6 worker | from 0.6 |
 
 ## types
