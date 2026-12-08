@@ -7,6 +7,7 @@ import sys
 import psycopg
 
 from kasa_flags.cli import STATE_VALUE_MAP, Command, ListCommand, SetCommand, parse_command
+from kasa_flags.connection import kasa_conninfo
 from kasa_flags.flag_keys import FLAG_SPECS
 from kasa_flags.model import FlagChange
 from kasa_flags.pg_repository import PgFeatureFlagRepository
@@ -17,7 +18,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     logger = logging.getLogger("kasa_flags")
     command = parse_command(sys.argv[1:])
-    with psycopg.connect(_database_url(), autocommit=True) as connection:
+    with psycopg.connect(kasa_conninfo(os.environ), autocommit=True) as connection:
         repository = PgFeatureFlagRepository(connection)
         _run(command=command, repository=repository, logger=logger)
 
@@ -43,16 +44,6 @@ def _change_from(command: SetCommand) -> FlagChange:
         deleted=False,
         updated_by=command.updated_by,
     )
-
-
-def _database_url() -> str:
-    password = os.environ.get("POSTGRES_PASSWORD")
-    if password is None:
-        raise SystemExit("kasa_flags: POSTGRES_PASSWORD is not set - run with `uv run --env-file .env ...`")
-    host = os.environ.get("POSTGRES_HOST", "127.0.0.1")
-    port = os.environ.get("POSTGRES_PORT", "5433")
-
-    return f"postgresql://kasa:{password}@{host}:{port}/kasa"
 
 
 if __name__ == "__main__":

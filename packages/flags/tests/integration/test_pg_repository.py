@@ -3,6 +3,7 @@ from collections.abc import Iterator
 
 import psycopg
 import pytest
+from kasa_flags.connection import kasa_conninfo
 from kasa_flags.pg_repository import PgFeatureFlagRepository
 
 from tests.repository_contract import RepositoryContract
@@ -10,8 +11,7 @@ from tests.repository_contract import RepositoryContract
 
 @pytest.fixture
 def connection() -> Iterator[psycopg.Connection[tuple[object, ...]]]:
-    password = os.environ["POSTGRES_PASSWORD"]
-    with psycopg.connect(f"postgresql://kasa:{password}@127.0.0.1:5433/kasa") as connection:
+    with psycopg.connect(kasa_conninfo(os.environ)) as connection:
         # each test runs in one transaction that is rolled back; the repository's transactions nest as savepoints.
         with connection.transaction(force_rollback=True):
             yield connection

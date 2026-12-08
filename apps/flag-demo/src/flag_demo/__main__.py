@@ -6,6 +6,7 @@ import sys
 
 import psycopg
 from kasa_flags.client import FeatureFlagClient
+from kasa_flags.connection import kasa_conninfo
 from kasa_flags.overrides import NO_OVERRIDES
 from kasa_flags.pg_repository import PgFeatureFlagRepository
 
@@ -20,7 +21,7 @@ def main() -> None:
     telemetry = start_telemetry(service_name=_SERVICE_NAME, exporters=make_otlp_exporters(otlp_endpoint))
     with (
         telemetry.tracer.start_as_current_span("flag_demo.run") as span,
-        psycopg.connect(_database_url(), autocommit=True, connect_timeout=3) as connection,
+        psycopg.connect(kasa_conninfo(os.environ), autocommit=True, connect_timeout=3) as connection,
     ):
         trace_id = format(span.get_span_context().trace_id, "032x")
         telemetry.logger.info("flag_demo.run: started")
@@ -31,16 +32,6 @@ def main() -> None:
     telemetry.shutdown()
     # the trace id is how a person finds this run in grafana.
     sys.stdout.write(f"{greeting}\ntrace {trace_id}\n")
-
-
-def _database_url() -> str:
-    password = os.environ.get("POSTGRES_PASSWORD")
-    if password is None:
-        raise SystemExit("flag_demo: POSTGRES_PASSWORD is not set - run with `uv run --env-file .env ...`")
-    host = os.environ.get("POSTGRES_HOST", "127.0.0.1")
-    port = os.environ.get("POSTGRES_PORT", "5433")
-
-    return f"postgresql://kasa:{password}@{host}:{port}/kasa"
 
 
 if __name__ == "__main__":
