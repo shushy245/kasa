@@ -4,7 +4,7 @@ import { describeDatabaseProbeContract } from './database-probe.contract.js';
 describeDatabaseProbeContract({
     name: 'fake',
     subjects: {
-        reachable: () => makeFakeDatabaseProbe({ reachable: true }),
-        unreachable: () => makeFakeDatabaseProbe({ reachable: false }),
+        reachable: () => makeFakeDatabaseProbe({ reachable: true, delaysMs: [] }),
+        unreachable: () => makeFakeDatabaseProbe({ reachable: false, delaysMs: [] }),
     },
 });

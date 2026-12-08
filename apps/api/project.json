@@ -47,7 +47,7 @@
     "serve": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "node --env-file-if-exists=../../.env dist/main.js",
+        "command": "node --env-file-if-exists=../../.env --import ./dist/telemetry.js dist/main.js",
         "cwd": "apps/api"
       },
       "dependsOn": [

@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { toApiPort } from './config.utils.js';
 
 describe('toApiPort', () => {
-    it('listens on 3000 when API_PORT is not set', () => {
-        expect(toApiPort({})).toBe(3000);
+    it('listens on 3030 when API_PORT is not set', () => {
+        expect(toApiPort({})).toBe(3030);
     });
 
     it('listens on API_PORT when set', () => {

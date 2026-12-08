@@ -1,3 +1,4 @@
+import { InjectPinoLogger, PinoLogger } from 'nestjs-pino';
 import { Controller, Get, Inject, ServiceUnavailableException } from '@nestjs/common';
 
 import { isDown } from './health.utils.js';
@@ -7,12 +8,19 @@ import type { DatabaseProbe } from './database-probe.port.js';
 
 @Controller('health')
 export class HealthController {
-    constructor(@Inject(DATABASE_PROBE) private readonly database: DatabaseProbe) {}
+    constructor(
+        @Inject(DATABASE_PROBE) private readonly database: DatabaseProbe,
+        @InjectPinoLogger(HealthController.name) private readonly logger: PinoLogger,
+    ) {}
 
     @Get()
     async check(): Promise<HealthBody> {
         const result = await this.database.check();
-        if (isDown(result)) throw new ServiceUnavailableException('postgres unreachable');
+        if (isDown(result)) {
+            this.logger.warn({ reason: result.reason }, 'HealthController.check: postgres unreachable, answering 503');
+            throw new ServiceUnavailableException('postgres unreachable');
+        }
+        this.logger.info('HealthController.check: postgres up');
 
         return { status: 'ok' };
     }
