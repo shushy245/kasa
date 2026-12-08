@@ -57,4 +57,9 @@ disallow_any_decorated = true
 plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
+# -ra: a short summary of every non-pass. strict markers and config: a typo fails instead of silently selecting nothing.
+addopts = ["-ra", "--strict-markers", "--strict-config", "--tb=short"]
+markers = ["integration: needs the compose postgres (docker compose up -d --wait)"]
+xfail_strict = true
 filterwarnings = ["error"]
