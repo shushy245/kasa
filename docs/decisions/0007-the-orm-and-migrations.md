@@ -1,7 +1,7 @@
 # 0007 - the orm and migration tool
 
-- **status:** proposed
-- **date:** 2026-12-08 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-08 (accepted: 2026-12-08)
 - **workplan phase:** 0.3
 - **bible sections and screens:** §20 (the [mvp] objects the schema will hold), §6 (the boundaries rls enforces in 0.4)
 - **interview question it maps to:** how do you evolve a schema safely? why this orm, and when do you drop to raw sql?
