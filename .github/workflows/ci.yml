@@ -46,13 +46,14 @@ jobs:
 
       - run: pnpm exec nx affected -t lint typecheck test --output-style=static
 
-      # the same compose file and init sql as a laptop, so a broken query can't pass green.
+      # the same compose file and migrations as a laptop, so a broken query can't pass green.
       # the passwords are throwaway, made per run; compose needs every one it names, so redis gets one too.
       - name: postgres integration tests
         run: |
           printf 'POSTGRES_PASSWORD=%s\nREDIS_PASSWORD=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" > .env
           docker compose up -d --wait postgres
-          pnpm exec nx run flags:integration --output-style=static
+          pnpm exec nx run db:migrate --output-style=static
+          pnpm exec nx run-many -t integration --output-style=static
 
       - name: the design files are unchanged
         working-directory: docs/design

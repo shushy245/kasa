@@ -6,6 +6,7 @@ kasa's feature flags (adr 0005): anchor's design, ported to python. one on/off v
 
 ```sh
 docker compose up -d --wait                                    # postgres must be up
+pnpm exec nx run db:migrate                                    # the flags tables come from packages/db's migrations
 uv run --env-file .env python -m kasa_flags set DEMO_NEW_GREETING on --by shalev
 uv run --env-file .env python -m kasa_flags list
 ```
@@ -36,4 +37,4 @@ checklist:
 ## tests
 
 - `pnpm exec nx run flags:test` runs everything that needs no database, including the repository contract against the in-memory fake.
-- `pnpm exec nx run flags:integration` runs the same contract against the compose postgres. ci doesn't run it yet.
+- `pnpm exec nx run flags:integration` runs the same contract against the compose postgres, after `db:migrate`. ci runs both.

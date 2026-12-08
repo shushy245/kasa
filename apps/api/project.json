@@ -1,28 +1,68 @@
 {
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "name": "api",
-  "tags": ["lang:typescript"],
+  "tags": [
+    "lang:typescript"
+  ],
   "targets": {
     "lint": {
       "executor": "nx:run-commands",
-      "options": { "command": "eslint apps/api" }
+      "options": {
+        "command": "eslint apps/api"
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "typecheck": {
       "executor": "nx:run-commands",
-      "options": { "command": "tsc --noEmit -p tsconfig.json", "cwd": "apps/api" }
+      "options": {
+        "command": "tsc --noEmit -p tsconfig.json",
+        "cwd": "apps/api"
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "test": {
       "executor": "nx:run-commands",
-      "options": { "command": "vitest run", "cwd": "apps/api" }
+      "options": {
+        "command": "vitest run",
+        "cwd": "apps/api"
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "build": {
       "executor": "nx:run-commands",
-      "options": { "command": "tsc -p tsconfig.build.json", "cwd": "apps/api" }
+      "options": {
+        "command": "tsc -p tsconfig.build.json",
+        "cwd": "apps/api"
+      },
+      "dependsOn": [
+        "^build"
+      ]
     },
     "serve": {
       "executor": "nx:run-commands",
-      "options": { "command": "node dist/main.js", "cwd": "apps/api" },
-      "dependsOn": ["build"]
+      "options": {
+        "command": "node --env-file-if-exists=../../.env dist/main.js",
+        "cwd": "apps/api"
+      },
+      "dependsOn": [
+        "build"
+      ]
+    },
+    "integration": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config vitest.integration.config.ts",
+        "cwd": "apps/api"
+      },
+      "dependsOn": [
+        "^build"
+      ]
     }
   }
 }

@@ -10,6 +10,12 @@
     },
     "test": {
       "cache": true
+    },
+    "build": {
+      "cache": true,
+      "outputs": [
+        "{projectRoot}/dist"
+      ]
     }
   },
   "plugins": [

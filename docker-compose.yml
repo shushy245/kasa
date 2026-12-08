@@ -14,7 +14,6 @@ services:
       - "127.0.0.1:5433:5432" # 5433: a system postgres on this laptop already holds 5432
     volumes:
       - postgres-data:/var/lib/postgresql/data
-      - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       # over tcp, not the socket: during first-time init the image runs a socket-only server, so a socket check passes too early.
       # postgis_full_version() fails until the extension exists, so a dependent service never starts against a database without it.

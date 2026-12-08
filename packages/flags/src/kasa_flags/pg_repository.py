@@ -1,5 +1,5 @@
 # the postgres adapter for FeatureFlagRepository (anchor's PgFeatureFlagRepository). reads the read table; writes append
-# to the history table, and the trigger in infra/postgres/init/002-feature-flags.sql updates the read table.
+# to the history table, and the trigger in packages/db/migrations (0002) updates the read table.
 # each call opens its own connection through `connect`, so a refused connection raises inside the read and reaches the
 # client's fallback (adr 0005, point 2). 0.3's connection pool fits the same shape: `pool.connection`.
 from collections.abc import Callable
