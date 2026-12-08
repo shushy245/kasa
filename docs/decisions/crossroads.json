@@ -63,5 +63,17 @@
       "apps/api/**"
     ],
     "adr": 6
+  },
+  {
+    "id": "0.3-orm-migrations",
+    "phase": "0.3",
+    "title": "the orm and migration tool",
+    "globs": [
+      "drizzle.config.ts",
+      "**/drizzle.config.ts",
+      "**/migrations/**",
+      "**/schema/**"
+    ],
+    "adr": 7
   }
 ]
