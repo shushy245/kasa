@@ -48,15 +48,15 @@ keeping one explicit `{ error }` shape and zod validation on every path, includi
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+option 2, nestjs (shalev, 8 december 2026: "nestjs it is then").
 
-- **my role:**
-- **the single criterion that tipped it:**
-- **the bad consequences i accept:**
+- **my role:** i will write certain parts of it, just enough to let me claim control and knowledge over this project and of nestjs in general. as always the goal is for it to be defensible for me in interviews where i say i've used it and am experienced
+- **the single criterion that tipped it:** industry standard i want on my cv, but there's a reason it's a standard. it seems more scalable and organized
+- **the bad consequences i accept:** i think we might actually go with the nestjs way of building things over our own way in case of a massive clash, i wanna give it a shot as it's an industry standard.
 
 ## what would change my mind (mine)
 
-_written by me._
+visibility is genuinely a big issue and if it would be a massive downgrade that would hurt bug-seeking flows i would consider giving it up if there's a clearly better, industry standard alternative
 
 ## claude's view (only if i ask, after my decision)
 
