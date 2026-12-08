@@ -1,7 +1,7 @@
 # 0006 - the backend framework
 
-- **status:** proposed
-- **date:** 2026-12-08 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-08 (accepted: 2026-12-08)
 - **workplan phase:** 0.3
 - **bible sections and screens:** none directly. every [mvp] screen that reads or writes data goes through this api. goals §4 names nestjs as a target
 - **interview question it maps to:** why this framework? why not microservices?
