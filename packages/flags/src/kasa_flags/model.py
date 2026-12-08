@@ -26,3 +26,16 @@ class FeatureFlagDraft:
     default_value: bool
     deleted: bool
     updated_by: str
+
+
+@dataclass(frozen=True)
+class FlagChange:
+    """what a caller asks upsert_flag for. a description left out (None) keeps the stored one, so switching a flag on
+    or off never erases why it exists."""
+
+    key: str
+    name: str
+    description: str | None
+    default_value: bool
+    deleted: bool
+    updated_by: str

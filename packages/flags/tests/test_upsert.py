@@ -36,3 +36,17 @@ def test_the_key_is_trimmed_before_saving(driver: UpsertDriver) -> None:
     driver.when.a_flag_with_key_is_upserted("  KEY  ")
 
     driver.then.the_saved_key_is("KEY")
+
+
+def test_a_change_without_a_description_keeps_the_stored_one(driver: UpsertDriver) -> None:
+    driver.given.a_saved_flag_described_as("why it exists")
+
+    driver.when.the_flag_is_switched_on_without_a_description()
+
+    driver.then.the_description_is("why it exists")
+
+
+def test_a_new_flag_without_a_description_is_stored_with_an_empty_one(driver: UpsertDriver) -> None:
+    driver.when.a_new_flag_without_a_description_is_upserted()
+
+    driver.then.the_description_is("")

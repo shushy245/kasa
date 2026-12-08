@@ -10,7 +10,7 @@ from kasa_flags.repository_port import FeatureFlagRepository
 from kasa_flags.snapshot import FlagSnapshot
 from kasa_flags.upsert import upsert_flag
 
-from tests.builders.feature_flag import a_flag_draft
+from tests.builders.feature_flag import a_flag_change
 from tests.fakes.feature_flag_repository import FakeFeatureFlagRepository
 from tests.fakes.unreachable_repository import UnreachableFeatureFlagRepository
 
@@ -30,7 +30,7 @@ class _Given:
         self._state = state
 
     def a_stored_flag(self) -> None:
-        saved = upsert_flag(repository=self._state.repository, draft=a_flag_draft().open().build(), logger=_LOGGER)
+        saved = upsert_flag(repository=self._state.repository, change=a_flag_change().open().build(), logger=_LOGGER)
         self._state.stored = (*self._state.stored, saved)
 
     def the_store_is_down(self) -> None:

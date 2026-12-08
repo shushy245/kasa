@@ -8,7 +8,7 @@ import psycopg
 
 from kasa_flags.cli import STATE_VALUE_MAP, Command, ListCommand, SetCommand, parse_command
 from kasa_flags.flag_keys import FLAG_SPECS
-from kasa_flags.model import FeatureFlagDraft
+from kasa_flags.model import FlagChange
 from kasa_flags.pg_repository import PgFeatureFlagRepository
 from kasa_flags.upsert import upsert_flag
 
@@ -30,12 +30,12 @@ def _run(*, command: Command, repository: PgFeatureFlagRepository, logger: loggi
             )
         return
 
-    saved = upsert_flag(repository=repository, draft=_draft_from(command), logger=logger)
+    saved = upsert_flag(repository=repository, change=_change_from(command), logger=logger)
     sys.stdout.write(f"{saved.key} is {command.state} (id={saved.id}, updated_at={saved.updated_at})\n")
 
 
-def _draft_from(command: SetCommand) -> FeatureFlagDraft:
-    return FeatureFlagDraft(
+def _change_from(command: SetCommand) -> FlagChange:
+    return FlagChange(
         key=command.key.value,
         name=FLAG_SPECS[command.key].name,
         description=command.description,

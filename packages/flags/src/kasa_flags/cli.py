@@ -18,7 +18,8 @@ class SetCommand:
     key: FlagKey
     state: FlagState
     updated_by: str
-    description: str
+    # None when --description is left out: the stored description is kept.
+    description: str | None
 
 
 @dataclass(frozen=True)
@@ -38,7 +39,7 @@ def parse_command(argv: Sequence[str]) -> Command:
     set_parser.add_argument("key", choices=[key.value for key in FlagKey], help="a key from kasa_flags.flag_keys")
     set_parser.add_argument("state", choices=[state.value for state in FlagState])
     set_parser.add_argument("--by", required=True, help="who is changing it (recorded in the history)")
-    set_parser.add_argument("--description", default="", help="why the flag exists")
+    set_parser.add_argument("--description", help="why the flag exists; left out, the stored one is kept")
     commands.add_parser("list", help="every stored flag and its value")
     args = parser.parse_args(argv)
     if args.command == "list":

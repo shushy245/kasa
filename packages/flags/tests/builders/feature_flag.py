@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Self
 
 from kasa_flags.ids import generate_unique_id
-from kasa_flags.model import FeatureFlag, FeatureFlagDraft
+from kasa_flags.model import FeatureFlag, FeatureFlagDraft, FlagChange
 
 
 @dataclass(frozen=True)
@@ -74,5 +74,35 @@ def a_feature_flag() -> _FlagBuilder:
             deleted=draft.deleted,
             updated_by=draft.updated_by,
             updated_at=datetime.now(UTC),
+        )
+    )
+
+
+@dataclass(frozen=True)
+class _ChangeBuilder:
+    change: FlagChange
+
+    def open(self) -> Self:
+        return replace(self, change=replace(self.change, default_value=True))
+
+    def closed(self) -> Self:
+        return replace(self, change=replace(self.change, default_value=False))
+
+    def build(self) -> FlagChange:
+        return self.change
+
+
+def a_flag_change() -> _ChangeBuilder:
+    """what a caller hands upsert_flag."""
+    draft = a_flag_draft().build()
+
+    return _ChangeBuilder(
+        change=FlagChange(
+            key=draft.key,
+            name=draft.name,
+            description=draft.description,
+            default_value=draft.default_value,
+            deleted=draft.deleted,
+            updated_by=draft.updated_by,
         )
     )
