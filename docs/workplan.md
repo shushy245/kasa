@@ -54,7 +54,7 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | phase | name | milestone | status | adrs |
 | --- | --- | --- | --- | --- |
 | 0.1 | repo, tooling, ci, the decision-log hook | m0 | done | 3 december 2026 |
-| 0.2 | docker compose, observability, feature flags | m0 | in progress | 0004, 0005 |
+| 0.2 | docker compose, observability, feature flags | m0 | done | 0004, 0005 |
 | 0.3 | backend framework, orm, ids | m0 | not started | - |
 | 0.4 | the domain model and data boundaries | m0 | not started | - |
 | 0.5 | events, the outbox and privacy by design | m0 | not started | - |

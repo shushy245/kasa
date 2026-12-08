@@ -29,7 +29,7 @@ after any context summary, re-read this section and the current phase card befor
 
 ## what's next
 
-phase 0.2 in `docs/workplan.md`. 0.1 closed 3 december 2026; its notes are `docs/phases/0.1-repo-tooling-ci-hook.md`.
+phase 0.3 in `docs/workplan.md`. 0.2 closed 8 december 2026; its notes are `docs/phases/0.2-docker-compose-observability-flags.md`.
 
 ## precedence (goals §0)
 
