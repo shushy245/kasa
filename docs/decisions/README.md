@@ -55,6 +55,7 @@ example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1
 - [0005](0005-how-feature-flags-work.md) · how feature flags work · accepted · 2026-12-03 · phase 0.2
 - [0006](0006-the-backend-framework.md) · the backend framework · accepted · 2026-12-08 · phase 0.3
 - [0007](0007-the-orm-and-migrations.md) · the orm and migration tool · accepted · 2026-12-08 · phase 0.3
+- [0008](0008-when-the-walking-skeleton-runs.md) · when the walking skeleton runs · proposed · 2026-12-09 · phases 0.4-0.6
 
 ## the hook
 
