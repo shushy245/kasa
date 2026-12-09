@@ -115,7 +115,7 @@ checked against standard industry planning practice, as a product lead and a tec
 2. **vertical slices after that.** from m1 on, every phase ends with something a person can do, from the screen down to the database. no phase builds a layer nobody uses yet. the exceptions are 0.8, 0.9 and 0.10 (geo, routing, the llm check), which run with no screen on the synthetic cast. their output reaches screens in 1.5, 2.1 and 2.6. that's the price of principle 10.
 3. **risk first.** the product's biggest risk is the host side (working state §6, r2), so m1 is the host side. the biggest technical unknowns (the routing engine, llm quality, whatsapp webhooks) all land by phase 1.2b, early enough to change course.
 4. **decisions at the last responsible moment.** each crossroads sits in the phase that needs it, not earlier. deciding the embedding model in phase 0 would mean deciding blind.
-5. **milestones you can demo.** every milestone ends on a journey-map lane run as an end-to-end test. "done" means the story works, not just that the code exists.
+5. **milestones you can demo.** every milestone opens its journey-map lane as a red end-to-end test and ends with it green. "done" means the story works, not just that the code exists.
 6. **shift left on quality.** tdd, security and observability start in phase 0 and are part of every phase's definition of done (§7). they aren't a cleanup phase at the end. m5 measures and drills them; it doesn't introduce them.
 7. **no real users: a synthetic cast.** goals §2 says no real users for now. phase 0.7 builds the journey map's cast plus a generator for load, so every flow is tested against realistic fake people in hebrew and english.
 8. **one phase at a time.** each phase is sized to about a week of work at most, and is split if it grows past that. there is no deadline (shalev, 6 december 2026): what's measured is how much shalev learns per hour, so a step that teaches him nothing he needs is cut, and a step that teaches him something isn't skipped to go faster.
@@ -341,7 +341,7 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 - **i write:** **the idempotent consumer with retries and the dead-letter queue,** including the consumer that stores dead events, and **the written retry rulebook:** which errors are retried and which never are, exponential backoff with jitter, the attempt cap.
 - **retry decision points (added 1 december 2026):** retry delays done by the broker or by the app. how many attempts before the dead-letter queue. retries at one layer only, and which one. requirement: a failed message is retried sensibly and never retried forever.
 - **numbers:** end-to-end latency. throughput on a k6 smoke run. redelivery counts.
-- **done when:** one request goes from a page through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table. a permanent error is never retried, and a transient one is retried with backoff and jitter up to the cap.
+- **done when:** one request goes from a throwaway html page (0.11's frontend replaces it) through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table. a permanent error is never retried, and a transient one is retried with backoff and jitter up to the cap.
 
 #### 1.2a whatsapp, sending reliably (runs right after 0.6)
 
@@ -355,7 +355,7 @@ moved here on 1 december 2026, so the notification story exists before interview
 - **drill:** the fake provider acknowledges a send, then times out and the worker retries. find the double send.
 - **i write:** **the paced, prioritised sender.**
 - **numbers:** duplicate and lost sends per 10k (zero is the target). enqueue-to-send p50 and p95. throughput per worker count (1, 2, 4). backlog drain time. recovery time after killing a worker, postgres, redis and the provider. the machine each test ran on.
-- **done when:** a burst from the §7b scenario drains with zero lost or doubled sends, urgent messages leave before the digest, the daily limit and the send cap hold, and each kill test recovers on its own.
+- **done when:** a burst built from the §7b scenario's send numbers, by a small burst script written in this phase that reads the scenario's numbers from one shared file (0.7's generator replaces it), drains with zero lost or doubled sends, urgent messages leave before the digest, the daily limit and the send cap hold, and each kill test recovers on its own.
 - **size:** 10-14 hours. an interview pack phase (§7b).
 
 #### 0.10 the llm foundation and the allergy check (runs right after 1.2a)
@@ -381,7 +381,7 @@ moved here on 6 december 2026: llm work is the target role and the most-asked sk
 - **drill:** a seed that isn't repeatable. find the hidden randomness.
 - **i write:** the seeded, repeatable generator core.
 - **numbers:** time to seed 1,000 members and 200 listings.
-- **done when:** one command seeds the journey map's cast. a second command generates load-test volume from the "kasa at full size in tel aviv" scenario (§7b), with the scenario's numbers and sources written down. both are development-only and can't run against anything else.
+- **done when:** one command seeds the journey map's cast. a second command generates load-test volume from the "kasa at full size in tel aviv" scenario (§7b), with the scenario's numbers and sources written down. both are development-only and can't run against anything else. 1.2a's burst script is deleted, 1.2a's drain test is re-run on the generator, and the difference from 1.2a's numbers is recorded.
 
 #### 0.8 geo ingestion
 
@@ -415,7 +415,7 @@ moved here on 6 december 2026: llm work is the target role and the most-asked sk
 - **drill:** break the rtl mirroring in one component, then find it.
 - **i write:** the layout primitives' rtl mirroring.
 - **numbers:** bundle size. largest contentful paint at 390 on a throttled phone profile.
-- **done when:** every design component renders at 390, 768 and 1280, light and dark, hebrew and english, with the checks green and the visual review passed. §4.11's two fixes are applied: real data instead of the fixed dana and florentin, and the real device's status bar instead of 9:41.
+- **done when:** every design component renders at 390, 768 and 1280, light and dark, hebrew and english, with the checks green and the visual review passed. §4.11's two fixes are applied: real data instead of the fixed dana and florentin, and the real device's status bar instead of 9:41. 0.6's trace test is re-run through the real frontend, and the throwaway page is deleted.
 
 **m0 demo:** the walking skeleton's trace in grafana, every hop named. the seeded vitruv listing's walking times, computed with no screen, and the allergy check's eval run in ci.
 
@@ -430,6 +430,7 @@ moved here on 6 december 2026: llm work is the target role and the most-asked sk
 - **drill:** take redis down during a phone-code burst.
 - **i write:** **the token-bucket rate limiter** in redis, including the fail-open or fail-closed path.
 - **numbers:** limiter overhead p95. codes blocked in an abuse run.
+- **big circle (proposed 9 december 2026):** this phase opens the milestone's demo as a red end-to-end test, yuval and maya's lanes up to sorting link applicants (1.4's done-when), steps as stubs. it lives in its own `e2e-demo` suite, outside the commit gate and ci's required checks, and runs each phase as a report; unbuilt steps are marked pending by name, never skipped. each later phase of the milestone turns its steps green, and the phase notes name the next red step. this phase's done-when includes: the demo test exists and fails at its first unbuilt step.
 - **done when:** all three entry paths work (code, vouch, plain application), pending and decline included, and acceptance lands "you're in" once.
 
 #### 1.2b whatsapp, receiving replies and statuses
@@ -468,6 +469,7 @@ the sending half moved to 1.2a on 1 december 2026.
 - **drill:** an applicant sorted above a dealbreaker clash. find why.
 - **i write:** the matcher's first scoring function: dealbreakers, then habits.
 - **numbers:** sort latency per applicant. newcomer share per host (a bible measure).
+- **size and split (proposed 9 december 2026):** about 20-25 hours, over §0's one-week line. split before work starts: **1.4a** the thinnest slice: the host link, the public link page with no cache, the intake and the matcher's first version (the i write and the drill); it owns the done-when below and turns the m1 demo green. **1.4b** the same page under a click burst: the cache measurement and k6, done when its numbers are recorded and the cache decision is written.
 - **done when:** the m1 host-half demo: yuval and maya's lanes up to sorting link applicants, as an end-to-end test.
 
 #### 1.5 the listing wizard and media
@@ -479,6 +481,7 @@ the sending half moved to 1.2a on 1 december 2026.
 - **drill:** cut an upload at 80%.
 - **i write:** the resumable upload's chunk and resume logic.
 - **numbers:** upload throughput. time from upload to processed.
+- **size and split (proposed 9 december 2026):** about 20 hours, over §0's one-week line. split before work starts: **1.5a** the five wizard steps and the one-apartment ceiling; **1.5b** media: recording, resumable uploads (the i write and the drill), the video worker, exif stripping.
 - **done when:** all five wizard steps work, "i'll ask the landlord" holds the listing, a published address gets its distances through 0.9's worker, and a finished listing enters matching (48).
 
 #### 1.6 the room checks
@@ -505,6 +508,7 @@ the sending half moved to 1.2a on 1 december 2026.
 - **drill:** the llm returns malformed output mid-conversation.
 - **i write:** turning a "not quite" correction into a preference change.
 - **numbers:** completion per act. allergy-check accuracy on whole conversations.
+- **big circle (proposed 9 december 2026):** this phase opens the milestone's demo as a red end-to-end test, lena's lane from the invite to tapping interested on vitruv, steps as stubs. it lives in its own `e2e-demo` suite, outside the commit gate and ci's required checks, and runs each phase as a report; unbuilt steps are marked pending by name, never skipped. each later phase of the milestone turns its steps green, and the phase notes name the next red step. this phase's done-when includes: the demo test exists and fails at its first unbuilt step.
 - **done when:** lena's lane from the invite to the parking line, in english and hebrew. a finder who picks a closed neighbourhood hears it is closed, and is told the day it opens.
 
 #### 2.2 matching rag, part 1: ingestion and retrieval
@@ -527,6 +531,7 @@ the sending half moved to 1.2a on 1 december 2026.
 - **drill:** a listing description carrying a prompt injection.
 - **i write:** the faithfulness check: every reason traced to a source field.
 - **numbers:** mrr against the first version. cost per ranking. p95.
+- **size and split (proposed 9 december 2026):** about 20-25 hours, over §0's one-week line. split before work starts: **2.3a** the golden set and an mrr baseline against the first version first (red), then the re-ranker, reason codes and the faithfulness check (the i write) until it beats the baseline; it owns "beats the first version on the golden set". **2.3b** the llm judge, the fairness eval in ci and cost per query; it owns "the fairness eval holds in ci".
 - **done when:** the rag beats the first version on the golden set, and the fairness eval holds in ci.
 
 #### 2.4 the reveal and the first session
@@ -573,6 +578,7 @@ the sending half moved to 1.2a on 1 december 2026.
 - **drill:** kill a websocket node mid-conversation.
 - **i write:** the household fan-out over redis pub/sub.
 - **numbers:** message delivery p95. concurrent connections under k6.
+- **big circle (proposed 9 december 2026):** this phase opens the milestone's demo as a red end-to-end test, all three lanes, a to z, steps as stubs. it lives in its own `e2e-demo` suite, outside the commit gate and ci's required checks, and runs each phase as a report; unbuilt steps are marked pending by name, never skipped. each later phase of the milestone turns its steps green, and the phase notes name the next red step. this phase's done-when includes: the demo test exists and fails at its first unbuilt step.
 - **done when:** chat opens at mutual match for everyone in the household, and a typed phone number sends like any other text.
 
 #### 3.2 booking viewings
