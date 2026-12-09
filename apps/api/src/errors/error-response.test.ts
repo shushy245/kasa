@@ -4,99 +4,100 @@ import { makeAppDriver } from '../app.driver.js';
 
 describe('the { error } shape and the validation pipe, through the real http stack', () => {
     const driver = makeAppDriver();
+    const { assert, get, given, post } = driver;
 
     afterEach(async () => {
         await driver.stop();
     });
 
     it('hands the handler a parsed body when the request is valid', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.post.json({ path: '/test/things', body: { name: 'balcony flat', extra: 'dropped' } });
+        await post.json({ path: '/test/things', body: { name: 'balcony flat', extra: 'dropped' } });
 
-        driver.assert.status(201);
-        driver.assert.handlerReceived([{ name: 'balcony flat' }]);
+        assert.status(201);
+        assert.handlerReceived([{ name: 'balcony flat' }]);
     });
 
     it('answers 400 { error } to an empty body, and the handler never runs', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.post.nothing('/test/things');
+        await post.nothing('/test/things');
 
-        driver.assert.status(400);
-        driver.assert.errorBody(/^body: /);
-        driver.assert.handlerReceived([]);
+        assert.status(400);
+        assert.errorBody(/^body: /);
+        assert.handlerReceived([]);
     });
 
     it("answers 400 { error } to malformed json, never the parser's own message", async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.post.rawJson({ path: '/test/things', text: '{"name": ' });
+        await post.rawJson({ path: '/test/things', text: '{"name": ' });
 
-        driver.assert.status(400);
-        driver.assert.errorBody('malformed request');
-        driver.assert.handlerReceived([]);
+        assert.status(400);
+        assert.errorBody('malformed request');
+        assert.handlerReceived([]);
     });
 
     it('accepts a body exactly at the size limit', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.post.thingAtSizeLimit();
+        await post.thingAtSizeLimit();
 
-        driver.assert.status(201);
+        assert.status(201);
     });
 
     it('answers 413 { error } to a body one byte over the size limit', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.post.thingOneByteOverSizeLimit();
+        await post.thingOneByteOverSizeLimit();
 
-        driver.assert.status(413);
-        driver.assert.errorBody('request body too large');
+        assert.status(413);
+        assert.errorBody('request body too large');
     });
 
     it('answers 404 { error } to an unknown route, not an html page', async () => {
-        driver.given.databaseUp();
-        await driver.given.appStarted();
+        given.databaseUp();
+        await given.appStarted();
 
-        await driver.get.path('/no-such-route');
+        await get.path('/no-such-route');
 
-        driver.assert.status(404);
-        driver.assert.errorBody('not found');
+        assert.status(404);
+        assert.errorBody('not found');
     });
 
     it('answers 503 { error } when postgres is down', async () => {
-        driver.given.databaseDown();
-        await driver.given.appStarted();
+        given.databaseDown();
+        await given.appStarted();
 
-        await driver.get.path('/health');
+        await get.path('/health');
 
-        driver.assert.status(503);
-        driver.assert.errorBody('postgres unreachable');
+        assert.status(503);
+        assert.errorBody('postgres unreachable');
     });
 
     it('answers 500 with a safe message when a handler throws, never the real one', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.get.path('/test/fail');
+        await get.path('/test/fail');
 
-        driver.assert.status(500);
-        driver.assert.errorBody('internal server error');
-        driver.assert.bodyDoesNotContain('secret internal detail');
+        assert.status(500);
+        assert.errorBody('internal server error');
+        assert.bodyDoesNotContain('secret internal detail');
     });
 
     it('logs a thrown error with its stack, under the request’s correlation id', async () => {
-        driver.given.testRoutes();
-        await driver.given.appStarted();
+        given.testRoutes();
+        await given.appStarted();
 
-        await driver.get.path('/test/fail');
+        await get.path('/test/fail');
 
-        driver.assert.failureLoggedWithStack();
+        assert.failureLoggedWithStack();
     });
 });

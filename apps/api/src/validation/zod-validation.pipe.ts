@@ -12,11 +12,13 @@ export class ZodValidationPipe implements PipeTransform {
     transform(value: unknown, _metadata: unknown): unknown {
         const parsed = this.schema.safeParse(value);
 
-        if (!parsed.success)
+        if (!parsed.success) {
+            const { issues } = parsed.error;
             throw new PublicError({
                 status: HttpStatus.BAD_REQUEST,
-                message: parsed.error.issues.map((issue) => `${describePath(issue.path)}: ${issue.message}`).join(`; `),
+                message: issues.map((issue) => `${describePath(issue.path)}: ${issue.message}`).join(`; `),
             });
+        }
 
         return parsed.data;
     }

@@ -160,8 +160,9 @@ export const makeAppDriver = (): AppDriver => {
                 state.extraModules = [...state.extraModules, TestRoutesModule.register({ recorder })];
             },
             appStarted: async () => {
-                state.app = await compile();
-                await state.app.init();
+                const app = await compile();
+                state.app = app;
+                await app.init();
             },
         },
         when: {
@@ -252,7 +253,8 @@ export const makeAppDriver = (): AppDriver => {
             },
         },
         stop: async () => {
-            if (state.app !== undefined) await state.app.close();
+            const { app } = state;
+            if (app !== undefined) await app.close();
             Object.assign(state, initialState());
         },
     };

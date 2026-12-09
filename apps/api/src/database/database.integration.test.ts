@@ -4,19 +4,20 @@ import { makeAppDriver } from '../app.driver.js';
 
 describe('the database pool', () => {
     const driver = makeAppDriver();
+    const { assert, get, given, when } = driver;
 
     afterEach(async () => {
         await driver.stop();
     });
 
     it('survives postgres dropping its idle connections, and reconnects', async () => {
-        driver.given.liveDatabase();
-        await driver.given.appStarted();
-        await driver.get.path('/health');
+        given.liveDatabase();
+        await given.appStarted();
+        await get.path('/health');
 
-        await driver.when.databaseDroppedConnections();
-        await driver.get.path('/health');
+        await when.databaseDroppedConnections();
+        await get.path('/health');
 
-        driver.assert.status(200);
+        assert.status(200);
     });
 });

@@ -20,7 +20,7 @@ export const featureFlags = pgTable(
             .notNull()
             .default(sql`clock_timestamp()`),
     },
-    (table) => [index('feature_flags_id_updated_at').on(table.id, table.updatedAt.desc().nullsFirst())],
+    ({ id, updatedAt }) => [index('feature_flags_id_updated_at').on(id, updatedAt.desc().nullsFirst())],
 );
 
 export const rFeatureFlags = pgTable('r_feature_flags', {

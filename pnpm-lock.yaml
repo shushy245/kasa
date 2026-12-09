@@ -18,8 +18,8 @@ importers:
         specifier: ^9.39.5
         version: 9.39.5
       eslint-config-shalev:
-        specifier: ^2.0.0
-        version: 2.0.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)
+        specifier: ^3.1.0
+        version: 3.1.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3)
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -2184,8 +2184,8 @@ packages:
     peerDependencies:
       eslint: '>=7.0.0'
 
-  eslint-config-shalev@2.0.0:
-    resolution: {integrity: sha512-Whxtr2PiWS7YsLUtyVlbrOvQlT0U/ZHa++BIiHHdfR1p6WZZaaJUTEIdcmVBB3kUqmXesEMdRm31LQ2sJgUB8w==}
+  eslint-config-shalev@3.1.0:
+    resolution: {integrity: sha512-vWau8TScuGrEP+IN1DTLOQnl3plLb+6jH+9uDZp+OevHtwPIePo28dT+hj38Nc4QZ9mHPbQdEZi2ML/jTmi6JA==}
     peerDependencies:
       eslint: ^9.0.0
       typescript: '>=4.8.4 <6.1.0'
@@ -5661,13 +5661,13 @@ snapshots:
     dependencies:
       eslint: 9.39.5
 
-  eslint-config-shalev@2.0.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3):
+  eslint-config-shalev@3.1.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5)(typescript@6.0.3):
     dependencies:
       '@eslint/js': 9.39.5
       eslint: 9.39.5
       eslint-config-prettier: 9.1.2(eslint@9.39.5)
       eslint-import-resolver-typescript: 3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5)
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5)
       eslint-plugin-perfectionist: 5.14.0(eslint@9.39.5)(typescript@6.0.3)
       eslint-plugin-prettier: 5.5.7(eslint-config-prettier@9.1.2(eslint@9.39.5))(eslint@9.39.5)(prettier@3.10.1)
       eslint-plugin-react: 7.37.5(eslint@9.39.5)
@@ -5701,7 +5701,7 @@ snapshots:
       tinyglobby: 0.2.17
       unrs-resolver: 1.13.0
     optionalDependencies:
-      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5)
+      eslint-plugin-import: 2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5)
     transitivePeerDependencies:
       - supports-color
 
@@ -5716,7 +5716,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5):
+  eslint-plugin-import@2.32.0(@typescript-eslint/parser@8.74.0(eslint@9.39.5)(typescript@6.0.3))(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.0

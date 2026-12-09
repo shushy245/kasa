@@ -9,3 +9,5 @@ allowBuilds:
   esbuild: true
   # its postinstall only checks a version; the otel exporters don't need it.
   protobufjs: false
+minimumReleaseAgeExclude:
+  - eslint-config-shalev@3.1.0

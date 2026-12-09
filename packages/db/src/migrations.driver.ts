@@ -54,10 +54,12 @@ export const makeMigrationsDriver = (): MigrationsDriver => {
         },
         when: {
             migrated: async () => {
-                await runMigrations({ pool: current().pool, folder: migrationsFolder });
+                const { pool } = current();
+                await runMigrations({ pool, folder: migrationsFolder });
             },
             flagVersionSaved: async (key) => {
-                await current().pool.query(
+                const { pool } = current();
+                await pool.query(
                     `insert into feature_flags (id, key, name, description, default_value, deleted, updated_by)
                      values ($1, $2, 'a flag', 'a test flag', false, false, 'migrations-test')`,
                     [`flg-${key}`, key],
@@ -70,16 +72,17 @@ export const makeMigrationsDriver = (): MigrationsDriver => {
                 expect(actual).toEqual(await fromEmptySnapshot());
             },
             hasTables: async (names) => {
-                const result = await current().pool.query<{ table_name: string }>(
+                const { pool } = current();
+                const result = await pool.query<{ table_name: string }>(
                     `select table_name from information_schema.tables where table_schema = 'public'`,
                 );
                 expect(result.rows.map((row) => row.table_name)).toEqual(expect.arrayContaining(names));
             },
             readTableHolds: async (key) => {
-                const result = await current().pool.query<{ key: string }>(
-                    'select key from r_feature_flags where key = $1',
-                    [key],
-                );
+                const { pool } = current();
+                const result = await pool.query<{ key: string }>('select key from r_feature_flags where key = $1', [
+                    key,
+                ]);
                 expect(result.rows).toEqual([{ key }]);
             },
         },
