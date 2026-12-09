@@ -22,10 +22,8 @@ class TestRoutesController {
 
     @Post('things')
     @HttpCode(201)
-    create(@Body(new ZodValidationPipe(thingSchema)) thing: Thing): { received: Thing } {
+    create(@Body(new ZodValidationPipe(thingSchema)) thing: Thing): void {
         this.recorder.record(thing);
-
-        return { received: thing };
     }
 
     @Get('fail')

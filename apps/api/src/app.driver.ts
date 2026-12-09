@@ -7,16 +7,17 @@ import { Test } from '@nestjs/testing';
 import { toPoolConfig } from '@kasa/db';
 import { randomBytes } from 'node:crypto';
 import type { Response } from 'supertest';
+import type { DynamicModule } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 
 import { setUpApp } from './app.setup.js';
 import { AppModule } from './app.module.js';
-import { jsonBodyLimitBytes } from './app.setup.utils.js';
 import type { Thing } from './testkit/test-routes.module.js';
 import { DATABASE_PROBE } from './health/database-probe.port.js';
 import type { DatabaseProbe } from './health/database-probe.port.js';
 import { correlationIdHeader } from './logging/correlation-id.utils.js';
 import { makeFakeDatabaseProbe } from './testkit/fake-database-probe.js';
+import { bodyOfBytes, pinoErrorLevel, jsonBodyLimitBytes } from './app.driver.utils.js';
 import { secretFailureDetail, TestRoutesModule } from './testkit/test-routes.module.js';
 
 // nothing listens on port 1, so the real postgres probe sees a refused connection.
@@ -32,21 +33,11 @@ const logLineSchema = z.looseObject({
     err: z.looseObject({ stack: z.string() }).optional(),
 });
 
-// pino's numeric level for error.
-const pinoErrorLevel = 50;
-
-// a json body whose serialized size is exactly `bytes`: {"name":"aaa…"}.
-const bodyOfBytes = (bytes: number): string => {
-    const wrapper = '{"name":""}';
-
-    return `{"name":"${'a'.repeat(bytes - wrapper.length)}"}`;
-};
-
 type LogLine = z.infer<typeof logLineSchema>;
 
 type AppDriverState = {
     logs: LogLine[];
-    withTestRoutes: boolean;
+    extraModules: DynamicModule[];
     things: Thing[];
     poolConfig: PoolConfig;
     probe: DatabaseProbe | undefined;
@@ -92,7 +83,7 @@ export type AppDriver = {
 
 const initialState = (): AppDriverState => ({
     logs: [],
-    withTestRoutes: false,
+    extraModules: [],
     things: [],
     poolConfig: noPostgresListening,
     probe: undefined,
@@ -140,7 +131,7 @@ export const makeAppDriver = (): AppDriver => {
     const compile = async (): Promise<NestExpressApplication> => {
         const appModule = AppModule.register({ poolConfig: state.poolConfig, logDestination });
         const builder = Test.createTestingModule({
-            imports: state.withTestRoutes ? [appModule, TestRoutesModule.register({ recorder })] : [appModule],
+            imports: [appModule, ...state.extraModules],
         });
         const moduleRef = await (state.probe === undefined
             ? builder.compile()
@@ -166,7 +157,7 @@ export const makeAppDriver = (): AppDriver => {
                 state.poolConfig = { ...toPoolConfig(process.env), application_name: testApplicationName };
             },
             testRoutes: () => {
-                state.withTestRoutes = true;
+                state.extraModules = [...state.extraModules, TestRoutesModule.register({ recorder })];
             },
             appStarted: async () => {
                 state.app = await compile();
