@@ -1,11 +1,13 @@
 import type { PoolConfig } from 'pg';
 import { Module } from '@nestjs/common';
+import { APP_FILTER } from '@nestjs/core';
 import type { DestinationStream } from 'pino';
 import type { DynamicModule } from '@nestjs/common';
 
 import { HealthModule } from './health/health.module.js';
 import { LoggingModule } from './logging/logging.module.js';
 import { DatabaseModule } from './database/database.module.js';
+import { ErrorResponseFilter } from './errors/error-response.filter.js';
 
 export type AppConfig = { poolConfig: PoolConfig; logDestination: DestinationStream };
 
@@ -20,6 +22,8 @@ export class AppModule {
                 DatabaseModule.register({ poolConfig }),
                 HealthModule,
             ],
+            // every exception, from any module, leaves the api as `{ error }`.
+            providers: [{ provide: APP_FILTER, useClass: ErrorResponseFilter }],
         };
     }
 }
