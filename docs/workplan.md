@@ -56,9 +56,10 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | 0.1 | repo, tooling, ci, the decision-log hook | m0 | done | 3 december 2026 |
 | 0.2 | docker compose, observability, feature flags | m0 | done | 0004, 0005 |
 | 0.3 | backend framework, orm, ids | m0 | not started | - |
+| 0.3b | the walking skeleton | m0 | not started | - |
 | 0.4 | the domain model and data boundaries | m0 | not started | - |
 | 0.5 | events, the outbox and privacy by design | m0 | not started | - |
-| 0.6 | the broker and the walking skeleton | m0 | not started | - |
+| 0.6 | the broker and the python worker, on the skeleton | m0 | not started | - |
 | 1.2a | whatsapp, sending reliably (runs here, after 0.6) | m1 | not started | - |
 | 0.10 | the llm foundation and the allergy check (runs here, after 1.2a) | m0 | not started | - |
 | 0.7 | the synthetic cast | m0 | not started | - |
@@ -111,7 +112,7 @@ the board's order is the order phases run in. statuses are `not started`, `in pr
 
 checked against standard industry planning practice, as a product lead and a tech lead would.
 
-1. **a walking skeleton first.** phase 0.6 sends one thin request through every layer (http, postgres, the outbox, the broker, a python worker, whatsapp, the ui) before any feature exists. every later phase adds depth to a path that already works, so integration never comes as a surprise at the end.
+1. **a walking skeleton first.** phase 0.3b sends one thin request through every layer before any feature exists, with named stand-ins for the outbox, the broker and the python worker. every later phase swaps a stand-in for the real piece on a path that already runs; the cross-process risks are retired in 0.5 and 0.6, not at 0.3b.
 2. **vertical slices after that.** from m1 on, every phase ends with something a person can do, from the screen down to the database. no phase builds a layer nobody uses yet. the exceptions are 0.8, 0.9 and 0.10 (geo, routing, the llm check), which run with no screen on the synthetic cast. their output reaches screens in 1.5, 2.1 and 2.6. that's the price of principle 10.
 3. **risk first.** the product's biggest risk is the host side (working state §6, r2), so m1 is the host side. the biggest technical unknowns (the routing engine, llm quality, whatsapp webhooks) all land by phase 1.2b, early enough to change course.
 4. **decisions at the last responsible moment.** each crossroads sits in the phase that needs it, not earlier. deciding the embedding model in phase 0 would mean deciding blind.
@@ -309,6 +310,22 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 - **numbers:** request p95 for a hello-world route through the full middleware stack.
 - **done when:** an api boots with validation middleware, the error shape, logging context and a health route, all tested.
 
+#### 0.3b the walking skeleton
+
+added 9 december 2026 (claude's call, no adr, in 0.3's phase-end review): gall's law, a complex system that works grows from a simple one that worked. before 0.4-0.6 build their layers, one request crosses everything that exists, and each later phase swaps a stand-in for the real piece.
+
+- **covers:** goals §5.3, the first thin path through every layer.
+- **exercises:** one request from a throwaway html page through the api and postgres to a fake whatsapp sender and back, traced end to end. what it proves is honest but limited: http, postgres and tracing are real and already proven by 0.2 and 0.3; the risky hops (the outbox, the broker, the python worker) are stand-ins, so cross-process surprises still arrive in 0.5 and 0.6. what it buys is a running path that every later phase changes instead of assembling at the end.
+- **seams, not shortcuts:** each stand-in sits behind a named port wired at the composition root (a publisher, a whatsapp sender with `send(text)` only), with a fake as its 0.3b implementation, so 0.5 and 0.6 add adapters and change only the wiring. the whatsapp fake is the seed 1.2a extends, never a second one. the one row is a throwaway `ping` table that 0.4 deletes.
+- **costs accepted:** about a day of stand-in code; the hardest call is how thin is thin, settled above.
+- **crossroads:** none.
+- **interview:** how do you sequence a greenfield build, and when does it first run end to end?
+- **drill:** break one hop and find it from the trace alone.
+- **i write:** none: a light phase (§7b), unless shalev adds one.
+- **numbers:** end-to-end latency with stand-ins, labelled a baseline that is not comparable to 0.6; it exists to show what each real hop adds.
+- **done when:** one request goes from the page to the fake whatsapp sender and back as one trace in grafana, each stand-in emits its own named span and names the phase that replaces it.
+- **size:** 4-6 hours.
+
 #### 0.4 the domain model and data boundaries
 
 - **covers:** bible §20 ([mvp] objects only), the boundaries in §6.
@@ -318,7 +335,7 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 - **drill:** an rls policy that leaks a sealed review. find the leak.
 - **i write:** the rls policies and their test for one boundary: sealed reviews.
 - **numbers:** query plans for the household-scoped reads. the cost of rls on those queries.
-- **done when:** the schema is migrated, and an rls test proves every boundary in §6.
+- **done when:** the schema is migrated, 0.3b's throwaway `ping` table is gone, and an rls test proves every boundary in §6.
 
 #### 0.5 events, the outbox and privacy by design
 
@@ -331,9 +348,9 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 - **numbers:** outbox lag p95. write overhead per event.
 - **done when:** writing an entity records its event in the same transaction, with no extra code in the handler. a deleted member's personal data in old events can no longer be read.
 
-#### 0.6 the broker and the walking skeleton
+#### 0.6 the broker and the python worker, on the skeleton
 
-- **covers:** goals §5.3. the first thin path through every layer.
+- **covers:** goals §5.3. the skeleton's stand-in hops (0.3b) become the real broker and python worker.
 - **exercises:** the broker, competing consumers or consumer groups, retries, the dead-letter queue, idempotent consumers, a python worker, end-to-end tracing.
 - **crossroads:** **the broker: kafka or rabbitmq**, chosen from kasa's requirements (ordering per viewing, delayed sends, replays when the routing engine changes, mvp volume). the python service's shape (fastapi, the worker runtime).
 - **interview:** message bus semantics: delivery guarantees, ordering, replays.
@@ -341,7 +358,7 @@ added 1 december 2026. the standard is `docs/study_guide.md`: its decision templ
 - **i write:** **the idempotent consumer with retries and the dead-letter queue,** including the consumer that stores dead events, and **the written retry rulebook:** which errors are retried and which never are, exponential backoff with jitter, the attempt cap.
 - **retry decision points (added 1 december 2026):** retry delays done by the broker or by the app. how many attempts before the dead-letter queue. retries at one layer only, and which one. requirement: a failed message is retried sensibly and never retried forever.
 - **numbers:** end-to-end latency. throughput on a k6 smoke run. redelivery counts.
-- **done when:** one request goes from a throwaway html page (0.11's frontend replaces it) through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table. a permanent error is never retried, and a transient one is retried with backoff and jitter up to the cap.
+- **done when:** the skeleton's request (0.3b) goes from its throwaway html page (0.11's frontend replaces it) through the api, postgres and the outbox to the broker, a python worker and the fake whatsapp adapter, and back to the page, as one trace. a poison message lands in the dead-letter table. a permanent error is never retried, and a transient one is retried with backoff and jitter up to the cap.
 
 #### 1.2a whatsapp, sending reliably (runs right after 0.6)
 
@@ -415,7 +432,7 @@ moved here on 6 december 2026: llm work is the target role and the most-asked sk
 - **drill:** break the rtl mirroring in one component, then find it.
 - **i write:** the layout primitives' rtl mirroring.
 - **numbers:** bundle size. largest contentful paint at 390 on a throttled phone profile.
-- **done when:** every design component renders at 390, 768 and 1280, light and dark, hebrew and english, with the checks green and the visual review passed. §4.11's two fixes are applied: real data instead of the fixed dana and florentin, and the real device's status bar instead of 9:41. 0.6's trace test is re-run through the real frontend, and the throwaway page is deleted.
+- **done when:** every design component renders at 390, 768 and 1280, light and dark, hebrew and english, with the checks green and the visual review passed. §4.11's two fixes are applied: real data instead of the fixed dana and florentin, and the real device's status bar instead of 9:41. 0.3b's trace test is re-run through the real frontend, and the throwaway page is deleted.
 
 **m0 demo:** the walking skeleton's trace in grafana, every hop named. the seeded vitruv listing's walking times, computed with no screen, and the allergy check's eval run in ci.
 
