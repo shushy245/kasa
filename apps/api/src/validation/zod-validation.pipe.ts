@@ -1,5 +1,7 @@
 import { z } from 'zod';
-import { PipeTransform, BadRequestException } from '@nestjs/common';
+import { HttpStatus, PipeTransform } from '@nestjs/common';
+
+import { PublicError } from '../errors/public-error.js';
 
 // an empty path means the problem is the whole value, e.g. a request with no body at all.
 const describePath = (path: PropertyKey[]): string => (path.length === 0 ? 'body' : path.join('.'));
@@ -11,9 +13,10 @@ export class ZodValidationPipe implements PipeTransform {
         const parsed = this.schema.safeParse(value);
 
         if (!parsed.success)
-            throw new BadRequestException(
-                parsed.error.issues.map((issue) => `${describePath(issue.path)}: ${issue.message}`).join(`; `),
-            );
+            throw new PublicError({
+                status: HttpStatus.BAD_REQUEST,
+                message: parsed.error.issues.map((issue) => `${describePath(issue.path)}: ${issue.message}`).join(`; `),
+            });
 
         return parsed.data;
     }

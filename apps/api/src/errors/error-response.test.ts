@@ -30,14 +30,14 @@ describe('the { error } shape and the validation pipe, through the real http sta
         driver.assert.handlerReceived([]);
     });
 
-    it('answers 400 { error } to malformed json', async () => {
+    it("answers 400 { error } to malformed json, never the parser's own message", async () => {
         driver.given.testRoutes();
         await driver.given.appStarted();
 
         await driver.post.rawJson({ path: '/test/things', text: '{"name": ' });
 
         driver.assert.status(400);
-        driver.assert.errorBody(/.+/);
+        driver.assert.errorBody('malformed request');
         driver.assert.handlerReceived([]);
     });
 
@@ -57,7 +57,7 @@ describe('the { error } shape and the validation pipe, through the real http sta
         await driver.post.thingOneByteOverSizeLimit();
 
         driver.assert.status(413);
-        driver.assert.errorBody(/.+/);
+        driver.assert.errorBody('request body too large');
     });
 
     it('answers 404 { error } to an unknown route, not an html page', async () => {
@@ -67,7 +67,7 @@ describe('the { error } shape and the validation pipe, through the real http sta
         await driver.get.path('/no-such-route');
 
         driver.assert.status(404);
-        driver.assert.errorBody('Cannot GET /no-such-route');
+        driver.assert.errorBody('not found');
     });
 
     it('answers 503 { error } when postgres is down', async () => {

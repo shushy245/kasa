@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { describe, expect, it } from 'vitest';
-import { BadRequestException } from '@nestjs/common';
 import type { ArgumentMetadata } from '@nestjs/common';
 
+import { PublicError } from '../errors/public-error.js';
 import { ZodValidationPipe } from './zod-validation.pipe.js';
 
 const bodyMetadata: ArgumentMetadata = { type: 'body' };
@@ -24,7 +24,7 @@ describe('ZodValidationPipe', () => {
     it('refuses a value that does not fit with a 400', () => {
         const pipe = new ZodValidationPipe(signupSchema);
 
-        expect(() => pipe.transform({ name: 'noa', age: 'old' }, bodyMetadata)).toThrow(BadRequestException);
+        expect(() => pipe.transform({ name: 'noa', age: 'old' }, bodyMetadata)).toThrow(PublicError);
     });
 
     it('names the bad field and what is wrong with it', () => {
@@ -42,7 +42,7 @@ describe('ZodValidationPipe', () => {
     it('refuses a missing body with a 400', () => {
         const pipe = new ZodValidationPipe(signupSchema);
 
-        expect(() => pipe.transform(undefined, bodyMetadata)).toThrow(BadRequestException);
+        expect(() => pipe.transform(undefined, bodyMetadata)).toThrow(PublicError);
     });
 
     it('names the whole body when it is missing', () => {
