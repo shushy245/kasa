@@ -26,5 +26,6 @@
         "inferProjects": true
       }
     }
-  ]
+  ],
+  "analytics": false
 }
