@@ -18,6 +18,14 @@ describe('the migration history', () => {
         await assert.hasTables(['feature_flags', 'r_feature_flags']);
     });
 
+    it('builds the walking skeleton’s ping table on an empty database', async () => {
+        await given.emptyDatabase();
+
+        await when.migrated();
+
+        await assert.hasTables(['ping']);
+    });
+
     it('keeps the read table in step with every saved flag version', async () => {
         await given.emptyDatabase();
         await when.migrated();
