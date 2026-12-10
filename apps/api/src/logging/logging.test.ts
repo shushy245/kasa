@@ -53,13 +53,14 @@ describe('request logging', () => {
         });
     });
 
-    it("logs each request's method and url, and never its headers", async () => {
+    it("logs each request's method, url and status, and never its headers", async () => {
         given.databaseUp();
         await given.appStarted();
 
         await get.pathWithHeader({ path: '/health', name: 'authorization', value: 'Bearer secret-token-123' });
 
         assert.logged({ req: { method: 'GET', url: '/health' } });
+        assert.logged({ res: { statusCode: 200 } });
         assert.logNeverContains('secret-token-123');
     });
 
