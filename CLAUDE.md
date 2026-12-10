@@ -29,7 +29,7 @@ after any context summary, re-read this section and the current phase card befor
 
 ## what's next
 
-phase 0.3 in `docs/workplan.md`. 0.2 closed 8 december 2026; its notes are `docs/phases/0.2-docker-compose-observability-flags.md`.
+phase 0.3b (the walking skeleton) in `docs/workplan.md`, when i say go. 0.3 closed 10 december 2026; its notes are `docs/phases/0.3-backend-framework-orm-ids.md`.
 
 ## precedence (goals §0)
 

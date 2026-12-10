@@ -2,6 +2,13 @@
 
 newest first. one entry per closed phase.
 
+## 0.3 backend framework, orm, ids (10 december 2026)
+
+- **pain:** kasa had a database but no api: nothing to answer a request, check its input, shape its errors, or say which request a log line came from.
+- **fix:** a nestjs api on express with one health route, a zod validation pipe and `{ error }` filter shalev wrote, correlation ids in every log line, drizzle migrations that own every table, and kasa's own sortable ids *(instead of plain express, adr 0006; and instead of prisma, adr 0007)*.
+- **trade-off:** nest brings a framework's structure and decorators to a small api; drizzle is typescript only, so python shares the database and sql migrations, not the orm.
+- **result:** 2 ms p95 on `/health` at one connection and 12 ms at ten (measured); 76 unit and 9 integration tests across the api, db and ids packages (vitest); the review found four real bugs (shutdown dropping the last telemetry, a missing query timeout, two id formats, a test file in the build) and all four were fixed before the phase closed.
+
 ## 0.2 docker compose, observability, feature flags (8 december 2026)
 
 - **pain:** kasa had nothing to run against locally, no way to see what a request did, and no way to change behaviour without a deploy.
