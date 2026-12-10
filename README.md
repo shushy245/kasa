@@ -6,4 +6,4 @@ a roommate matching platform for tel aviv, built as a technical exercise: ai wri
 - **the plan, phase by phase:** [docs/workplan.md](docs/workplan.md)
 - **why the project exists:** [docs/goals.md](docs/goals.md)
 
-run it locally: `docker compose up -d --wait`, then `pnpm exec nx run db:migrate` (needs a `.env` from `.env.example`). the schema is drizzle's migration history in `packages/db/migrations` (adr 0007).
+run it locally: `docker compose up -d --wait`, then `pnpm exec nx run db:migrate` (needs a `.env` from `.env.example`). a postgres volume made before phase 0.3 already holds the flags tables from the old init scripts, so `db:migrate` fails on it: run `docker compose down -v` once to start it fresh. the schema is drizzle's migration history in `packages/db/migrations` (adr 0007).
