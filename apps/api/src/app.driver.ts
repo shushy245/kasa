@@ -82,6 +82,8 @@ export type AppDriver = {
         logged: (expected: Record<string, unknown>) => void;
         logNeverContains: (text: string) => void;
         noHeader: (name: string) => void;
+        contentType: (expected: RegExp) => void;
+        bodyContains: (text: string) => void;
     };
     stop: () => Promise<void>;
 };
@@ -271,6 +273,12 @@ export const makeAppDriver = (): AppDriver => {
             },
             noHeader: (name) => {
                 expect(requireResponse().headers).not.toHaveProperty(name);
+            },
+            contentType: (expected) => {
+                expect(requireResponse().headers['content-type']).toMatch(expected);
+            },
+            bodyContains: (text) => {
+                expect(requireResponse().text).toContain(text);
             },
         },
         stop: async () => {

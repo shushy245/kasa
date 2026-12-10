@@ -7,6 +7,7 @@ import type { DynamicModule } from '@nestjs/common';
 import { PingsModule } from './pings/pings.module.js';
 import { HealthModule } from './health/health.module.js';
 import { LoggingModule } from './logging/logging.module.js';
+import { SkeletonModule } from './skeleton/skeleton.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { ErrorResponseFilter } from './errors/error-response.filter.js';
 import type { WhatsappSender } from './whatsapp/whatsapp-sender.port.js';
@@ -24,6 +25,7 @@ export class AppModule {
                 DatabaseModule.register({ poolConfig }),
                 HealthModule,
                 PingsModule.register({ whatsappSender }),
+                SkeletonModule,
             ],
             // every exception, from any module, leaves the api as `{ error }`.
             providers: [{ provide: APP_FILTER, useClass: ErrorResponseFilter }],
