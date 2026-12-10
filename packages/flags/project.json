@@ -13,7 +13,8 @@
     },
     "test": {
       "executor": "nx:run-commands",
-      "options": { "command": "uv run pytest tests/ -m 'not integration'", "cwd": "packages/flags" }
+      "options": { "command": "uv run pytest tests/ -m 'not integration'", "cwd": "packages/flags" },
+      "inputs": ["default", "{workspaceRoot}/packages/ids/format-vectors.json"]
     },
     "integration": {
       "executor": "nx:run-commands",

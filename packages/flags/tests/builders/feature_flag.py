@@ -33,7 +33,7 @@ class _DraftBuilder:
 def a_flag_draft() -> _DraftBuilder:
     return _DraftBuilder(
         draft=FeatureFlagDraft(
-            key=generate_unique_id("TEST").upper(),
+            key=generate_unique_id("test").upper(),
             name="a test flag",
             description="",
             default_value=False,

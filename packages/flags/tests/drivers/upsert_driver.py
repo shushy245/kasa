@@ -64,7 +64,7 @@ class _Then:
         self._state = state
 
     def the_id_has_the_flag_prefix(self) -> None:
-        assert self._latest().id.startswith(f"{ID_PREFIX}_")
+        assert self._latest().id.startswith(f"{ID_PREFIX}-")
 
     def every_version_shares_one_id(self) -> None:
         assert len({version.id for version in self._state.versions}) == 1

@@ -1,0 +1,11 @@
+{
+  "about": "the one written form of a kasa id, read by the typescript (packages/ids) and python (packages/flags) tests so the two generators can't drift. each id is built with every random digit at zero.",
+  "ids": [
+    { "prefix": "mem", "ms": 0, "id": "mem-00000000000000000000" },
+    { "prefix": "mem", "ms": 61, "id": "mem-0000000z000000000000" },
+    { "prefix": "ff", "ms": 62, "id": "ff-00000010000000000000" },
+    { "prefix": "hh", "ms": 1765000000000, "id": "hh-0V4Zk7zU000000000000" },
+    { "prefix": "abcdefgh", "ms": 218340105584895, "id": "abcdefgh-zzzzzzzz000000000000" }
+  ],
+  "invalidPrefixes": ["", "m", "Mem", "TEST", "mem-1", "mem_x", "toolongprefix"]
+}

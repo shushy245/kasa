@@ -1,7 +1,19 @@
+import { z } from 'zod';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { makeIdGenerator } from './id-generator.utils.js';
 import { fixedRandomBytes, makeFakeClock } from './testkit/fake-clock.js';
+
+// the one written form of a kasa id, shared with python's copy (packages/flags) so the two can't drift.
+const formatVectorsSchema = z.object({
+    ids: z.array(z.object({ prefix: z.string(), ms: z.number(), id: z.string() })),
+    invalidPrefixes: z.array(z.string()),
+});
+const formatVectors = formatVectorsSchema.parse(
+    JSON.parse(readFileSync(new URL('../format-vectors.json', import.meta.url), 'utf8')),
+);
+const zeroRandomBytes = (size: number): Uint8Array => new Uint8Array(size);
 
 describe('makeIdGenerator', () => {
     it('starts every id with its prefix and a dash', () => {
@@ -47,7 +59,13 @@ describe('makeIdGenerator', () => {
         expect(before < after).toBe(true);
     });
 
-    it.each(['', 'm', 'Mem', 'mem-1', 'mem_x', 'toolongprefix'])('refuses the prefix %j', (prefix) => {
+    it.each(formatVectors.ids)('writes $id the same way as python', ({ prefix, ms, id }) => {
+        const generateUniqueId = makeIdGenerator({ now: makeFakeClock(ms).now, randomBytes: zeroRandomBytes });
+
+        expect(generateUniqueId(prefix)).toBe(id);
+    });
+
+    it.each(formatVectors.invalidPrefixes)('refuses the prefix %j', (prefix) => {
         const generateUniqueId = makeIdGenerator({
             now: makeFakeClock(1_765_000_000_000).now,
             randomBytes: fixedRandomBytes,

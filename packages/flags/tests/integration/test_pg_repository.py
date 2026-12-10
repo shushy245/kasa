@@ -34,9 +34,9 @@ class TestPgRepository(RepositoryContract):
         # the clock stepping back between two saves: the read table holds a version newer than the one being written.
         repository = PgFeatureFlagRepository(connect=lambda: nullcontext(connection))
         draft = a_flag_draft().build()
-        saved = repository.save(flag_id="ff_clock", draft=draft, expected_updated_at=None)
+        saved = repository.save(flag_id="ff-clock", draft=draft, expected_updated_at=None)
         future = saved.updated_at + timedelta(hours=1)
         connection.execute("update r_feature_flags set updated_at = %s where id = %s", (future, saved.id))
 
-        with pytest.raises(OptimisticLockError, match="ff_clock"):
+        with pytest.raises(OptimisticLockError, match="ff-clock"):
             repository.save(flag_id=saved.id, draft=replace(draft, default_value=True), expected_updated_at=future)
