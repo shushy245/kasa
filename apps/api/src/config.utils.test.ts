@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toApiPoolConfig, toApiPort } from './config.utils.js';
+import { toApiPoolConfig, toApiPort, toWhatsappSenderKind, WhatsappSenderKind } from './config.utils.js';
 
 describe('toApiPort', () => {
     it('listens on 3030 when API_PORT is not set', () => {
@@ -27,5 +27,29 @@ describe('toApiPoolConfig', () => {
 
     it('names itself to postgres as the api', () => {
         expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ application_name: 'kasa-api' });
+    });
+});
+
+describe('toWhatsappSenderKind', () => {
+    it('uses the fake sender when nothing is set', () => {
+        expect(toWhatsappSenderKind({})).toBe(WhatsappSenderKind.Fake);
+    });
+
+    it('uses the fake sender when asked to, locally', () => {
+        expect(toWhatsappSenderKind({ KASA_ENV: 'local', WHATSAPP_SENDER: 'fake' })).toBe(WhatsappSenderKind.Fake);
+    });
+
+    it('refuses to boot with the fake sender in production', () => {
+        expect(() => toWhatsappSenderKind({ KASA_ENV: 'production' })).toThrow(
+            /toWhatsappSenderKind: the fake whatsapp sender can't run in production/,
+        );
+    });
+
+    it('refuses a sender it doesn’t know', () => {
+        expect(() => toWhatsappSenderKind({ WHATSAPP_SENDER: 'twilio' })).toThrow(/toWhatsappSenderKind: invalid/);
+    });
+
+    it('refuses an environment it doesn’t know', () => {
+        expect(() => toWhatsappSenderKind({ KASA_ENV: 'staging' })).toThrow(/toWhatsappSenderKind: invalid/);
     });
 });

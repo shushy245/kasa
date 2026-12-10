@@ -77,7 +77,11 @@ export const makePingsDriver = (): PingsDriver => {
             appStarted: async () => {
                 const moduleRef = await Test.createTestingModule({
                     imports: [
-                        AppModule.register({ poolConfig: toPoolConfig(process.env), logDestination: discardLogs }),
+                        AppModule.register({
+                            poolConfig: toPoolConfig(process.env),
+                            logDestination: discardLogs,
+                            whatsappSender: state.sender,
+                        }),
                     ],
                 }).compile();
                 const app = moduleRef.createNestApplication<NestExpressApplication>({ bufferLogs: true });

@@ -17,6 +17,7 @@ import { DATABASE_PROBE } from './health/database-probe.port.js';
 import type { DatabaseProbe } from './health/database-probe.port.js';
 import { correlationIdHeader } from './logging/correlation-id.utils.js';
 import { makeFakeDatabaseProbe } from './testkit/fake-database-probe.js';
+import { makeFakeWhatsappSender } from './whatsapp/fake-whatsapp-sender.js';
 import { bodyOfBytes, pinoErrorLevel, jsonBodyLimitBytes } from './app.driver.utils.js';
 import { secretFailureDetail, TestRoutesModule } from './testkit/test-routes.module.js';
 
@@ -133,7 +134,11 @@ export const makeAppDriver = (): AppDriver => {
     };
 
     const compile = async (): Promise<NestExpressApplication> => {
-        const appModule = AppModule.register({ poolConfig: state.poolConfig, logDestination });
+        const appModule = AppModule.register({
+            poolConfig: state.poolConfig,
+            logDestination,
+            whatsappSender: makeFakeWhatsappSender(),
+        });
         const builder = Test.createTestingModule({
             imports: [appModule, ...state.extraModules],
         });

@@ -1,10 +1,9 @@
 import { SpanKind } from '@opentelemetry/api';
 import type { ReadableSpan } from '@opentelemetry/sdk-trace';
 
-// pure helpers behind the pings driver: reading one request's trace out of the recorded spans.
+import { replacedByAttribute } from '../tracing/stand-in.utils.js';
 
-// the attribute each stand-in's span carries, naming the phase that replaces it.
-export const replacedByAttribute = 'kasa.stand_in.replaced_by';
+// pure helpers behind the pings driver: reading one request's trace out of the recorded spans.
 
 export type SpanSummary = { name: string; replacedBy: unknown };
 

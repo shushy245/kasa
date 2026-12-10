@@ -27,3 +27,41 @@ export const toApiPoolConfig = (environ: Record<string, string | undefined>): Po
     query_timeout: apiQueryTimeoutMillis,
     keepAlive: true,
 });
+
+export enum WhatsappSenderKind {
+    Fake = 'fake',
+}
+
+enum KasaEnv {
+    Local = 'local',
+    Production = 'production',
+}
+
+// only the fake exists until 1.2a. it keeps texts in memory, so a production boot with it would drop every message.
+const senderEnvSchema = z.object({
+    KASA_ENV: z.enum(KasaEnv).default(KasaEnv.Local),
+    WHATSAPP_SENDER: z.enum(WhatsappSenderKind).default(WhatsappSenderKind.Fake),
+});
+
+type SenderEnv = z.infer<typeof senderEnvSchema>;
+
+// the fake is the only kind, so production refuses every sender; 1.2a narrows this to the fake alone.
+const isProduction = ({ KASA_ENV }: SenderEnv): boolean => KASA_ENV === KasaEnv.Production;
+
+const describeIssues = (issues: z.core.$ZodIssue[]): string =>
+    issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`).join('; ');
+
+export const toWhatsappSenderKind = (environ: Record<string, string | undefined>): WhatsappSenderKind => {
+    const parsed = senderEnvSchema.safeParse(environ);
+    if (!parsed.success) {
+        const { issues } = parsed.error;
+        throw new Error(`toWhatsappSenderKind: invalid KASA_ENV or WHATSAPP_SENDER — ${describeIssues(issues)}`);
+    }
+    const { data } = parsed;
+    if (isProduction(data))
+        throw new Error(
+            `toWhatsappSenderKind: the fake whatsapp sender can't run in production — KASA_ENV=${data.KASA_ENV}, WHATSAPP_SENDER=${data.WHATSAPP_SENDER}`,
+        );
+
+    return data.WHATSAPP_SENDER;
+};
