@@ -73,3 +73,5 @@ _filled at the phase end, from the numbers and the drill._
 ## explain-back
 
 _the phase-end quiz asks about this decision (workplan §7). my answers go here._
+
+- **q (10 december 2026):** "an interviewer says 'nestjs is overkill, express is 5 lines'. what does nest give kasa that you'd otherwise have to build and keep consistent yourself?" **a:** "i dont know honestly". **gap.** what kasa uses today: dependency injection (the composition root wires the real postgres probe in `main.ts` and a fake in tests, with no hand-written wiring), modules that fence each feature, and one standard place per job: pipes validate, filters shape every error into `{ error }`, guards will check auth. with plain express each of these is a convention kasa would write and police itself. the "scalable" in nest's pitch is about a growing team and codebase, not traffic: at 2 ms p95 the framework isn't the bottleneck either way.

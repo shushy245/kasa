@@ -75,3 +75,5 @@ _filled at the phase end, from the numbers and the drill._
 ## explain-back
 
 _the phase-end quiz asks about this decision (workplan §7). my answers go here._
+
+- **q (10 december 2026):** "kasa picked drizzle over prisma. later a python service needs to read the same `members` table. what does drizzle give that python service, and what doesn't it give?" **a:** "i don't know, it might be more language agnostic or more compatible with python". **gap.** drizzle is typescript only, so python gets none of drizzle itself: no schema, no types, no query builder. what python shares is the database and the plain sql migration files drizzle-kit writes into one history. python reads the same tables with its own library and never migrates. prisma would have given the same sharing (its migrations are sql too). the honest win over prisma is elsewhere: sql-shaped queries and no generated client or engine binary.
