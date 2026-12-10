@@ -59,6 +59,7 @@ export type AppDriver = {
         path: (path: string) => Promise<void>;
         pathWithCorrelationId: (request: { path: string; correlationId: string }) => Promise<void>;
         pathConcurrently: (request: { path: string; correlationIds: string[] }) => Promise<void>;
+        pathWithHeader: (request: { path: string; name: string; value: string }) => Promise<void>;
     };
     post: {
         json: (request: { path: string; body: object }) => Promise<void>;
@@ -77,6 +78,9 @@ export type AppDriver = {
         correlationIdHeader: (expected: string | RegExp) => void;
         eachCorrelationIdLoggedOnce: (expected: { message: string; correlationIds: string[] }) => void;
         loggedWithCorrelationId: (expected: { message: string; correlationId: string }) => void;
+        logged: (expected: Record<string, unknown>) => void;
+        logNeverContains: (text: string) => void;
+        noHeader: (name: string) => void;
     };
     stop: () => Promise<void>;
 };
@@ -185,6 +189,9 @@ export const makeAppDriver = (): AppDriver => {
                     .get(path)
                     .set(correlationIdHeader, correlationId);
             },
+            pathWithHeader: async ({ path, name, value }) => {
+                state.response = await request(requireApp().getHttpServer()).get(path).set(name, value);
+            },
             pathConcurrently: async ({ path, correlationIds }) => {
                 const server = requireApp().getHttpServer();
                 await Promise.all(
@@ -250,6 +257,15 @@ export const makeAppDriver = (): AppDriver => {
             },
             loggedWithCorrelationId: ({ message, correlationId }) => {
                 expect(state.logs).toContainEqual(expect.objectContaining({ msg: message, correlationId }));
+            },
+            logged: (expected) => {
+                expect(state.logs).toContainEqual(expect.objectContaining(expected));
+            },
+            logNeverContains: (text) => {
+                expect(JSON.stringify(state.logs)).not.toContain(text);
+            },
+            noHeader: (name) => {
+                expect(requireResponse().headers).not.toHaveProperty(name);
             },
         },
         stop: async () => {

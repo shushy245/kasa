@@ -12,7 +12,7 @@ describe('toApiPort', () => {
     });
 
     it('refuses a port that is not a number', () => {
-        expect(() => toApiPort({ API_PORT: 'abc' })).toThrow(/toApiPort: invalid API_PORT/);
+        expect(() => toApiPort({ API_PORT: 'abc' })).toThrow(/toApiPort: invalid API_PORT — .*number/);
     });
 });
 

@@ -33,4 +33,8 @@ describe('toPoolConfig', () => {
     it('refuses a port that is not a number', () => {
         expect(() => toPoolConfig({ POSTGRES_PASSWORD: 'secret', POSTGRES_PORT: 'abc' })).toThrow(/POSTGRES_PORT/);
     });
+
+    it('names every problem in one line, separated by "; "', () => {
+        expect(() => toPoolConfig({ POSTGRES_PORT: 'abc' })).toThrow(/POSTGRES_PASSWORD: [^;]+; POSTGRES_PORT: /);
+    });
 });

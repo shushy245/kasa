@@ -46,9 +46,27 @@ describe('request logging', () => {
 
         await get.pathWithCorrelationId({ path: '/health', correlationId: 'web-down1' });
 
-        assert.loggedWithCorrelationId({
-            message: 'HealthController.check: postgres unreachable, answering 503',
+        assert.logged({
+            msg: 'HealthController.check: postgres unreachable, answering 503',
             correlationId: 'web-down1',
+            reason: 'fake: database down',
         });
+    });
+
+    it("logs each request's method and url, and never its headers", async () => {
+        given.databaseUp();
+        await given.appStarted();
+
+        await get.pathWithHeader({ path: '/health', name: 'authorization', value: 'Bearer secret-token-123' });
+
+        assert.logged({ req: { method: 'GET', url: '/health' } });
+        assert.logNeverContains('secret-token-123');
+    });
+
+    it("writes nest's own start-up lines to the same json log", async () => {
+        given.databaseUp();
+        await given.appStarted();
+
+        assert.logged({ context: 'NestApplication', msg: 'Nest application successfully started' });
     });
 });

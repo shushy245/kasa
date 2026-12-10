@@ -1,6 +1,7 @@
 import { afterEach, describe, it } from 'vitest';
 
 import { makeAppDriver } from '../app.driver.js';
+import { pinoWarnLevel } from '../app.driver.utils.js';
 
 describe('the { error } shape and the validation pipe, through the real http stack', () => {
     const driver = makeAppDriver();
@@ -79,6 +80,24 @@ describe('the { error } shape and the validation pipe, through the real http sta
 
         assert.status(503);
         assert.errorBody('postgres unreachable');
+    });
+
+    it('logs an answered 503 as a warning, not an error', async () => {
+        given.databaseDown();
+        await given.appStarted();
+
+        await get.path('/health');
+
+        assert.logged({ msg: 'ErrorResponseFilter.catch: answering 503', level: pinoWarnLevel, status: 503 });
+    });
+
+    it("doesn't announce the framework in an x-powered-by header", async () => {
+        given.databaseUp();
+        await given.appStarted();
+
+        await get.path('/health');
+
+        assert.noHeader('x-powered-by');
     });
 
     it('answers 500 with a safe message when a handler throws, never the real one', async () => {

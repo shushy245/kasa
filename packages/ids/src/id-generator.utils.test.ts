@@ -48,6 +48,17 @@ describe('makeIdGenerator', () => {
         expect([...ids].sort()).toEqual(ids);
     });
 
+    it('stamps an id from a later millisecond with that millisecond, not a count from the previous id', () => {
+        const clock = makeFakeClock(1_765_000_000_000);
+        const generateUniqueId = makeIdGenerator({ now: clock.now, randomBytes: zeroRandomBytes });
+        generateUniqueId('mem');
+        clock.set(1_765_000_000_001);
+
+        const later = generateUniqueId('mem');
+
+        expect(later).toBe(makeIdGenerator({ now: clock.now, randomBytes: zeroRandomBytes })('mem'));
+    });
+
     it('still sorts after the previous id when the clock moves backwards', () => {
         const clock = makeFakeClock(1_765_000_000_500);
         const generateUniqueId = makeIdGenerator({ now: clock.now, randomBytes: fixedRandomBytes });

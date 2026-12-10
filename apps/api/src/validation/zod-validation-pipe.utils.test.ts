@@ -7,6 +7,7 @@ import { ZodValidationPipe } from './zod-validation.pipe.js';
 
 const bodyMetadata: ArgumentMetadata = { type: 'body' };
 const signupSchema = z.object({ name: z.string().min(1), age: z.number().int() });
+const addressSchema = z.object({ address: z.object({ city: z.string() }) });
 
 describe('ZodValidationPipe', () => {
     it('hands back the parsed value when it fits the schema', () => {
@@ -49,5 +50,11 @@ describe('ZodValidationPipe', () => {
         const pipe = new ZodValidationPipe(signupSchema);
 
         expect(() => pipe.transform(undefined, bodyMetadata)).toThrow(/^body: .+/);
+    });
+
+    it('names a nested field by its dotted path', () => {
+        const pipe = new ZodValidationPipe(addressSchema);
+
+        expect(() => pipe.transform({ address: { city: 7 } }, bodyMetadata)).toThrow(/^address\.city: /);
     });
 });
