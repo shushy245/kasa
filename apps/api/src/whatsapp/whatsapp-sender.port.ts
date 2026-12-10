@@ -2,3 +2,6 @@
 export type WhatsappSender = { send: (text: string) => Promise<void> };
 
 export const WHATSAPP_SENDER = Symbol('WhatsappSender');
+
+// whatsapp's own limit on a text message's length, in characters.
+export const whatsappTextLimit = 4096;

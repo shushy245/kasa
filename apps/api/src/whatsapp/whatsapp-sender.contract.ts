@@ -1,9 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { whatsappTextLimit } from './whatsapp-sender.port.js';
 import type { WhatsappSender } from './whatsapp-sender.port.js';
-
-// whatsapp's own limit on a text message's length.
-export const whatsappTextLimit = 4096;
 
 // what every WhatsappSender promises; the fake runs it now, and the real adapter (1.2a) is held to the same suite.
 export const describeWhatsappSenderContract = ({
