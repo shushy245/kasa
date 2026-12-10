@@ -1,11 +1,11 @@
-import { SpanKind } from '@opentelemetry/api';
 import type { ReadableSpan } from '@opentelemetry/sdk-trace';
+import { SpanKind, SpanStatusCode } from '@opentelemetry/api';
 
 import { replacedByAttribute } from '../tracing/stand-in.utils.js';
 
 // pure helpers behind the pings driver: reading one request's trace out of the recorded spans.
 
-export type SpanSummary = { name: string; replacedBy: unknown };
+export type SpanSummary = { name: string; replacedBy: unknown; pingId: unknown; failed: boolean };
 
 const isServerSpan = (span: ReadableSpan): boolean => span.kind === SpanKind.SERVER;
 
@@ -36,17 +36,34 @@ const isDescendantOf = ({
     return isDescendantOf({ span: parent, ancestor, spans });
 };
 
-// the spans under the request's server span, as name and replaced-by pairs. a span that started its own trace,
-// or lost its parent, is missing from the list, which is exactly what the trace test is there to catch.
-export const summarizeRequestTrace = (spans: ReadableSpan[]): SpanSummary[] => {
-    const servers = spans.filter(isServerSpan);
-    if (servers.length !== 1)
-        throw new Error(`summarizeRequestTrace: expected one server span, found ${servers.length}`);
-    const [server] = servers;
-    if (server === undefined) return [];
+const summarize = ({ name, attributes, status }: ReadableSpan): SpanSummary => ({
+    name,
+    replacedBy: attributes[replacedByAttribute],
+    pingId: attributes['kasa.ping_id'],
+    failed: status.code === SpanStatusCode.ERROR,
+});
 
-    return spans
+const traceUnder = ({ server, spans }: { server: ReadableSpan; spans: ReadableSpan[] }): SpanSummary[] =>
+    spans
         .filter((span) => traceId(span) === traceId(server))
         .filter((span) => isDescendantOf({ span, ancestor: server, spans }))
-        .map((span) => ({ name: span.name, replacedBy: span.attributes[replacedByAttribute] }));
+        .map(summarize);
+
+// one list per request: the spans under that request's server span. a span that started its own trace, or lost
+// its parent, is in no list, which is exactly what the trace tests are there to catch.
+export const summarizeRequestTraces = (spans: ReadableSpan[]): SpanSummary[][] =>
+    spans.filter(isServerSpan).map((server) => traceUnder({ server, spans }));
+
+export const summarizeRequestTrace = (spans: ReadableSpan[]): SpanSummary[] => {
+    const traces = summarizeRequestTraces(spans);
+    const [only] = traces;
+    if (traces.length !== 1 || only === undefined)
+        throw new Error(`summarizeRequestTrace: expected one request trace, found ${traces.length}`);
+
+    return only;
 };
+
+// every span of every name the request made, recorded or not: the "nothing happened" assertions read this.
+export const spanNames = (spans: ReadableSpan[]): string[] => spans.map((span) => span.name);
+
+export const isInsertSpanName = (name: string): boolean => name.startsWith('pg.query:INSERT');

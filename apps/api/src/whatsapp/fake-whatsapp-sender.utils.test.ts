@@ -25,4 +25,12 @@ describe('the fake whatsapp sender', () => {
 
         expect(makeFakeWhatsappSender().sentTexts()).toEqual([]);
     });
+
+    it('rejects every send once told to fail, and records none of them', async () => {
+        const sender = makeFakeWhatsappSender();
+        sender.startFailing();
+
+        await expect(sender.send('lost')).rejects.toThrow(/fake whatsapp sender told to fail/);
+        expect(sender.sentTexts()).toEqual([]);
+    });
 });
