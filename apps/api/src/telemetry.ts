@@ -34,9 +34,6 @@ const sdk = new NodeSDK({
 });
 sdk.start();
 
-// flush what's buffered when the process is asked to stop.
-const shutDown = async (): Promise<void> => {
-    await sdk.shutdown();
-};
-process.once('SIGTERM', () => void shutDown());
-process.once('SIGINT', () => void shutDown());
+// main.ts's shutdown calls this last, after the app and pino are done, so their final lines are exported too.
+// importing this module again from main.ts returns the same started sdk: esm loads each url once.
+export const shutDownTelemetry = (): Promise<void> => sdk.shutdown();
