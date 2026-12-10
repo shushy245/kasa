@@ -13,6 +13,8 @@ export default defineConfig({
         include: ['src/**/*.integration.test.ts'],
         env,
         sequence: { shuffle: true },
+        // http and pg spans exist only if the instrumentations load first: see src/testkit/test-telemetry.ts.
+        execArgv: ['--import', './src/testkit/test-telemetry.ts'],
         testTimeout: 30_000,
         hookTimeout: 30_000,
     },
