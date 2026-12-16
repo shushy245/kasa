@@ -12,15 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 360px; box-sizing: border-box; background: {{c.surface}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
-<div style="display: flex; align-items: center; gap: 8px; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding: 6px 6px 6px 14px">
-<span style="flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">apply here: {{ url }}</span>
-<button type="button" onClick="{{ copy }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{ btnBg }}; color: {{ btnFg }}; border: none; border-radius: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer; flex: none; transition: background 480ms cubic-bezier(0.22, 1, 0.36, 1)">{{ btnLabel }}</button>
+<div dir="{{ dir }}" style="width: 360px; box-sizing: border-box; background: {{c.surface}}; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="display: flex; align-items: center; gap: 8px; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 12px; padding-block: 6px; padding-inline: 14px 6px">
+<span style="flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ applyLabel }} {{ url }}</span>
+<sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 500; color: {{c.muted}}; border: 1px solid {{c.hairline}}; border-radius: 10px; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; flex: none">{{ pausedLabel }}</span></sc-if>
+<sc-if value="{{ live }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ copy }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{ btnBg }}; color: {{ btnFg }}; border: none; border-radius: 10px; padding: 10px 14px; min-height: 44px; cursor: pointer; flex: none; transition: background 480ms cubic-bezier(0.22, 1, 0.36, 1)">{{ btnLabel }}</button></sc-if>
 </div>
-<span style="font-size: 13px; color: {{c.muted}}">{{ count }} applied</span>
+<sc-if value="{{ hasCount }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: {{c.muted}}">{{ count }} {{ appliedLabel }}</span></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"url":{"editor":"text","default":"kasa.co/r/vitruv"},"count":{"editor":"text","default":"[n]"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":150}}'>
+<script type="text/x-dc" data-dc-script data-props='{"url":{"editor":"text","default":"kasa.co/r/vitruv"},"count":{"editor":"text","default":""},"paused":{"editor":"boolean","default":false},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":150}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -30,10 +31,13 @@ class Component extends DCLogic {
     const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
     const url = this.props.url ?? 'kasa.co/r/vitruv';
     const copied = !!(this.state && this.state.copied);
+    const rtl = this.props.dir === 'rtl';
+    const T = rtl ? { apply: 'להגשה כאן:', copy: 'העתקה', copied: 'הועתק', paused: 'מושהה', applied: 'הגישו' } : { apply: 'apply here:', copy: 'copy', copied: 'copied', paused: 'paused', applied: 'applied' };
     return {
-      c, url, count: this.props.count ?? '[n]',
-      btnLabel: copied ? 'copied' : 'copy', btnBg: copied ? c.positive : c.accent, btnFg: c.onAccent,
-      copy: () => { try { navigator.clipboard.writeText('apply here: ' + url); } catch (e) {} this.setState({ copied: true }); }
+      c, url, count: this.props.count ?? '', hasCount: String(this.props.count ?? '') !== '', paused: !!this.props.paused, live: !this.props.paused,
+      btnLabel: copied ? T.copied : T.copy, applyLabel: T.apply, pausedLabel: T.paused, appliedLabel: T.applied,
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif", btnBg: copied ? c.positive : c.accent, btnFg: c.onAccent,
+      copy: () => { try { navigator.clipboard.writeText(T.apply + ' ' + url); } catch (e) {} this.setState({ copied: true }); }
     };
   }
 }

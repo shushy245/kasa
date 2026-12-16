@@ -24,13 +24,16 @@
 <span style="font-size: 13px; color: {{c.muted}}">פלורנטין · ויטרוב</span>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 מתאימים ומחכים. 2 צפיות השבוע.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 מתאימים ומחכים.</p>
+<dc-import name="ViewingsLine" label="2 צפיות השבוע" detail="" dir="rtl" theme="{{ theme }}" hint-size="360px,56px"></dc-import>
+</div>
 <div style="display: flex; gap: 20px">
-<dc-import name="VerdictCard" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
-<dc-import name="VerdictCard" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="דנה" answer="wants it" viewed="ביקרה ברביעי" dir="rtl" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="דניאל" answer="needs a day" viewed="ביקר בשלישי" dir="rtl" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
 </div>
 </div>
-<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+<dc-import name="TabBar" variant="host" active="hosting" dir="rtl" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
 </section>
 

@@ -16,37 +16,55 @@
 <sc-if value="{{ showHeading }}" hint-placeholder-val="{{ true }}">
 <div style="align-self: flex-start; max-width: 88%; background: {{c.surface}}; border-radius: {{ bubbleRadius }}; padding: 12px 16px; font-size: 15px; line-height: 1.35">{{ heading }}</div>
 </sc-if>
+<sc-if value="{{ hasSlots }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{ slots }}" as="s" hint-placeholder-count="4">
-<button type="button" aria-pressed="{{ s.pressed }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
+<button type="button" aria-pressed="{{ s.pressed }}" aria-disabled="{{ s.disabled }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{ hasGone }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="align-self: flex-start; max-width: 88%; background: {{c.surface}}; border-radius: {{ bubbleRadius }}; padding: 12px 16px; font-size: 15px; line-height: 1.35">{{ goneLine }}</div>
+</sc-if>
+<sc-if value="{{ noSlots }}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; max-width: 88%; background: {{c.surface}}; border-radius: {{ bubbleRadius }}; padding: 12px 16px; font-size: 15px; line-height: 1.35">{{ emptyLine }}</div>
+</sc-if>
 <sc-if value="{{ booked }}" hint-placeholder-val="{{ true }}">
-<span style="align-self: center; font-size: 13px; font-weight: 500; color: {{c.onAccent}}; background: {{c.positive}}; border-radius: 12px; padding: 8px 14px; text-align: center">{{ bookedLine }}</span>
+<button type="button" onClick="{{ onOpenCalendar }}" aria-label="{{ bookedAria }}" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; color: {{c.onAccent}}; background: {{c.positive}}; border: none; border-radius: 12px; padding: 8px 12px 8px 14px; min-height: 44px; text-align: center; cursor: pointer"><span>{{ bookedLine }}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{ flip }}"><path d="M9 5 L16 12 L9 19"></path></svg></button>
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"selected":{"editor":"enum","options":["none","wed 2 · 19:00","thu 3 · 17:30","fri 4 · 11:00","sun 6 · 18:00"],"default":"wed 2 · 19:00"},"booked":{"editor":"boolean","default":true},"heading":{"editor":"text","default":"when works for you? these are open:"},"slots":{"editor":null},"bookedLine":{"editor":"text","default":"booked - wednesday 19:00 · vitruv 12, florentin"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPick":{"editor":null},"$preview":{"width":360,"height":240}}'>
+<script type="text/x-dc" data-dc-script data-props='{"selected":{"editor":"enum","options":["none","mon 30 · 19:00","tue 1 · 19:30","wed 2 · 19:00","mon 7 · 19:00"],"default":"wed 2 · 19:00"},"gone":{"editor":"text","default":""},"goneLine":{"editor":"text","default":"someone just took that one. the others are still free."},"emptyLine":{"editor":"text","default":"they haven&#39;t put up viewing times. agree one with them right here in the chat."},"booked":{"editor":"boolean","default":true},"heading":{"editor":"text","default":"when works for you? these are open:"},"slots":{"editor":null},"bookedLine":{"editor":"text","default":"booked - wednesday 19:00 · vitruv 12, florentin"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPick":{"editor":null},"onOpenCalendar":{"editor":null},"$preview":{"width":360,"height":240}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
-      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
-      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
+      light: { bg: '#fdf8f0', surface: '#f2e9dc', raised: '#ffffff', text: '#262624', muted: '#8a8378', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb', onAccent: '#fdf8f0' },
+      dark: { bg: '#262624', surface: '#32302d', raised: '#3b3833', text: '#ede7dc', muted: '#9c968a', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138', onAccent: '#fdf8f0' }
     };
     const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
-    const all = Array.isArray(this.props.slots) && this.props.slots.length ? this.props.slots.map(String) : ['wed 2 · 19:00', 'thu 3 · 17:30', 'fri 4 · 11:00', 'sun 6 · 18:00'];
+    const given = Array.isArray(this.props.slots);
+    const all = given ? this.props.slots.map(String) : ['mon 30 · 19:00', 'tue 1 · 19:30', 'wed 2 · 19:00', 'mon 7 · 19:00'];
+    const gone = this.props.gone ?? '';
     const sel = (this.state && this.state.sel) ?? this.props.selected ?? 'wed 2 · 19:00';
     const rtl = this.props.dir === 'rtl';
     const heading = this.props.heading ?? 'when works for you? these are open:';
     const bookedLine = this.props.bookedLine ?? 'booked - wednesday 19:00 · vitruv 12, florentin';
     const base = 'font-family: inherit; font-variation-settings: inherit; font-size: 13px; border-radius: 12px; padding: 14px 16px; min-height: 44px; cursor: pointer;';
-    const slots = all.map((label) => ({
-      label, pressed: sel === label ? 'true' : 'false',
-      style: base + (sel === label ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
-      pick: () => { this.setState({ sel: label }); if (this.props.onPick) this.props.onPick(label); }
-    }));
+    const slots = all.map((label) => {
+      const off = label === gone;
+      const on = !off && sel === label;
+      return {
+        label, pressed: on ? 'true' : 'false', disabled: off ? 'true' : 'false',
+        style: base + (off ? ` background: transparent; color: ${c.muted}; border: 1px dashed ${c.hairline}; text-decoration: line-through; cursor: default;` : on ? ` background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};` : ` background: ${c.raised}; color: ${c.text}; border: 1px solid ${c.hairline};`),
+        pick: () => { if (off) return; this.setState({ sel: label }); if (this.props.onPick) this.props.onPick(label); }
+      };
+    });
     return {
-      c, slots, booked: (this.props.booked ?? true) && bookedLine !== '', bookedLine,
+      c, slots, hasSlots: all.length > 0, noSlots: all.length === 0 && (this.props.emptyLine ?? 'x') !== '', hasGone: gone !== '' && all.includes(gone) && (this.props.goneLine ?? 'x') !== '',
+      goneLine: this.props.goneLine ?? 'someone just took that one. the others are still free.',
+      emptyLine: this.props.emptyLine ?? "they haven't put up viewing times. agree one with them right here in the chat.",
+      booked: (this.props.booked ?? true) && bookedLine !== '', bookedLine, bookedAria: bookedLine + (rtl ? '' : ', opens your calendar'),
+      flip: rtl ? 'scaleX(-1)' : 'none', onOpenCalendar: this.props.onOpenCalendar ?? (() => {}),
       heading, showHeading: heading !== '',
       dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
       bubbleRadius: rtl ? '20px 20px 6px 20px' : '20px 20px 20px 6px'

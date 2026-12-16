@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 820px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="balcony not seen" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">46 · the balcony wasn't in the walkthrough</span>
@@ -29,6 +29,22 @@
 <div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
 <dc-import name="Button" variant="primary" label="film it" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
 <dc-import name="Button" variant="secondary" label="go live without it" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="refilmed" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">46 · refilmed - the balcony's back on the listing</span>
+<div data-screen-label="46 refilmed" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 15px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">list the room</h1>
+<dc-import name="WizardStepper" current="{{ last }}" theme="{{ theme }}" hint-size="360px,32px"></dc-import>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="film it" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="got the balcony. it's back on the listing." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="Badge" kind="fact" label="big shared balcony · seen in the walkthrough" theme="{{ theme }}" hint-size="300px,40px"></dc-import>
 </div>
 </div>
 </section>
@@ -51,7 +67,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":820,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1250,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {

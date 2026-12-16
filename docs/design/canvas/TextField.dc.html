@@ -16,7 +16,7 @@
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 20px">
 <label for="{{ fieldId }}" style="font-size: 13px; color: {{c.muted}}">{{ label }}</label>
 <sc-if value="{{ optional }}" hint-placeholder-val="{{ false }}">
-<button type="button" onClick="{{ onSkip }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 0 4px; min-height: 28px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">skip</button>
+<button type="button" onClick="{{ onSkip }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 13px; background: none; color: {{c.muted}}; border: none; padding: 0 8px; min-height: 44px; min-width: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">skip</button>
 </sc-if>
 </div>
 <input id="{{ fieldId }}" type="text" placeholder="{{ placeholder }}" defaultValue="{{ value }}" aria-invalid="{{ invalid }}" aria-describedby="{{ helperId }}" style="{{ field }}">

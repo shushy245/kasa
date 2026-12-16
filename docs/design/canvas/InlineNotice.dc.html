@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · inline notice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div role="status" dir="{{ dir }}" style="width: 360px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; background: {{c.surface}}; border: 1px solid {{c.hairline}}; border-radius: 14px; padding: 10px 14px; min-height: 44px; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 9999px; background: {{ dot }}; flex: none"></span>
+<span style="flex: 1; font-size: 13px; line-height: 1.4">{{ text }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"text","default":"connection dropped. everything you tapped is saved. i&#39;ll pick up right here."},"tone":{"editor":"enum","options":["waiting","settled"],"default":"waiting"},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { surface: '#f2e9dc', text: '#262624', accent: '#e07a5f', positive: '#7a8450', hairline: '#e5dccb' },
+      dark: { surface: '#32302d', text: '#ede7dc', accent: '#e07a5f', positive: '#8c9663', hairline: '#454138' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const rtl = this.props.dir === 'rtl';
+    return {
+      c, text: this.props.text ?? "connection dropped. everything you tapped is saved. i'll pick up right here.",
+      dot: (this.props.tone ?? 'waiting') === 'settled' ? c.positive : c.accent,
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif"
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # kasa - the design export
 
-the finished mvp design, exported from claude's design canvas on 24 november 2026 (stage 6b, closed). every file here is a byte copy of the canvas file, checked against the hash the canvas reports. `SHA256SUMS` lists them.
+the finished mvp design, exported from claude's design canvas on 24 november 2026 (stage 6b) and again on 14 december 2026, after the canvas fix pass (stage 6c, canvas version 1797382953-54b9, same files as 1797249447-fced; see `docs/qa/prototype_qa.md` and `docs/qa/canvas-fix-plan.md`). the canvas is the source of truth for what screens show and say. a design change goes to the canvas first, then a re-export here, then code. sample values on every screen come from `docs/product/seed-story.md`. every file here is a byte copy of the canvas file, checked against the hash the canvas reports. `SHA256SUMS` lists them.
 
 ## what's here
 
@@ -25,4 +25,4 @@ each `.dc.html` is plain html with inline styles, `{{ }}` bindings, `<sc-if>` / 
 - copy on screens is english, with one hebrew artboard per page. hebrew copy for everything else is written per language at build (bible §14), never translated.
 - photos are labelled slots. real photos come later.
 - the fixes listed in `docs/product/working-state.md` §4.11 are applied in code, not here.
-- five components keep a bracketed default (`[the ping]`, `[the friend's line]` ...). every screen overrides it or keeps it hidden. `props_check.py` reports them; that's expected.
+- four components keep a bracketed default (the expander's is now empty) (`[the ping]`, `[the friend's line]` ...). every screen overrides it or keeps it hidden. `props_check.py` reports them; that's expected.

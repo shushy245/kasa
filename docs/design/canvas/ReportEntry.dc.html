@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · report entry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div dir="{{ dir }}" style="width: {{ w }}; box-sizing: border-box; display: flex; justify-content: {{ justify }}; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<sc-if value="{{ isLink }}" hint-placeholder-val="{{ false }}">
+<a href="{{ href }}" style="{{ btnStyle }}"><svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 V4"></path><path d="M6 4 H17 L15 8 L17 12 H6"></path></svg><span>{{ label }}</span></a>
+</sc-if>
+<sc-if value="{{ isButton }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onPress }}" style="{{ btnStyle }}"><svg aria-hidden="true" width="{{ icon }}" height="{{ icon }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21 V4"></path><path d="M6 4 H17 L15 8 L17 12 H6"></path></svg><span>{{ label }}</span></button>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["line","header"],"default":"line"},"label":{"editor":"text","default":"something wrong here?"},"href":{"editor":"text","default":""},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onPress":{"editor":null},"$preview":{"width":360,"height":44}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { muted: '#8a8378' },
+      dark: { muted: '#9c968a' }
+    };
+    const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
+    const header = (this.props.variant ?? 'line') === 'header';
+    const rtl = this.props.dir === 'rtl';
+    const href = this.props.href ?? '';
+    const btnStyle = `display: inline-flex; align-items: center; gap: 6px; font-family: inherit; font-variation-settings: inherit; font-size: ${header ? '12px' : '13px'}; color: ${c.muted}; background: none; border: none; padding: ${header ? '0 8px' : '0 6px'}; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px`;
+    return {
+      c, label: this.props.label ?? 'something wrong here?', href, isLink: href !== '', isButton: href === '',
+      btnStyle, icon: header ? 13 : 14,
+      w: header ? 'auto' : '360px', justify: header ? 'flex-end' : 'center',
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif",
+      onPress: this.props.onPress ?? (() => {})
+    };
+  }
+}
+</script>
+</body>
+</html>

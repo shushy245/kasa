@@ -28,14 +28,17 @@
 </div>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting. 2 viewings this week.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting.</p>
+<dc-import name="ViewingsLine" label="2 viewings this week" detail="" theme="{{ theme }}" hint-size="360px,56px"></dc-import>
+</div>
 <div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
 <span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
 <span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
 </div>
 <div style="display: flex; gap: 20px">
-<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
-<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="dana" answer="wants it" viewed="viewed wednesday" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="needs a day" viewed="viewed tuesday" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
 </div>
 </div>
 <dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
@@ -45,7 +48,7 @@
 
 <sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="noam's view" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · noam's view - the leaver's line in the tray</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · noam's view - sees the tray, can't decide it</span>
 <div data-screen-label="51 noam view" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 6px">
@@ -56,15 +59,46 @@
 </div>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting. 2 viewings this week.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500; line-height: 1.4">4 matched and waiting.</p>
+<dc-import name="ViewingsLine" label="2 viewings this week" detail="" theme="{{ theme }}" hint-size="360px,56px"></dc-import>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
+<span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
+<span style="font-size: 13px; color: {{c.muted}}">they've seen the place</span>
+</div>
+<dc-import name="ChatBubble" from="friend" text="this one's tomer and rotem's call. they'll be living with them." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<div style="display: flex; gap: 20px">
+<dc-import name="VerdictCard" person="dana" answer="wants it" viewed="viewed wednesday" decide="{{ false }}" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,170px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="needs a day" viewed="viewed tuesday" decide="{{ false }}" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,170px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k5 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="a candidate went another way" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · the tray - a candidate went another way · tue 8 dec</span>
+<div data-screen-label="51 candidate went another way" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+<dc-import name="Badge" kind="verified" size="small" label="live in kasa · kasa verified" theme="{{ theme }}" hint-size="190px,26px"></dc-import>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
 <span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
 <span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
 </div>
-<dc-import name="ChatBubble" from="friend" text="this one's tomer and rotem's call. they'll be living with them." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="lena went another way - nothing wrong with the room." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 <div style="display: flex; gap: 20px">
-<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
-<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="dana" answer="wants it" viewed="viewed wednesday" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
+<dc-import name="VerdictCard" person="daniel" answer="wants it" viewed="viewed tuesday" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
 </div>
 </div>
 <dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
@@ -94,7 +128,7 @@
 
 <sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="link live, listing not finished" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · link live, listing not finished</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">51 · link live, listing unfinished - 18 to 23 nov</span>
 <div data-screen-label="51 link live listing unfinished" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
@@ -103,14 +137,6 @@
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 14px">
 <dc-import name="ListRow" title="your listing isn't in kasa's matching yet. finish the walkthrough to add it." caption="" action="" muted="{{ true }}" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
-<div style="display: flex; flex-direction: column; gap: 2px; padding: 4px 4px 0">
-<span style="font-size: 15px; font-weight: 500">the verdicts tray</span>
-<span style="font-size: 13px; color: {{c.muted}}">they've seen the place - your turn</span>
-</div>
-<div style="display: flex; gap: 20px">
-<dc-import name="VerdictCard" person="dana" answer="wants it" slot-id="db51-dana" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
-<dc-import name="VerdictCard" person="daniel" answer="needs a day" slot-id="db51-daniel" theme="{{ theme }}" hint-size="170px,250px"></dc-import>
-</div>
 </div>
 <dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
@@ -119,7 +145,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","tray"],"default":"all"},"$preview":{"width":1680,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","tray"],"default":"all"},"$preview":{"width":2110,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     return Object.assign(this.screenVals(), this.showVals());
@@ -132,7 +158,8 @@ class Component extends DCLogic {
     s.k2 = show === 'all';
     s.k3 = show === 'all';
     s.k4 = show === 'all';
-    return { show, s, rootW: show === 'all' ? 1680 : 390 };
+    s.k5 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 2110 : 390 };
   }
   screenVals() {
     const P = {

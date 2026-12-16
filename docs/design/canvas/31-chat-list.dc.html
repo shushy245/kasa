@@ -13,10 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 390px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="chat list" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">31 · chat list - kasa pinned on top, always · no unread counts</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">31 · dana, tue 1 dec - kasa pinned on top, always</span>
 <div data-screen-label="31 chat list" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
@@ -24,12 +24,57 @@
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 12px">
 <div style="border-radius: 16px; overflow: hidden; display: flex">
-<dc-import name="ChatListRow" kind="friend" title="kasa" time="9:12" preview="this just opened near dizengoff - it's very you." slot-id="cl31-kasa" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<dc-import name="ChatListRow" kind="friend" title="kasa" time="8:40" preview="quiet mornings like yours, and 6 minutes from the beach you asked about." slot-id="cl31-kasa" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
 </div>
 <div style="border: 1px solid {{c.hairline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
-<dc-import name="ChatListRow" kind="member" title="florentin · tomer &amp; rotem" time="10:02" preview="it's mutual - pick a time" slot-id="cl31-florentin" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<dc-import name="ChatListRow" kind="member" title="florentin · tomer &amp; rotem" time="sunday" preview="tomer tried you. call back?" slot-id="cl31-florentin" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
 <div style="height: 1px; background: {{c.hairline}}"></div>
-<dc-import name="ChatListRow" kind="member" title="old north · shira &amp; yuval" time="yesterday" preview="see you thursday at 18:30" slot-id="cl31-oldnorth" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<dc-import name="ChatListRow" kind="member" title="old north · shira &amp; yuval" time="sunday" preview="thank you! see you thursday" slot-id="cl31-oldnorth" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<div style="height: 1px; background: {{c.hairline}}"></div>
+<dc-import name="ChatListRow" kind="member" title="lev hair · ariel &amp; dan" time="10 nov" preview="chat opened - it's mutual" slot-id="cl31-levhair" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<div style="height: 1px; background: {{c.hairline}}"></div>
+<dc-import name="ChatListRow" kind="member" title="noga · sasha &amp; lior" time="9 nov" preview="chat opened - it's mutual" slot-id="cl31-noga" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="finder" active="chats" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="the hosting account's chat list" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">31 · hosting account - noam, tue 1 dec, by listing</span>
+<div data-screen-label="31 chat list host" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">chats</h1>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 12px">
+<div style="border-radius: 16px; overflow: hidden; display: flex">
+<dc-import name="ChatListRow" kind="friend" title="kasa" time="23 nov" preview="4 people already fit it. first one's waiting." slot-id="cl31h-kasa" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+<span style="padding: 6px 4px 0; font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+<div style="border: 1px solid {{c.hairline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="ChatListRow" kind="member" title="dana" time="thu" preview="booked - wednesday 19:00 · vitruv 12, florentin" slot-id="cl31h-dana" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+<div style="height: 1px; background: {{c.hairline}}"></div>
+<dc-import name="ChatListRow" kind="member" title="daniel" time="thu" preview="booked - tuesday 19:30 · vitruv 12, florentin" slot-id="cl31h-daniel" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+</div>
+<dc-import name="TabBar" variant="host" active="chats" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="a thread closed after a pass" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">31 · closed after a pass - daniel, tue 8 dec</span>
+<div data-screen-label="31 chat list closed thread" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">chats</h1>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; gap: 12px">
+<div style="border-radius: 16px; overflow: hidden; display: flex">
+<dc-import name="ChatListRow" kind="friend" title="kasa" time="20:00" preview="your slot's open, i've got more." slot-id="cl31c-kasa" href="#" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
+</div>
+<div style="border: 1px solid {{c.hairline}}; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="ChatListRow" kind="member" title="florentin · tomer &amp; rotem" time="20:00" preview="they went with someone else for the room - happens to everyone." closed="{{ true }}" slot-id="cl31c-florentin" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="360px,72px"></dc-import>
 </div>
 </div>
 <dc-import name="TabBar" variant="finder" active="chats" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
@@ -38,7 +83,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1250,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {

@@ -13,11 +13,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 300px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: {{ w }}; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 <div style="display: flex; flex-direction: column; align-items: center; flex: none; width: 40px; color: {{ dateColor }}"><span style="font-size: 11px; color: {{c.muted}}">{{ v.dow }}</span><span style="font-weight: 500; font-size: 22px; line-height: 1.1">{{ v.date }}</span></div>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <sc-if value="{{ byKasa }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; color: {{c.positive}}">booked by kasa</span></sc-if>
-<span style="font-size: 15px; font-weight: 500; color: {{ titleColor }}">{{ v.title }}</span>
+<sc-if value="{{ isCancelled }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 500; color: {{c.muted}}">cancelled</span></sc-if>
+<span style="font-size: 15px; font-weight: 500; color: {{ titleColor }}; text-decoration: {{ strike }}">{{ v.title }}</span>
 <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; line-height: 1.35; color: {{c.muted}}">{{ sub }}</span></sc-if>
 </div>
 <sc-if value="{{ showFaces }}" hint-placeholder-val="{{ true }}">
@@ -28,7 +29,7 @@
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"viewing":{"editor":"enum","options":["old north","florentin"],"default":"old north"},"past":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["upcoming","past","booked-by-kasa","didnt-happen","disputed"],"default":"upcoming"},"place":{"editor":"text","default":""},"when":{"editor":"text","default":""},"status":{"editor":"text","default":"address revealed"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"viewing":{"editor":"enum","options":["old north","florentin","lev hair","noga"],"default":"old north"},"past":{"editor":"boolean","default":false},"kind":{"editor":"enum","options":["upcoming","past","booked-by-kasa","didnt-happen","disputed","cancelled"],"default":"upcoming"},"place":{"editor":"text","default":""},"when":{"editor":"text","default":""},"status":{"editor":"text","default":"address revealed"},"wide":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":300,"height":72}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -38,7 +39,9 @@ class Component extends DCLogic {
     const c = P[this.props.theme === 'dark' ? 'dark' : 'light'];
     const V = {
       'old north': { dow: 'thu', date: '3', title: 'old north · near basel square', time: '18:30', key: 'oldnorth' },
-      'florentin': { dow: 'wed', date: '2', title: 'florentin · vitruv st', time: '19:00', key: 'florentin' }
+      'florentin': { dow: 'wed', date: '2', title: 'florentin · vitruv st', time: '19:00', key: 'florentin' },
+      'lev hair': { dow: 'thu', date: '26', title: 'lev hair · off king george', time: '18:00', key: 'levhair' },
+      'noga': { dow: 'sun', date: '22', title: 'noga · jaffa border', time: '18:00', key: 'noga' }
     };
     const known = V[this.props.viewing ?? 'old north'] ?? V['old north'];
     const place = this.props.place || '';
@@ -55,15 +58,15 @@ class Component extends DCLogic {
     }
     const v = { ...base, slotA: 'viewing-' + base.key + '-a', slotB: 'viewing-' + base.key + '-b' };
     const kind = this.props.kind ?? (this.props.past ? 'past' : 'upcoming');
-    const quiet = kind === 'past' || kind === 'didnt-happen' || kind === 'disputed';
+    const quiet = kind === 'past' || kind === 'didnt-happen' || kind === 'disputed' || kind === 'cancelled';
     const status = this.props.status ?? 'address revealed';
     const sub = [v.time, status].filter((s) => s).join(' · ');
     return {
-      c, v, sub, hasSub: sub !== '',
-      byKasa: kind === 'booked-by-kasa',
-      showFaces: kind !== 'didnt-happen',
+      c, v, sub, hasSub: sub !== '', w: this.props.wide ? '350px' : '300px',
+      byKasa: kind === 'booked-by-kasa', isCancelled: kind === 'cancelled', strike: kind === 'cancelled' ? 'line-through' : 'none',
+      showFaces: kind !== 'didnt-happen' && kind !== 'cancelled',
       dateColor: quiet ? c.muted : c.text,
-      titleColor: kind === 'didnt-happen' || kind === 'disputed' ? c.muted : c.text
+      titleColor: kind === 'didnt-happen' || kind === 'disputed' || kind === 'cancelled' ? c.muted : c.text
     };
   }
 }

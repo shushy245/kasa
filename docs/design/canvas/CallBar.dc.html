@@ -30,6 +30,13 @@
 <button type="button" aria-label="hang up" onClick="{{ onHangUp }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: {{c.accent}}; border: none; border-radius: 9999px; color: {{c.onAccent}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14 C3.5 11 7.3 9 12 9 C16.7 9 20.5 11 20.5 14 L18 15.5 L15.5 14.5 V12.5 C13.3 11.9 10.7 11.9 8.5 12.5 V14.5 L6 15.5 Z"></path></svg></button>
 </div>
 </sc-if>
+<sc-if value="{{ isRinging }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 18px; background: {{c.surface}}; border: 1px solid {{c.hairline}}; min-height: 64px; box-sizing: border-box; border-radius: 20px">
+<span style="width: 8px; height: 8px; border-radius: 9999px; background: {{c.accent}}; flex: none"></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 500">{{ person }}</span><span style="font-size: 13px; color: {{c.muted}}">ringing...</span></span>
+<button type="button" aria-label="cancel the call" onClick="{{ onHangUp }}" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: {{c.accent}}; border: none; border-radius: 9999px; color: {{c.onAccent}}; cursor: pointer; padding: 0; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14 C3.5 11 7.3 9 12 9 C16.7 9 20.5 11 20.5 14 L18 15.5 L15.5 14.5 V12.5 C13.3 11.9 10.7 11.9 8.5 12.5 V14.5 L6 15.5 Z"></path></svg></button>
+</div>
+</sc-if>
 <sc-if value="{{ isNotice }}" hint-placeholder-val="{{ false }}">
 <div role="status" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; text-align: center">
 <p style="margin: 0; font-size: 13px; line-height: 1.4; color: {{c.muted}}">{{ noticeText }}</p>
@@ -38,7 +45,7 @@
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["header","idle","in-call","missed","dropped","in call"],"default":"header"},"name":{"editor":"text","default":"shira"},"person":{"editor":null},"timer":{"editor":"text","default":""},"slotId":{"editor":"text","default":"call-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onVoice":{"editor":null},"onVideo":{"editor":null},"onHangUp":{"editor":null},"onAction":{"editor":null},"$preview":{"width":390,"height":72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["header","idle","ringing","in-call","missed","dropped","in call"],"default":"header"},"name":{"editor":"text","default":"shira"},"person":{"editor":null},"timer":{"editor":"text","default":""},"slotId":{"editor":"text","default":"call-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onVoice":{"editor":null},"onVideo":{"editor":null},"onHangUp":{"editor":null},"onAction":{"editor":null},"$preview":{"width":390,"height":72}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -53,7 +60,7 @@ class Component extends DCLogic {
     const notice = st === 'missed' || st === 'dropped';
     return {
       c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
-      isHeader: st === 'idle', isInCall: st === 'in-call', isNotice: notice,
+      isHeader: st === 'idle', isInCall: st === 'in-call', isRinging: st === 'ringing', isNotice: notice,
       rootWidth: notice ? '360px' : '390px',
       person, timer, hasTimer: timer !== '',
       noticeText: st === 'missed' ? person + ' tried you. call back?' : 'the call dropped. try again, or just message.',

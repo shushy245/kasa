@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · closed thread bar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div role="status" dir="{{ dir }}" style="width: 390px; box-sizing: border-box; min-height: 60px; padding: 12px 20px 16px; border-top: 1px solid {{c.hairline}}; background: {{c.bg}}; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.muted}}">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11 V8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8 V11"></path></svg>
+<span style="font-size: 13px; line-height: 1.35; text-align: center">{{ text }}</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"text":{"editor":"text","default":"this chat is closed. it stays here so you can look back."},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":60}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = {
+      light: { bg: '#fdf8f0', muted: '#8a8378', hairline: '#e5dccb' },
+      dark: { bg: '#262624', muted: '#9c968a', hairline: '#454138' }
+    };
+    const rtl = this.props.dir === 'rtl';
+    return {
+      c: P[this.props.theme === 'dark' ? 'dark' : 'light'],
+      text: this.props.text ?? 'this chat is closed. it stays here so you can look back.',
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif"
+    };
+  }
+}
+</script>
+</body>
+</html>

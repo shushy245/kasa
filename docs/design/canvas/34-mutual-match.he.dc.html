@@ -15,17 +15,17 @@
 </helmet>
 <div dir="rtl" lang="he" style="width: 390px; height: 872px; display: flex; font-family: 'Frank Ruhl Libre', serif; font-weight: 440; color: {{c.text}}">
 
-<section aria-label="שניכם בפנים" style="display: flex; flex-direction: column; gap: 8px">
+<section aria-label="זה הדדי" style="display: flex; flex-direction: column; gap: 8px">
 <span dir="ltr" style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}; align-self: flex-start">34 · finder side · he rtl</span>
 <div data-screen-label="34 mutual match hebrew" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 15px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 10px">
-<h1 style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2">שניכם בפנים.</h1>
+<h1 style="margin: 0; font-weight: 500; font-size: 32px; line-height: 1.2">זה הדדי.</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.4; color: {{c.muted}}">ככה הם פנויים, תבחרי אחת והיא סגורה. או פשוט תגידי היי קודם.</p>
 </div>
 <dc-import name="RevealCard" listing="florentin" title="פלורנטין" subtitle="רחוב ויטרוב" dir="rtl" theme="{{ theme }}" hint-size="340px,220px"></dc-import>
-<dc-import name="InlineScheduling" dir="rtl" heading="" slots="{{ heSlots }}" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,140px"></dc-import>
+<dc-import name="InlineScheduling" dir="rtl" heading="" slots="{{ heSlots }}" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
 <dc-import name="Button" variant="quiet" label="תגידי היי" theme="{{ theme }}" hint-size="90px,44px"></dc-import>
 </div>
 <dc-import name="TabBar" variant="finder" active="home" dir="rtl" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
@@ -42,7 +42,7 @@ class Component extends DCLogic {
       dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
     };
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
-    return { theme, c: P[theme], heSlots: ['רביעי 2 · 19:00', 'חמישי 3 · 17:30', 'שישי 4 · 11:00'] };
+    return { theme, c: P[theme], heSlots: ['רביעי 25 · 19:00', 'שני 30 · 19:00', 'שלישי 1 · 19:30', 'רביעי 2 · 19:00'] };
   }
 }
 </script>

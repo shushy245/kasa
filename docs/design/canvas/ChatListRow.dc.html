@@ -22,11 +22,11 @@
 </sc-if>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 15px; font-weight: 500">{{ title }}</span><span style="font-size: 11px; color: {{c.muted}}">{{ time }}</span></span>
-<span style="font-size: 13px; color: {{c.muted}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ preview }}</span>
+<span style="display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; color: {{c.muted}}"><sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}"><svg aria-label="closed" role="img" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11 V8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8 V11"></path></svg></sc-if><span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ preview }}</span></span>
 </span>
 </a>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["friend","member"],"default":"friend"},"title":{"editor":"text","default":"kasa"},"time":{"editor":"text","default":"9:12"},"preview":{"editor":"text","default":"this just opened near dizengoff - it&#39;s very you"},"slotId":{"editor":"text","default":"chat-row-face"},"href":{"editor":"text","default":"#"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["friend","member"],"default":"friend"},"title":{"editor":"text","default":"kasa"},"time":{"editor":"text","default":"9:12"},"preview":{"editor":"text","default":"this just opened near dizengoff - it&#39;s very you"},"slotId":{"editor":"text","default":"chat-row-face"},"href":{"editor":"text","default":"#"},"closed":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":72}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -41,7 +41,7 @@ class Component extends DCLogic {
       title: this.props.title ?? (friend ? 'kasa' : 'old north · shira & yuval'),
       time: this.props.time ?? (friend ? '9:12' : 'yesterday'),
       preview: this.props.preview ?? (friend ? "this just opened near dizengoff - it's very you" : 'see you thursday at 18:30'),
-      slotId: this.props.slotId ?? 'chat-row-face', href: this.props.href ?? '#'
+      slotId: this.props.slotId ?? 'chat-row-face', href: this.props.href ?? '#', closed: !!this.props.closed
     };
   }
 }

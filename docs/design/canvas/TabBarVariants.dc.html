@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kasa · tab bar variants</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 390px; display: flex; flex-direction: column; gap: 10px; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: #8a8378">finder · home · chats · profile</span>
+<dc-import name="TabBar" variant="finder" active="home" hint-size="390px,84px"></dc-import>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: #8a8378">a finder who also hosts · home · chats · profile · hosting</span>
+<dc-import name="TabBar" variant="finder + hosting" active="hosting" hint-size="390px,84px"></dc-import>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: #8a8378">host only · hosting · chats · profile (once the link is live)</span>
+<dc-import name="TabBar" variant="host" active="hosting" hint-size="390px,84px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

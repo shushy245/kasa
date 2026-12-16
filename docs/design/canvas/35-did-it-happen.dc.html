@@ -31,11 +31,11 @@
 
 <sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="35 it did not happen" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · after &quot;it didn&#39;t&quot; - who couldn&#39;t make it?</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · it didn&#39;t - lev hair, fri 27 nov · who couldn&#39;t?</span>
 <div data-screen-label="35 it did not happen" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
-<dc-import name="FriendLineCard" line="did wednesday happen?" answer-a="it happened" answer-b="it didn&#39;t" selected="b" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
+<dc-import name="FriendLineCard" line="did thursday happen?" answer-a="it happened" answer-b="it didn&#39;t" selected="b" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
 <dc-import name="FriendLineCard" line="who couldn&#39;t make it?" answers="{{ whoOpts }}" selected="none" theme="{{ theme }}" hint-size="360px,160px"></dc-import>
 </div>
 </div>
@@ -44,7 +44,7 @@
 
 <sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="35 another go" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · after &quot;it didn&#39;t&quot; - another go, the free slots</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">35 · another go - lev hair, fri 27 nov · the free slots</span>
 <div data-screen-label="35 another go" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
@@ -93,7 +93,7 @@ class Component extends DCLogic {
       dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
     };
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
-    return { theme, c: P[theme], whoOpts: ['me', 'them', 'we moved it together'], noSel: [], rebookSlots: ['thu 3 · 17:30', 'fri 4 · 11:00', 'sun 6 · 18:00'] };
+    return { theme, c: P[theme], whoOpts: ['me', 'them', 'we moved it together'], noSel: [], rebookSlots: ['sun 29 · 19:00', 'sun 6 · 19:00', 'thu 10 · 18:00'] };
   }
 }
 </script>

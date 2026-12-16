@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 2970px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 5550px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="opener" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · opener - daniel, from a facebook post</span>
@@ -33,9 +33,63 @@
 <dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
 <dc-import name="ChatBubble" from="friend" text="smoking at home:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
-<dc-import name="OptionChips" options="{{ dealbreaker }}" selected="{{ first }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+<dc-import name="OptionChips" options="{{ dealbreaker }}" selected="{{ second }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
 <dc-import name="ChatBubble" from="friend" text="your ideal apartment at 23:00 on a tuesday:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 <dc-import name="OptionChips" options="{{ tuesday }}" selected="{{ none }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="severe allergies" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · severe allergies - something else opens one line</span>
+<div data-screen-label="48c severe allergies" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="member" text="someone's cooking, music on" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="anything you're seriously allergic to?" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" mode="multi" options="{{ allergies }}" selected="{{ elsePicked }}" theme="{{ theme }}" hint-size="420px,180px"></dc-import>
+<dc-import name="TextField" label="something else" optional="{{ true }}" placeholder="one line" value="latex" theme="{{ theme }}" hint-size="360px,80px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="the language chain" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · the language chain</span>
+<div data-screen-label="48c language chain" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="a roommate whose hebrew is still ulpan-level:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" options="{{ gate }}" selected="{{ first }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="languages you speak well:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" mode="multi" options="{{ langs }}" selected="{{ langsPicked }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="the move-in date" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · the move-in date</span>
+<div data-screen-label="48c move-in date" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the room's free from 1 february. you could move in:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="OptionChips" options="{{ moveIn }}" selected="{{ second }}" theme="{{ theme }}" hint-size="420px,110px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="the guarantee answer" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · the guarantee answer</span>
+<div data-screen-label="48c guarantee answer" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="ChatBubble" from="friend" text="an israeli guarantor for the lease:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="WhyChip" open="{{ true }}" answer="most landlords want one from everyone on the lease. if you don't have one, i'll sort it through a digital guarantee instead." theme="{{ theme }}" hint-size="320px,144px"></dc-import>
+<dc-import name="PendingPartnerTag" theme="{{ theme }}" hint-size="300px,24px"></dc-import>
+<dc-import name="OptionChips" options="{{ guarantor }}" selected="{{ first }}" theme="{{ theme }}" hint-size="420px,56px"></dc-import>
 </div>
 </div>
 </section>
@@ -98,9 +152,36 @@
 </div>
 </section>
 
+<section aria-label="passed" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · passed - ido, before any invite</span>
+<div data-screen-label="48c passed" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the florentin household went another way on this one. happens to everyone." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="one offer to finish onboarding" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48c · offered once - finish onboarding for other flats</span>
+<div data-screen-label="48c offer to finish" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="kasa" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the florentin household went another way on this one. happens to everyone." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="want me to look further? finish the rest of what i ask everyone and i'll look for other flats that fit you. i'll only ask this once." theme="{{ theme }}" hint-size="360px,112px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<dc-import name="Button" variant="primary" label="finish my profile" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+<dc-import name="Button" variant="quiet" label="no thanks" theme="{{ theme }}" hint-size="360px,44px"></dc-import>
+</div>
+</div>
+</div>
+</section>
+
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2970,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":5550,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -109,7 +190,12 @@ class Component extends DCLogic {
     };
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
     return {
-      theme, c: P[theme], none: [], first: [0],
+      theme, c: P[theme], none: [], first: [0], second: [1], elsePicked: [6], langsPicked: [0, 1],
+      allergies: ['cats', 'dogs', 'peanuts', 'tree nuts', 'sesame', 'fish or shellfish', 'something else', 'nothing'],
+      gate: ['fine if we share some language', 'hebrew at home, please'],
+      langs: ['hebrew', 'english', 'russian', 'french', 'other'],
+      moveIn: ['on the 1st', "a week after the room's free", 'later than that'],
+      guarantor: ['i have one', "i don't"],
       dealbreaker: ['i smoke', 'fine around me', 'balcony only please', 'dealbreaker'],
       tuesday: ["quiet, everyone's in their rooms", "someone's cooking, music on", 'empty, we all have lives']
     };

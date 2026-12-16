@@ -16,7 +16,7 @@
 <div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="recording, kitchen next" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · recording - kitchen next</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · recording - kitchen next · noam, florentin</span>
 <div data-screen-label="47 kitchen next" style="width: 390px; height: 844px; box-sizing: border-box; background: #262624; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; position: relative; color: #ede7dc">
 <image-slot id="rec47-viewfinder-a" shape="rect" placeholder="viewfinder - living room, mid-pan" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot>
 <div style="position: relative"><dc-import name="MicroChrome" part="status bar" theme="dark" hint-size="390px,54px"></dc-import></div>
@@ -25,7 +25,7 @@
 </div>
 <div style="position: relative; margin-top: auto; padding: 16px 15px 12px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; align-self: flex-start; max-width: 85%; background: rgba(38,38,36,0.72); color: #fdf8f0; border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.35">kitchen next. open the fridge, they'll ask.</p>
-<dc-import name="RoomChecklist" rooms="{{ rooms }}" current="{{ one }}" hint-size="360px,96px"></dc-import>
+<dc-import name="RoomChecklist" rooms="{{ roomsFlorentin }}" current="{{ one }}" hint-size="360px,96px"></dc-import>
 <div style="display: flex; justify-content: center; align-items: center; gap: 24px; padding: 4px 0 8px">
 <dc-import name="Button" variant="quiet" label="redo room" theme="dark" hint-size="90px,44px"></dc-import>
 <button type="button" aria-label="stop recording" style="width: 64px; height: 64px; border-radius: 50%; border: 4px solid #fdf8f0; background: none; display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 6px; background: #e07a5f"></span></button>
@@ -36,7 +36,7 @@
 </section>
 
 <section aria-label="recording, the mamad" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · recording - the mamad</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · recording - the mamad · shira, old north</span>
 <div data-screen-label="47 mamad" style="width: 390px; height: 844px; box-sizing: border-box; background: #262624; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; position: relative; color: #ede7dc">
 <image-slot id="rec47-viewfinder-b" shape="rect" placeholder="viewfinder - the mamad door" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot>
 <div style="position: relative"><dc-import name="MicroChrome" part="status bar" theme="dark" hint-size="390px,54px"></dc-import></div>
@@ -56,7 +56,7 @@
 </section>
 
 <section aria-label="upload failed" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · upload failed</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">47 · upload failed · shira, old north</span>
 <div data-screen-label="47 upload failed" style="width: 390px; height: 844px; box-sizing: border-box; background: #262624; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; position: relative; color: #ede7dc">
 <image-slot id="rec47-viewfinder-c" shape="rect" placeholder="last frame - the mamad" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></image-slot>
 <div style="position: relative"><dc-import name="MicroChrome" part="status bar" theme="dark" hint-size="390px,54px"></dc-import></div>
@@ -83,6 +83,7 @@ class Component extends DCLogic {
     return {
       theme, c: P[theme],
       rooms: ['living room', 'kitchen', 'room', 'shower', 'balcony', 'mamad'],
+      roomsFlorentin: ['living room', 'kitchen', 'room', 'shower', 'balcony'],
       one: 1, five: 5, six: 6
     };
   }

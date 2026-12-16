@@ -13,14 +13,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 390px; height: 872px; display: flex; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 2540px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="the review notice" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · the review notice</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · the notice - dana, mon 30 nov, 10:00</span>
 <div data-screen-label="30b review notice" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
-<dc-import name="NoticeCard" message="two viewings this month didn&#39;t happen on your side: tue 1 and sun 6. a person&#39;s looking at your account. if i got this wrong, reply here." facts="{{ facts }}" theme="{{ theme }}" hint-size="360px,320px"></dc-import>
+<dc-import name="NoticeCard" message="two viewings this month didn&#39;t happen on your side: thu 26 and sun 29. a person&#39;s looking at your account. if i got this wrong, reply here." facts="{{ facts }}" theme="{{ theme }}" hint-size="360px,320px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="reply sent" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · reply sent - dana, mon 30 nov, 11:00</span>
+<div data-screen-label="30b reply sent" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="NoticeCard" message="two viewings this month didn&#39;t happen on your side: thu 26 and sun 29. a person&#39;s looking at your account. if i got this wrong, reply here." facts="{{ facts }}" theme="{{ theme }}" hint-size="360px,320px"></dc-import>
+<dc-import name="ChatBubble" from="member" text="sorry, both were on me. i'm still looking and i'll show up." theme="{{ theme }}" hint-size="360px,68px"></dc-import>
+<dc-import name="InlineNotice" text="sent. a person will read it." tone="settled" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="warning" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · warning - dana, tue 1 dec, 09:00</span>
+<div data-screen-label="30b warning" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="NoticeCard" message="a person read your reply. this is a warning, nothing more. one more viewing that doesn&#39;t happen on your side and your account goes on hold." facts="{{ facts }}" theme="{{ theme }}" hint-size="360px,320px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="under review" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · under review - alternate, after a third strike</span>
+<div data-screen-label="30b under review" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="NoticeCard" message="a third viewing didn&#39;t happen on your side. your account is on hold while a person looks at it. your chats stay open." facts="{{ noFacts }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="suspension" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · suspension - alternate</span>
+<div data-screen-label="30b suspension" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="NoticeCard" message="a person looked at your account. it&#39;s suspended for now. you won&#39;t get new matches, and households can&#39;t see you. if that changes, i&#39;ll tell you here." facts="{{ noFacts }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="revocation" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">30b · revocation - alternate</span>
+<div data-screen-label="30b revocation" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="NoticeCard" message="a person looked at your account again. your membership is over. if you think i got this wrong, reply here and a person will read it." facts="{{ noFacts }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
 </div>
 <dc-import name="TabBar" variant="finder" active="home" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
@@ -28,7 +85,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2540,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -37,10 +94,10 @@ class Component extends DCLogic {
     };
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
     const facts = [
-      { label: 'tue 1', value: "didn't happen" },
-      { label: 'sun 6', value: "didn't happen" }
+      { label: 'thu 26 · lev hair', value: "didn't happen" },
+      { label: 'sun 29 · old north', value: 'cancelled' }
     ];
-    return { theme, c: P[theme], facts };
+    return { theme, c: P[theme], facts, noFacts: [] };
   }
 }
 </script>

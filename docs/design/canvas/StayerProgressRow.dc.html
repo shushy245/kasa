@@ -19,7 +19,7 @@
 <span style="font-size: 13px; font-weight: {{ statusWeight }}; color: {{ statusColor }}">{{ status }}</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["done","hasn&#39;t opened it yet"],"default":"done"},"name":{"editor":"text","default":"tomer"},"slotId":{"editor":"text","default":"stayer-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":64}}'>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["done","hasn&#39;t opened it yet"],"default":"done"},"name":{"editor":"text","default":"tomer"},"person":{"editor":null},"slotId":{"editor":"text","default":"stayer-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":64}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -30,7 +30,7 @@ class Component extends DCLogic {
     const status = this.props.status ?? 'done';
     const done = status === 'done';
     return {
-      c, status, name: this.props.name ?? 'tomer', slotId: this.props.slotId ?? 'stayer-face',
+      c, status, name: this.props.person ?? this.props.name ?? 'tomer', slotId: this.props.slotId ?? 'stayer-face',
       statusColor: done ? c.positive : c.muted, statusWeight: done ? 500 : 440
     };
   }

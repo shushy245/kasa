@@ -16,7 +16,7 @@
 <span style="{{ chipStyle }}">{{ label }}</span>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["interested","considering","matched","viewing scheduled","review pending","pending their answer","waiting on the household","yours"],"default":"interested"},"days":{"editor":"int","min":1,"max":30,"default":2},"size":{"editor":"enum","options":["regular","small"],"default":"regular"},"onPhoto":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":260,"height":40}}'>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["interested","considering","matched","viewing scheduled","review pending","pending their answer","waiting on the household","yours","they said yes","resolved"],"default":"interested"},"days":{"editor":"int","min":1,"max":30,"default":2},"size":{"editor":"enum","options":["regular","small"],"default":"regular"},"onPhoto":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":260,"height":40}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -30,7 +30,7 @@ class Component extends DCLogic {
     const small = (this.props.size ?? 'regular') === 'small';
     let fill;
     if (s === 'interested') fill = `background: ${c.accent}; color: ${c.onAccent}; border: 1px solid ${c.accent};`;
-    else if (s === 'matched' || s === 'viewing scheduled' || s === 'yours') fill = `background: ${c.positive}; color: ${c.onAccent}; border: 1px solid ${c.positive};`;
+    else if (s === 'matched' || s === 'viewing scheduled' || s === 'yours' || s === 'they said yes') fill = `background: ${c.positive}; color: ${c.onAccent}; border: 1px solid ${c.positive};`;
     else fill = `background: ${c.raised}; color: ${c.text}; border: 1px solid ${this.props.onPhoto ? c.raised : c.hairline};`;
     const chipStyle = `font-size: ${small ? '10px' : '11px'}; font-weight: 500; border-radius: 12px; padding: ${small ? '4px 9px' : '5px 10px'}; white-space: nowrap; ${fill}`;
     return { label, chipStyle };

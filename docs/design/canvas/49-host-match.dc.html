@@ -26,7 +26,7 @@
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
 <dc-import name="HostCandidateCard" person="dana" intro="hi! i'm dana. i cook a lot and i'm out most days. your balcony looks like my kind of place." why-fits="cooks most nights, like tomer · out most days, quiet evenings in" worth-knowing="she'd like a fellow oleh in the flat, and there isn't one" remote-request="{{ false }}" link-applicant="{{ false }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-dana" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
-<p style="margin: 0; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">a pass is quiet - she hears "they went with someone else for the room - happens to everyone."</p>
+<p style="margin: 0; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">a pass is quiet - she hears "the florentin household went another way on this one. happens to everyone."</p>
 </div>
 </div>
 </section>
@@ -42,15 +42,15 @@
 <span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
-<dc-import name="HostCandidateCard" person="daniel" intro="" why-fits="quiet weeknights, early mornings · ₪3,400 all-in sits inside his range" worth-knowing="he can move in a week after the room's free, not on the day" remote-request="{{ false }}" link-applicant="{{ true }}" allergy-question="{{ true }}" finishing-profile="{{ false }}" slot-id="hm49-daniel" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+<dc-import name="HostCandidateCard" person="daniel" intro="" why-fits="someone's cooking, music on at 23:00 on a tuesday, like the flat · ₪3,400 all-in sits inside his range" worth-knowing="he can move in a week after the room's free, not on the day" remote-request="{{ false }}" link-applicant="{{ true }}" allergy-question="{{ true }}" finishing-profile="{{ false }}" slot-id="hm49-daniel" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
 </div>
 </div>
 </section>
 </sc-if>
 
 <sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
-<section aria-label="default, lena, a stayer's pass visible" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · default - lena · remote request · a stayer's pass visible</span>
+<section aria-label="default, lena" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · default - lena · remote request</span>
 <div data-screen-label="49 default lena" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
@@ -58,8 +58,24 @@
 <span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; padding: 0 4px; font-size: 13px; color: {{c.muted}}">rotem passed on this one</p>
-<dc-import name="HostCandidateCard" person="lena" intro="landing 20 january. i cook for whoever's around." why-fits="speaks english and russian, like the flat · cooks a lot" worth-knowing="still abroad, so she'd see it by video first" remote-request="{{ true }}" link-applicant="{{ false }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-lena" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+<dc-import name="HostCandidateCard" person="lena" intro="landing 20 january. i cook for whoever's around." why-fits="speaks english, like the flat · cooks a lot" worth-knowing="still abroad, so she'd see it by video first" remote-request="{{ true }}" link-applicant="{{ false }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-lena" theme="{{ theme }}" hint-size="340px,560px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k6 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="a stayer passed first" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · a stayer passed first - ido, before any invite</span>
+<div data-screen-label="49 stayer passed first" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">someone for your room</h1>
+<span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="HostCandidateCard" person="ido" intro="" resolved-line="rotem passed on ido, so i've let them know." remote-request="{{ false }}" link-applicant="{{ true }}" allergy-question="{{ false }}" finishing-profile="{{ false }}" slot-id="hm49-ido" theme="{{ theme }}" hint-size="340px,300px"></dc-import>
+<p style="margin: 0; font-size: 11px; line-height: 1.4; color: {{c.muted}}; text-align: center">a stayer's pass before any invite settles it for the whole household. nothing to invite, nothing to pass.</p>
 </div>
 </div>
 </section>
@@ -83,7 +99,7 @@
 
 <sc-if value="{{ s.k5 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="a stayer's pass ends an invite" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · a stayer's pass ends an invite, before booking</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">49 · a stayer's pass ends an invite, before booking - tamar</span>
 <div data-screen-label="49 stayer pass ends invite" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
@@ -91,7 +107,7 @@
 <span style="font-size: 13px; color: {{c.muted}}">one at a time · your room, your call</span>
 </div>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
-<dc-import name="ChatBubble" from="friend" text="rotem passed on daniel, so i've let him know. nothing was booked yet." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="rotem passed on tamar, so i've let her know. nothing was booked yet." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
 </div>
 </div>
 </section>
@@ -99,7 +115,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","dana"],"default":"all"},"$preview":{"width":2110,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","dana"],"default":"all"},"$preview":{"width":2540,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     return Object.assign(this.screenVals(), this.showVals());
@@ -113,7 +129,8 @@ class Component extends DCLogic {
     s.k3 = show === 'all';
     s.k4 = show === 'all';
     s.k5 = show === 'all';
-    return { show, s, rootW: show === 'all' ? 2110 : 390 };
+    s.k6 = show === 'all';
+    return { show, s, rootW: show === 'all' ? 2540 : 390 };
   }
   screenVals() {
     const P = {

@@ -13,10 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 2110px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="not live yet" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48b · not live yet</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48b · not live yet - no tab bar until the link is live</span>
 <div data-screen-label="48b not live yet" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
@@ -26,7 +26,6 @@
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
 <dc-import name="ChatBubble" from="friend" text="your link isn't live yet. still missing: approval · the dealbreakers" theme="{{ theme }}" hint-size="360px,88px"></dc-import>
 </div>
-<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
 </section>
 
@@ -48,6 +47,27 @@
 </div>
 </section>
 
+<section aria-label="sorting on habits too" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48b · sorting on habits too - rotem's done</span>
+<div data-screen-label="48b sorting on habits" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="your link's live. paste this into your post:" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="LinkCard" url="kasa.co/r/vitruv" count="0" theme="{{ theme }}" hint-size="360px,104px"></dc-import>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<dc-import name="StayerProgressRow" status="done" person="rotem" slot-id="hl48-rotem" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="StayerProgressRow" status="hasn't opened it yet" person="tomer" slot-id="hl48-tomer" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<dc-import name="ChatBubble" from="friend" text="tomer hasn't joined yet. i'm sorting on rotem's answers until he does." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
 <section aria-label="live, applicants" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48b · live - applicants, stayer progress</span>
 <div data-screen-label="48b live applicants" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
@@ -62,9 +82,25 @@
 <dc-import name="ChatBubble" from="friend" text="i'll sort everyone who comes through it." theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 <p style="margin: 0; padding: 0 4px; font-size: 15px; font-weight: 500">19 through your link</p>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<dc-import name="StayerProgressRow" status="hasn't opened it yet" slot-id="hl48-tomer" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="StayerProgressRow" status="done" person="rotem" slot-id="hl48-rotem" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="StayerProgressRow" status="done" person="tomer" slot-id="hl48-tomer" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 </div>
-<p style="margin: 0; padding: 0 4px; font-size: 13px; line-height: 1.35; color: {{c.muted}}">sorting on dealbreakers only until tomer does his part.</p>
+</div>
+<dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
+</div>
+</section>
+
+<section aria-label="paused, the room filled" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">48b · paused - the room filled</span>
+<div data-screen-label="48b paused" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="padding: 4px 20px 12px; border-bottom: 1px solid {{c.hairline}}; display: flex; flex-direction: column; gap: 3px">
+<h1 style="margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2">hosting</h1>
+<span style="font-size: 13px; color: {{c.muted}}">florentin · vitruv st</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 12px">
+<dc-import name="ChatBubble" from="friend" text="the room's filled, so i've paused your link. nobody new can apply through it." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+<dc-import name="LinkCard" url="kasa.co/r/vitruv" paused="{{ true }}" theme="{{ theme }}" hint-size="360px,76px"></dc-import>
 </div>
 <dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
@@ -72,7 +108,7 @@
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1250,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2110,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {

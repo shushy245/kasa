@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 1250px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 2540px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="invites" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">4 · invites - the share</span>
@@ -25,10 +25,31 @@
 <h2 style="margin: 0; font-weight: 480; font-size: 24px; line-height: 1.2">you've got 3 invites</h2>
 <p style="margin: 0; font-size: 15px; line-height: 1.35; color: {{c.muted}}">your name goes on this one.</p>
 </div>
-<dc-import name="WhatsappFrame" message="dana vouched for you on kasa. it's how i found my place." showLink="{{ no }}" time="18:40" theme="{{ theme }}" hint-size="360px,380px"></dc-import>
+<dc-import name="WhatsappFrame" message="dana vouched for you on kasa. it's how i'm finding my place." showLink="{{ no }}" time="18:40" theme="{{ theme }}" hint-size="360px,380px"></dc-import>
 </div>
 <div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
 <dc-import name="Button" variant="primary" label="send on whatsapp" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+<dc-import name="Button" variant="secondary" label="ask for more" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="all used" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">4 · invites - all used (wed 9 dec)</span>
+<div data-screen-label="4 all used" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="invites" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px">
+<h2 style="margin: 0; font-weight: 480; font-size: 24px; line-height: 1.2">all 3 invites are out</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.35; color: {{c.muted}}">camille and two more have your name on them.</p>
+</div>
+<h2 style="margin: 8px 0 0; padding: 0 4px; font-size: 13px; font-weight: 440; color: {{c.muted}}">vouch history</h2>
+<dc-import name="ListRow" title="noa vouched for you" caption="november 2026 · that's how you got in" action="" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="you vouched for camille" caption="sent tue 8 dec · hasn't joined yet" action="" muted="true" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="you vouched for 2 more" caption="sent wed 9 dec · haven't joined yet" action="" muted="true" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
 <dc-import name="Button" variant="secondary" label="ask for more" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
 </div>
 </div>
@@ -41,8 +62,25 @@
 <dc-import name="MicroChrome" part="back header" title="invites" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; padding: 0 4px; font-size: 13px; font-weight: 440; color: {{c.muted}}">vouch history</h2>
-<dc-import name="ListRow" title="shalev vouched for you" caption="that's how you got in · march 2026" action="" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="noa vouched for you" caption="november 2026 · that's how you got in" action="" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 <dc-import name="ListRow" title="you haven't vouched for anyone yet" caption="" action="" muted="true" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
+<dc-import name="Button" variant="secondary" label="ask for more" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="an invitee joined" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">4 · invites - an invitee joined: camille (thu 10 dec)</span>
+<div data-screen-label="4 invitee joined" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="invites" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; padding: 0 4px; font-size: 13px; font-weight: 440; color: {{c.muted}}">vouch history</h2>
+<dc-import name="ListRow" title="noa vouched for you" caption="november 2026 · that's how you got in" action="" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="you vouched for camille" caption="joined thu 10 dec · your name's on her profile" action="" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
+<dc-import name="ListRow" title="you vouched for 2 more" caption="sent wed 9 dec · haven't joined yet" action="" muted="true" theme="{{ theme }}" hint-size="360px,64px"></dc-import>
 </div>
 <div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
 <dc-import name="Button" variant="secondary" label="ask for more" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
@@ -62,9 +100,24 @@
 </div>
 </section>
 
+<section aria-label="more given" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">4 · ask for more - more given (alternate)</span>
+<div data-screen-label="4 more given" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="invites" theme="{{ theme }}" hint-size="390px,61px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 16px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px">
+<dc-import name="ChatBubble" from="member" text="ask for more" theme="{{ theme }}" hint-size="360px,52px"></dc-import>
+<dc-import name="ChatBubble" from="friend" text="both of them joined. here are more. your name goes on these too." theme="{{ theme }}" hint-size="360px,88px"></dc-import>
+</div>
+<div style="padding: 12px 15px 16px; display: flex; flex-direction: column; gap: 8px">
+<dc-import name="Button" variant="primary" label="send on whatsapp" theme="{{ theme }}" hint-size="360px,48px"></dc-import>
+</div>
+</div>
+</section>
+
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1250,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":2540,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {

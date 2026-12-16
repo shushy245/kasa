@@ -13,16 +13,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;family=Frank+Ruhl+Libre:wght@300..700&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 170px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; font-family: Fraunces, 'Frank Ruhl Libre', serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div dir="{{ dir }}" style="width: 170px; box-sizing: border-box; background: {{c.raised}}; border: 1px solid {{c.hairline}}; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; font-family: {{ font }}; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 <image-slot id="{{ slotId }}" shape="circle" placeholder="face" style="width: 56px; height: 56px; display: block"></image-slot>
 <span style="font-size: 15px; font-weight: 500">{{ name }}</span>
-<span style="font-size: 12px; color: {{c.muted}}">viewed thursday</span>
-<span style="{{ answerStyle }}"><sc-if value="{{ wants }}" hint-placeholder-val="{{ true }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.positive}}; flex: none"></span></sc-if>{{ answer }}</span>
-<button type="button" onClick="{{ onInvite }}" style="width: 100%; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 10px 6px; min-height: 44px; cursor: pointer">invite them in</button>
-<button type="button" onClick="{{ onOther }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 12px; background: none; color: {{c.muted}}; border: none; padding: 2px 6px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">went another way</button>
+<span style="font-size: 12px; color: {{c.muted}}">{{ viewed }}</span>
+<span style="{{ answerStyle }}"><sc-if value="{{ wants }}" hint-placeholder-val="{{ true }}"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{c.positive}}; flex: none"></span></sc-if>{{ answerLabel }}</span>
+<sc-if value="{{ canDecide }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ onInvite }}" style="width: 100%; font-family: inherit; font-variation-settings: inherit; font-size: 13px; font-weight: 500; background: {{c.accent}}; color: {{c.onAccent}}; border: none; border-radius: 12px; padding: 10px 6px; min-height: 44px; cursor: pointer">{{ inviteLabel }}</button>
+<button type="button" onClick="{{ onOther }}" style="font-family: inherit; font-variation-settings: inherit; font-size: 12px; background: none; color: {{c.muted}}; border: none; padding: 2px 6px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px">{{ otherLabel }}</button>
+</sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"answer":{"editor":"enum","options":["wants it","needs a day","hasn&#39;t answered yet"],"default":"wants it"},"name":{"editor":"text","default":"dana"},"person":{"editor":null},"slotId":{"editor":"text","default":"verdict-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onInvite":{"editor":null},"onOther":{"editor":null},"$preview":{"width":170,"height":250}}'>
+<script type="text/x-dc" data-dc-script data-props='{"answer":{"editor":"enum","options":["wants it","needs a day","hasn&#39;t answered yet","went another way"],"default":"wants it"},"viewed":{"editor":"text","default":"viewed wednesday"},"decide":{"editor":"boolean","default":true},"dir":{"editor":"enum","options":["ltr","rtl"],"default":"ltr"},"name":{"editor":"text","default":"dana"},"person":{"editor":null},"slotId":{"editor":"text","default":"verdict-face"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"onInvite":{"editor":null},"onOther":{"editor":null},"$preview":{"width":170,"height":250}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -33,8 +35,13 @@ class Component extends DCLogic {
     const answer = this.props.answer ?? 'wants it';
     const wants = answer === 'wants it';
     const answerStyle = `display: inline-flex; align-items: center; gap: 6px; font-size: 12px; border: 1px solid ${c.hairline}; border-radius: 12px; padding: 5px 10px; ` + (wants ? `color: ${c.positive}; font-weight: 500;` : `color: ${c.muted};`);
+    const left = answer === 'went another way';
+    const rtl = this.props.dir === 'rtl';
+    const HE = { 'wants it': 'רוצה את החדר', 'needs a day': 'עוד יום לחשוב', "hasn't answered yet": 'אין תשובה עדיין', 'went another way': 'לא הפעם' };
     return {
-      c, answer, wants, answerStyle, name: this.props.person ?? this.props.name ?? 'dana', slotId: this.props.slotId ?? 'verdict-face',
+      c, answer, wants, answerLabel: rtl ? (HE[answer] ?? answer) : answer,
+      inviteLabel: rtl ? 'להציע את החדר' : 'invite them in', otherLabel: rtl ? 'בחרנו אחרת' : 'went another way',
+      dir: rtl ? 'rtl' : 'ltr', font: rtl ? "'Frank Ruhl Libre', serif" : "Fraunces, 'Frank Ruhl Libre', serif", viewed: this.props.viewed ?? 'viewed wednesday', canDecide: (this.props.decide ?? true) !== false && !left, answerStyle, name: this.props.person ?? this.props.name ?? 'dana', slotId: this.props.slotId ?? 'verdict-face',
       onInvite: this.props.onInvite ?? (() => {}), onOther: this.props.onOther ?? (() => {})
     };
   }

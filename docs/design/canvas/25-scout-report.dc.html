@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 390px; height: 1180px; display: flex; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: 820px; height: 1240px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
 <section aria-label="the scout report, old north" style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">25 · the scout report - old north · equal weight · no score anywhere</span>
@@ -36,14 +36,39 @@
 </div>
 </div>
 
-<dc-import name="Expander" title="the full picture" open="{{ false }}" theme="{{ theme }}" hint-size="100%,48px"></dc-import>
+<dc-import name="Expander" title="the full picture" content="{{ fullPicture }}" open="{{ false }}" theme="{{ theme }}" hint-size="100%,48px"></dc-import>
+<dc-import name="ReportEntry" href="#report-25" theme="{{ theme }}" hint-size="360px,44px"></dc-import>
+</div>
+</div>
+</section>
+
+<section aria-label="the scout report, no background in common" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">25 · no background in common - lev hair</span>
+<div data-screen-label="25 no background in common" style="width: 390px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="lev hair · off king george" subtitle="what i see for you here" theme="{{ theme }}" hint-size="390px,74px"></dc-import>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 12px 15px 24px">
+<div style="display: flex; gap: 11px; align-items: flex-start">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: #e07a5f; display: flex; align-items: center; justify-content: center; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fdf8f0" stroke-width="2" stroke-linejoin="round"><path d="M4 11 L12 4.5 L20 11 V19.5 H4 Z"></path></svg></span>
+<p style="margin: 0; font-weight: 480; font-size: 16px; line-height: 1.35">i weighed this one honestly - here's the good and the real, side by side.</p>
+</div>
+
+<dc-import name="ScoutReport" kind="why it fits" items="{{ fitsLev }}" theme="{{ theme }}" hint-size="360px,380px"></dc-import>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<dc-import name="ScoutReport" kind="worth knowing" items="{{ worthLev }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+</div>
+
+<dc-import name="Expander" title="the full picture" content="{{ fullPictureLev }}" open="{{ false }}" theme="{{ theme }}" hint-size="100%,48px"></dc-import>
+<dc-import name="ReportEntry" href="#report-25-lev-hair" theme="{{ theme }}" hint-size="360px,44px"></dc-import>
 </div>
 </div>
 </section>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":1180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":820,"height":1240}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -61,10 +86,39 @@ class Component extends DCLogic {
         'shira studied at tau too',
         'noa vouched for both of you'
       ],
+      fullPicture: [
+        '₪3,900 each, all-in: rent ₪3,350 · arnona ₪220 · building fee ₪110 · utilities ~₪220',
+        '4 bedrooms, 2 open, both free from mon 1 feb',
+        '3rd floor, an elevator, a balcony on the street',
+        'walking: the beach 12 min · gan meir 30 · tel aviv university 45 · light rail 25 · bus 2 · supermarket 2 · nearest public shelter 4',
+        'a mamad in the flat',
+        'the landlord asks for guarantors',
+        'yuval and shira are staying'
+      ].join('\n'),
+      fullPictureLev: [
+        '₪4,200 all-in: rent ₪3,650 · arnona ₪230 · building fee ₪90 · utilities ~₪230',
+        '3 bedrooms, 1 open, free from mon 15 feb',
+        '1st floor, a renovated kitchen, a tiny mirpeset',
+        'walking: the beach 13 min · gan meir 3 · tel aviv university 1h 20 · light rail 5 · bus 1 · supermarket 2 · nearest public shelter 3',
+        'a protected space on the floor',
+        'the landlord asks for a deposit or a bank guarantee',
+        'ariel and dan are staying'
+      ].join('\n'),
+      fitsLev: [
+        '3 min walk to gan meir, one of your anchors',
+        '13 min walk to the beach you asked for',
+        '₪4,200 all-in, inside your line',
+        "a renovated kitchen, and dan's a chef"
+      ],
+      worthLev: [
+        'dan works nights',
+        "a tiny mirpeset, not a real balcony. you said a balcony's worth paying for",
+        'tree nuts in the kitchen'
+      ],
       worth: [
-        "two rooms open - they'd love a pair, and you're searching solo",
+        "two rooms open, and you're searching solo. they're fine either way",
         "yuval's an early riser and you're a 23:00-kitchen person",
-        "no fellow-olim in the flat, and you said you'd prefer that",
+        "no fellow olim in the flat. you said that's nice, not important",
         "the landlord wants a guarantor. you don't have one - a digital guarantee covers it, and i'll set it up."
       ]
     };

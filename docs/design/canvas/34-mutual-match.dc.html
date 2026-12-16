@@ -13,19 +13,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}</style>
 </helmet>
-<div style="width: 820px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
+<div style="width: {{ rootW }}px; height: 872px; display: flex; gap: 40px; align-items: flex-start; font-family: Fraunces, serif; font-variation-settings: 'SOFT' 100, 'WONK' 0; font-weight: 440; color: {{c.text}}">
 
+<sc-if value="{{ s.k1 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="finder side" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · finder side - slots inline, one tap books</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · finder side - dana, tue 24 nov · one tap books</span>
 <div data-screen-label="34 mutual match finder" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 15px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 0 10px">
-<h1 style="margin: 0; font-weight: 480; font-size: 32px; line-height: 1.2">you're both in.</h1>
+<h1 style="margin: 0; font-weight: 480; font-size: 32px; line-height: 1.2">it's mutual.</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.4; color: {{c.muted}}">here's when they're free, pick one and it's booked. or just say hi first.</p>
 </div>
 <dc-import name="RevealCard" listing="florentin" theme="{{ theme }}" hint-size="340px,220px"></dc-import>
-<dc-import name="InlineScheduling" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
+<dc-import name="InlineScheduling" slots="{{ danaSlots }}" selected="none" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,200px"></dc-import>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
 <dc-import name="Button" variant="quiet" label="say hi" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="80px,44px"></dc-import>
 <span style="font-size: 11px; color: {{c.muted}}">the address unlocks once it's booked</span>
@@ -34,22 +35,55 @@
 </div>
 </section>
 
+</sc-if>
+
+<sc-if value="{{ s.k2 }}" hint-placeholder-val="{{ true }}">
 <section aria-label="host side" style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · host side</span>
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · host side - noam, tue 24 nov</span>
 <div data-screen-label="34 mutual match host" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
 <dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
 <div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 24px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center">
 <dc-import name="Avatar" size="56" slot-id="mm34-dana" theme="{{ theme }}" hint-size="56px,56px"></dc-import>
-<h1 style="margin: 0; font-weight: 480; font-size: 32px; line-height: 1.2">you're both in.</h1>
+<h1 style="margin: 0; font-weight: 480; font-size: 32px; line-height: 1.2">it's mutual.</h1>
 <p style="margin: 0; font-size: 15px; line-height: 1.4; color: {{c.muted}}">they can see your slots and the chat's open.</p>
 </div>
 <dc-import name="TabBar" variant="host" active="hosting" theme="{{ theme }}" hint-size="390px,84px"></dc-import>
 </div>
 </section>
+</sc-if>
+
+<sc-if value="{{ s.k3 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="slot gone" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · slot gone - dana, thu 26 nov, 21:10</span>
+<div data-screen-label="34 slot gone" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<dc-import name="MicroChrome" part="back header" title="florentin · tomer &amp; rotem" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 14px 15px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+<dc-import name="InlineScheduling" selected="none" gone="tue 1 · 19:30" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,260px"></dc-import>
+</div>
+<dc-import name="MicroChrome" part="message input" theme="{{ theme }}" hint-size="390px,60px"></dc-import>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ s.k4 }}" hint-placeholder-val="{{ true }}">
+<section aria-label="no slots published" style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: ui-monospace, monospace; font-size: 11px; color: {{c.muted}}">34 · no slots published - lena, old north, mon 30 nov</span>
+<div data-screen-label="34 no slots published" style="width: 390px; height: 844px; box-sizing: border-box; background: {{c.bg}}; border: 1px solid {{c.hairline}}; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column">
+<dc-import name="MicroChrome" part="status bar" theme="{{ theme }}" hint-size="390px,54px"></dc-import>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 15px 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px">
+<h1 style="margin: 0; font-weight: 480; font-size: 32px; line-height: 1.2">it's mutual.</h1>
+<dc-import name="RevealCard" listing="old north" theme="{{ theme }}" hint-size="340px,220px"></dc-import>
+<dc-import name="InlineScheduling" heading="" slots="{{ noSlots }}" booked="{{ false }}" theme="{{ theme }}" hint-size="360px,90px"></dc-import>
+<dc-import name="Button" variant="quiet" label="say hi" href="32-chat-thread.dc.html" theme="{{ theme }}" hint-size="80px,44px"></dc-import>
+</div>
+</div>
+</section>
+</sc-if>
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":820,"height":872}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"show":{"editor":"enum","options":["all","mutual"],"default":"all"},"$preview":{"width":1680,"height":872}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -57,7 +91,13 @@ class Component extends DCLogic {
       dark: { bg: '#262624', text: '#ede7dc', muted: '#9c968a', hairline: '#454138' }
     };
     const theme = this.props.theme === 'dark' ? 'dark' : 'light';
-    return { theme, c: P[theme] };
+    const show = this.props.show ?? 'all';
+    const all = show === 'all';
+    return {
+      theme, c: P[theme], show, rootW: all ? 1680 : 820,
+      s: { k1: true, k2: true, k3: all, k4: all },
+      danaSlots: ['wed 25 · 19:00', 'mon 30 · 19:00', 'tue 1 · 19:30', 'wed 2 · 19:00'], noSlots: []
+    };
   }
 }
 </script>

@@ -17,8 +17,8 @@
 <image-slot id="household-photo" shape="rect" placeholder="florentin - warm light, plants, tile floors" style="width: 100%; height: 104px; display: block"></image-slot>
 <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<span style="font-size: 17px; font-weight: 500">florentin · vitruv st</span>
-<span style="font-size: 13px; color: {{c.muted}}">vitruv 12, 2nd floor · 3br</span>
+<sc-if value="{{ hasTitle }}" hint-placeholder-val="{{ true }}"><span style="font-size: 17px; font-weight: 500">{{ title }}</span></sc-if>
+<sc-if value="{{ hasAddress }}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: {{c.muted}}">{{ addressLine }}</span></sc-if>
 </div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ people }}" as="p" hint-placeholder-count="3">
@@ -40,7 +40,7 @@
 </div>
 </article>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"stayers":{"editor":null,"default":["tomer","rotem"]},"leaver":{"editor":"text","default":"noam"},"roomsLine":{"editor":"text","default":"one room open"},"pendingStayer":{"editor":"enum","options":["none","tomer","rotem"],"default":"rotem"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":290}}'>
+<script type="text/x-dc" data-dc-script data-props='{"stayers":{"editor":null,"default":["tomer","rotem"]},"leaver":{"editor":"text","default":"noam"},"roomsLine":{"editor":"text","default":"one room open"},"pendingStayer":{"editor":"enum","options":["none","tomer","rotem"],"default":"rotem"},"title":{"editor":"text","default":"florentin · vitruv st"},"addressLine":{"editor":"text","default":"vitruv 12, 2nd floor · 3br"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":360,"height":290}}'>
 class Component extends DCLogic {
   renderVals() {
     const P = {
@@ -55,7 +55,9 @@ class Component extends DCLogic {
     const people = list.map(([name, role]) => ({
       name, role, slot: 'household-' + name, pending: name === pend, joined: name !== pend
     }));
-    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], people, roomsLine: this.props.roomsLine ?? 'one room open' };
+    const title = this.props.title ?? 'florentin · vitruv st';
+    const addressLine = this.props.addressLine ?? 'vitruv 12, 2nd floor · 3br';
+    return { c: P[this.props.theme === 'dark' ? 'dark' : 'light'], people, roomsLine: this.props.roomsLine ?? 'one room open', title, addressLine, hasTitle: title !== '', hasAddress: addressLine !== '' };
   }
 }
 </script>
