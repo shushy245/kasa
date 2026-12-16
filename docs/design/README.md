@@ -24,5 +24,5 @@ each `.dc.html` is plain html with inline styles, `{{ }}` bindings, `<sc-if>` / 
 - it is the visual and copy reference for every [mvp] screen. behaviour comes from the bible and the screens spec. where the design and the bible disagree, the bible wins.
 - copy on screens is english, with one hebrew artboard per page. hebrew copy for everything else is written per language at build (bible §14), never translated.
 - photos are labelled slots. real photos come later.
-- the fixes listed in `docs/product/working-state.md` §4.11 are applied in code, not here.
+- `docs/product/working-state.md` §4.11 lists only what has no place on a canvas: real data in place of seed values, and the real device's status bar.
 - four components keep a bracketed default (the expander's is now empty) (`[the ping]`, `[the friend's line]` ...). every screen overrides it or keeps it hidden. `props_check.py` reports them; that's expected.

@@ -65,5 +65,5 @@ the same list is in `workplan.md` §1b, numbered the same, with each answer plac
 
 - the brief names `prototype_qa.md`, but its §7 run 2 exists only in `prototype_qa_v2.md` in the same folder; i read run 2 there. the repo should get the v2 file.
 - 41's canvas phone numbers look real; the fixtures use 050-000-00xx (0.7).
-- `docs/design/README.md` says the §4.11 fixes are "applied in code, not here". the file is hashed in `SHA256SUMS`, so it changes on the canvas and in a re-export, not in the repo. new wording: "`docs/product/working-state.md` §4.11 lists only what has no place on a canvas: real data in place of seed values, and the real device's status bar."
-- the project's bible needs two changes from shalev: §12.6's check-ins count from the move-in date (question 7), and a [traffic] line for an approximate transit time on walks over 20 minutes (question 9).
+- done 16 december 2026 (re-exported): `docs/design/README.md` said the §4.11 fixes are "applied in code, not here". the file is hashed in `SHA256SUMS`, so it changes on the canvas and in a re-export, not in the repo. new wording: "`docs/product/working-state.md` §4.11 lists only what has no place on a canvas: real data in place of seed values, and the real device's status bar."
+- done 16 december 2026 (bible v3.3, canvas re-export): the project's bible needed two changes: §12.6's check-ins count from the move-in date (question 7), and a [traffic] line for an approximate transit time on walks over 20 minutes (question 9).

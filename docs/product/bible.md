@@ -1,6 +1,6 @@
-# kasa - the product bible, v3.2
+# kasa - the product bible, v3.3
 
-**status: final and reconciled, v3.2.** every item in this document is a decision, not an option. the only exceptions live in §22, the deferred-decisions ledger, and §23, the traffic ledger. both list items that are parked on purpose, each with a revisit trigger, so nothing silently vanishes. this document is the full product vision and the single source of truth for designing kasa's interface.
+**status: final and reconciled, v3.3.** every item in this document is a decision, not an option. the only exceptions live in §22, the deferred-decisions ledger, and §23, the traffic ledger. both list items that are parked on purpose, each with a revisit trigger, so nothing silently vanishes. this document is the full product vision and the single source of truth for designing kasa's interface.
 
 **how to read v3: one bible, two layers.** every section, mechanic and screen carries a tag.
 
@@ -10,6 +10,10 @@
 a tag on a section heading covers everything inside it, unless an item carries its own tag. no design or build work happens on a [traffic] item before its trigger fires (§21). an mvp build brief is derived from this file at the design-prompt stage. it is never a second bible.
 
 **what v1 is, plainly:** a free host tool, a free finder conversation, and one paid human service (the abroad service, §16.4). everything else in this document waits for traffic.
+
+**what changed in v3.3, from v3.2.** the workplan revision approved on 16 december 2026 settled two open seed questions (`claude/seed_story` §9). both are applied here.
+- the 30 and 90 day whatsapp check-ins count from the move-in date, not from match-confirmed, so "settled in?" never arrives before the move. match-confirmed copies the listing's move-in date onto the match. if that date changes before a check-in fires, the check-in moves with it (§11.5, §12.6, §20).
+- a new [traffic] item: when a walk to an anchor is over 20 minutes, the card also shows an approximate public-transport time next to the walking time. it says "about", and why that doesn't break the friend-never-lies law is in §9.2. the mvp stays walking only (§8.2, §8.3, §9.2, [traffic · §23.23]).
 
 **what changed in v3.2, from v3.1.** the prototype qa (13 december 2026, `claude/prototype_qa` §4) put five questions to shalev, and one more came up while the seed story was written (`claude/seed_story`). all are decided and applied here.
 - "you're in their tray now" (screen 37, after the finder's *let's do it*) is the one use of "you're in" besides acceptance. a variant like "you're both in" counts as a use, so mutual match (screen 34) says "it's mutual." (§4.2, §5 rule 4, §19, §21).
@@ -401,7 +405,7 @@ the moment after the door is the demo of the thing the member just joined, and i
 - **anchors live in onboarding and in profile.** the real places that matter to a member are collected in §7.3 and editable at any time from profile. they are matching inputs and the reference points for every derived distance (§9.2).
 - **the map is a view toggle on home**, not a destination. [traffic · §23.8] it shows the member's own shortlist positioned against their own anchors. it never renders inventory the member has not been matched to.
 - **the honest answer to curiosity.** [traffic · §23.8] tapping an area with nothing in it returns a fact rather than an empty map: *"nothing in your range there right now - i'm watching it."*
-- **spatial understanding lives on the card.** every shortlist card and listing carries computed walking times to that member's own anchors, which is more useful to a newcomer than a map they must interpret. in mvp this is the whole of kasa's spatial design.
+- **spatial understanding lives on the card.** every shortlist card and listing carries computed walking times to that member's own anchors, which is more useful to a newcomer than a map they must interpret. in mvp this is the whole of kasa's spatial design. a walk over 20 minutes to an anchor later gets an approximate transit time beside it (§9.2, [traffic · §23.23]).
 - strictly city-scoped: a member sees exactly one city (§15).
 
 ### 8.3 listing detail
@@ -410,7 +414,7 @@ the moment after the door is the demo of the thing the member just joined, and i
 - **mandatory video walkthrough** on every listing, no exceptions. newcomers are taught that refusing a video tour is a scam sign.
 - embedded dynamic google street view.
 - **rent shown as a full breakdown including utilities and bills**, never just a number.
-- **derived location facts, computed and uneditable** (§9.2): walking time to each of the viewer's anchors, to the nearest light-rail and bus stops, to a supermarket, and to the nearest public shelter. real routing, walking mode, door to door. a distance that can't be computed doesn't appear.
+- **derived location facts, computed and uneditable** (§9.2): walking time to each of the viewer's anchors, to the nearest light-rail and bus stops, to a supermarket, and to the nearest public shelter. real routing, walking mode, door to door. a distance that can't be computed doesn't appear. a walk over 20 minutes to an anchor later gets an approximate transit time beside it ([traffic · §23.23]).
 - **the protected space, stated plainly:** mamad in the flat, protected space on the floor, shelter in the building, or none. a claimed mamad is confirmed in the video (§9.2).
 - **what the landlord asks of a new tenant:** guarantors, a promissory note, a deposit or bank guarantee, or nothing extra (§9.2 tier 3). where it doesn't fit the viewer's guarantee answer, the worth-knowing line and the partner path (§7.3), once the partner is signed.
 - **the kitchen allergens**, where declared (§9.2 tier 3).
@@ -533,6 +537,8 @@ the wizard is not a form the host fills. it is three different kinds of field wi
 - neighborhood and zone assignment
 - **there is no free-text field anywhere in which a host can claim proximity to anything.** the claim either computes or does not appear.
 - **derived numbers carry the platform's authority, so they must be exact:** real routing, walking mode, door to door. a generous computed number is a worse lie than a host's exaggeration (§3).
+- **an approximate transit time for a far anchor.** [traffic · §23.23] when the walk to an anchor is over 20 minutes, the card also shows an approximate public-transport time next to the walking time, worded as approximate: *"about 25 min by bus."* in mvp the card shows the walking time only.
+  - **why "about" doesn't break the friend-never-lies law (§3).** the law is about what a number claims. a walking time claims to be exact, so it must be. a bus time can't be exact: the wait and the traffic change it on every trip, and kasa doesn't know when the member leaves. "about" states its real precision, so it claims nothing it can't keep. it sits next to the exact walk, never in its place, and it is still derived from real routing, never typed by a host. how it is rounded is set at the build.
 
 **tier 2 - verified. the host claims it; the video or the labeled photos confirm it.**
 - balcony, roof access, elevator, furnished state, aircon, laundry, storage, the state of the kitchen
@@ -647,7 +653,7 @@ late cancellations are visible, attributable events. **in mvp, a cancellation le
 
 ### 11.5 the handoff - match confirmed, and the exit doors
 
-when both sides say "let's do it," the **match-confirmed** event fires: kasa ceremonially exchanges contact details (this is the moment phone numbers move, §5.2), triggers the closing flow (§12.4), and starts the outcome loop clock (§12.6).
+when both sides say "let's do it," the **match-confirmed** event fires: kasa ceremonially exchanges contact details (this is the moment phone numbers move, §5.2), triggers the closing flow (§12.4), and copies the listing's move-in date onto the match. the outcome loop's check-ins count from that date, not from this moment (§12.6).
 
 **full names are exchanged at the handoff.** this is the first and only place they appear. each member gives their full name at the handoff, and it is shown on the handoff screen only. it is the name the member gives, never labelled as a verified legal name, because kasa verifies phones, not ids (§13). the reasons: airbnb runs exactly this pattern (first names before booking, full name after); the surname would arrive on a whatsapp contact card seconds later anyway; the landlord needs the new name for the lease swap, and so does the guarantee partner; and both sides have already said yes, so a surname can't move the match. (resolved from §22.2.)
 
@@ -737,7 +743,7 @@ the app is transactional; **the reputation graph is permanent.** two years later
 
 viewings prove etiquette; outcomes prove the promise. kasa closes the gap with reviews and only reviews. **no behavior is ever inferred into an outcome signal.**
 
-- **the whatsapp check-in.** [mvp] at 30 and 90 days after match-confirmed, kasa messages the member on whatsapp: "settled in? how's the apartment treating you?" the reply happens entirely in the whatsapp thread. **the first question doubles as the moved-in check:** if the deal fell through, the member gets quiet reactivation with priority, no drama, no second onboarding.
+- **the whatsapp check-in.** [mvp] at 30 and 90 days after the move-in date, kasa messages the member on whatsapp: "settled in? how's the apartment treating you?" the reply happens entirely in the whatsapp thread. **the check-ins count from the move-in date, never from match-confirmed**, so "settled in?" never arrives before the move. the date is the listing's move-in date, copied onto the match at the handoff (§11.5). either side can change it until a check-in fires, and the check-in moves with it. **the first question doubles as the moved-in check:** if the deal fell through, the member gets quiet reactivation with priority, no drama, no second onboarding.
 - **the annual household ping.** [traffic · §23.11] once a year, kasa messages the household on the same channel: *"still all three of you in vitruv? anyone moving?"* one message, no app surface, no metric attached. **its purpose is supply, not engagement**: it catches the exact moment a room opens, which is the only moment a household is worth anything to the marketplace. a household that stayed reachable posts its open room in thirty seconds; a household that went dark posts on facebook.
 - **the rejoin retrospective (§7.4).** [traffic · §23.18] mandatory, conversational, the first stop when a past member returns.
 - **rails-vertical outcomes** [traffic · §23.3] arrive on their own: an active rent stream is a living match.
@@ -1019,8 +1025,8 @@ screens added in v2.5 and v3 carry letter suffixes, so existing numbers, which o
 - **abroad service order** [mvp] - member, price, scout visits used (cap 3), activation date (move-in minus 30 days), state; recorded by hand in mvp
 - **review** [mvp] - 3 structured neutral-worded ratings + optional line, **sealed**, **direction (finder on household | host on finder, whose row 2 asks about the profile)**, channel (in-app | whatsapp link), decay weighting; feeds habit profiles and the strike rules. *[traffic · §23.1]:* feeds the elo
 - **verdict** [mvp] - party, listing, decision, decided by (for households: the stayer), timestamp, **visible in the household tray (let's do it | need a day | not answered)**, **grace window (finder: 72 hours after the viewing; household: 72 hours after the finder's let's do it)**, **nudge state**. *[traffic · §23.2]:* dual-tap resolution for duos
-- **match-confirmed** [mvp] - the handoff event: parties, listing, slot, date, contacts exchanged, **full names exchanged (as given)**; free in the roommate vertical, forever
-- **outcome record** [mvp] - whatsapp check-in responses (30/90 days), rails tenancy state. review-sourced only; never inferred. *[traffic · §23.11]:* annual household ping responses. *[traffic · §23.18]:* rejoin retrospective
+- **match-confirmed** [mvp] - the handoff event: parties, listing, slot, date, contacts exchanged, **full names exchanged (as given)**, **move-in date (copied from the listing, changeable by either side until a check-in fires; the check-ins count from it)**; free in the roommate vertical, forever
+- **outcome record** [mvp] - whatsapp check-in responses (30/90 days after the move-in date), rails tenancy state. review-sourced only; never inferred. *[traffic · §23.11]:* annual household ping responses. *[traffic · §23.18]:* rejoin retrospective
 - **guarantee path** [mvp] - member, listing, the landlord's ask, partner hand-off state, **partner signed (the promise copy waits on it)**, no commission field
 - **onboarding act event** [mvp] - member or host, act, started, finished. the kill line's measure (§7)
 - **contract / tenancy** [traffic · §23.3]
@@ -1161,3 +1167,4 @@ every [traffic] item in this bible points here. each trigger is numeric and meas
 | 20 | **live-guided filming** | §9.2, screen 47 | **concierge filming passes 20 listings a month** |
 | 21 | **the partner entry screen** | §5.4.2, screen 3 | **5 partner organisations hold invite pools** |
 | 22 | **admin-created roommate profiles and join-confirmation** | §10.1, screen 44 | **20% of stayer links are unfinished 3 days after they're sent** |
+| 23 | **the approximate transit time** next to a walk over 20 minutes to an anchor | §8.2, §8.3, §9.2 | **20% of reveals in one month show a walk over 20 minutes to one of the member's anchors** |
