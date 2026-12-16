@@ -1,5 +1,22 @@
 # the mvp journey map
 
+> **names and dates: read `claude/seed_story` first** (added 13 december 2026). the canvas cast is canonical (`claude/prototype_qa` §4). this map keeps its three lanes as the walk-through of the joins, but for any name, date or number the seed story wins.
+>
+> | here | in the canvas and the seed |
+> |---|---|
+> | yuval, the leaver at vitruv 4 | **noam**, the leaver at vitruv 12. the canvas's yuval is someone else: an old north stayer |
+> | maya, the stayer who answers first | **rotem** |
+> | omer, the slow stayer | **tomer**, who joins two days after rotem |
+> | lena: lands 25 mar, moves in 8 apr, search from 9 mar, cat allergy | **lena**: lands wed 20 jan, moves in tue 2 feb, search from sun 3 jan, no allergy (rotem has a cat). she sees florentin by live video and finds home at old north after a scout visit |
+> | daniel, the link applicant | **daniel**, same role |
+> | noa, who vouches for lena | **noa**, who vouches for lena, dana and shira |
+> | (no main finder at florentin) | **dana**, who gets the florentin room |
+> | 20 feb - 8 may | sep 2026 - feb 2027. today is tue 1 dec 2026 |
+> | link live 1 mar · listing in matching 5 mar · mutual match 7 mar · match-confirmed 13 mar | wed 18 nov · mon 23 nov · tue 24 nov (dana) · tue 8 dec (dana) |
+> | 12 days to fill, against about 35 | 20 days, against about five weeks |
+>
+> copy in the lanes predates bible v3.2: mutual match now says "it's mutual.", never "you're both in." (§5 rule 4).
+
 **companion to bible v3 and `claude/mvp_screens_spec`.** it walks three people through the mvp, a to z, on one shared timeline: a host who is leaving, a roommate who is staying, and a newcomer searching from abroad. every step names its screen (bible §19 numbering) and the bible section that governs it. it replaces the obsolete `kasa_journey_map.md`, for the mvp only.
 
 **what it is for.** a screen spec shows each screen alone. this shows the joins: where one person's tap is another person's ping, where a handshake has both sides live, and where someone waits. stage 6 designs against it, and v0 tests against it.
@@ -22,25 +39,25 @@
 
 ## the shared timeline
 
-| date    | lena                                            | yuval                                                        | maya                          |
-| ------- | ----------------------------------------------- | ------------------------------------------------------------ | ----------------------------- |
-| 20 feb  | noa sends her an invite                         |                                                              |                               |
-| 23 feb  | onboards; parked until 9 mar; buys the scout    |                                                              |                               |
-| 26 feb  |                                                 | posts his room in an english group; the founder sends a code |                               |
-| 1 mar   |                                                 | onboards as the leaver; link goes live                       | joins by link; habit taps     |
-| 1-5 mar |                                                 | 19 link applicants sorted                                    | sees the queue, passes on one |
-| 3 mar   |                                                 | concierge filming                                            |                               |
-| 5 mar   | reveal: vitruv fits her dates                   | listing enters kasa's matching                               |                               |
-| 6 mar   | interested, with an intro                       | invites daniel; daniel finishes onboarding                   |                               |
-| 7 mar   | **mutual match, chat opens**                    | invites lena                                                 | says hi, in russian           |
-| 9 mar   | search activates; first session                 | daniel's viewing, in person                                  | at daniel's viewing           |
-| 10 mar  | call with maya in the chat                      |                                                              | call with lena                |
-| 11 mar  | scout visit; report that evening; "let's do it" |                                                              | shows the scout around        |
-| 12 mar  | waiting on the household                        | the tray: daniel and lena                                    | the tray                      |
-| 13 mar  | **match-confirmed**                             | off the hook                                                 | invites lena in               |
-| 25 mar  | lands                                           |                                                              |                               |
-| 8 apr   | moves in                                        |                                                              |                               |
-| 8 may   | 30-day check-in                                 |                                                              |                               |
+| date | lena | yuval | maya |
+|---|---|---|---|
+| 20 feb | noa sends her an invite | | |
+| 23 feb | onboards; parked until 9 mar; buys the scout | | |
+| 26 feb | | posts his room in an english group; the founder sends a code | |
+| 1 mar | | onboards as the leaver; link goes live | joins by link; habit taps |
+| 1-5 mar | | 19 link applicants sorted | sees the queue, passes on one |
+| 3 mar | | concierge filming | |
+| 5 mar | reveal: vitruv fits her dates | listing enters kasa's matching | |
+| 6 mar | interested, with an intro | invites daniel; daniel finishes onboarding | |
+| 7 mar | **mutual match, chat opens** | invites lena | says hi, in russian |
+| 9 mar | search activates; first session | daniel's viewing, in person | at daniel's viewing |
+| 10 mar | call with maya in the chat | | call with lena |
+| 11 mar | scout visit; report that evening; "let's do it" | | shows the scout around |
+| 12 mar | waiting on the household | the tray: daniel and lena | the tray |
+| 13 mar | **match-confirmed** | off the hook | invites lena in |
+| 25 mar | lands | | |
+| 8 apr | moves in | | |
+| 8 may | 30-day check-in | | |
 
 **the north star, for this room:** yuval's last fill took about 35 days (his own answer at the last-fill tap, §1). this one: 12 days, from link live on 1 march to match-confirmed on 13 march.
 
@@ -83,7 +100,6 @@
 **q. what yuval paid:** nothing (§16.2). what he got: the room filled in 12 days, his name off the lease, no forty messages.
 
 **where yuval's lane can turn.**
-
 - nobody applies on day one: 48b's thin line, "nobody through the link yet. that's normal the first day."
 - maya and omer never open their links: sorting stays on dealbreakers only, and the card shows them pending (6c, 43).
 - he goes quiet on two reviews: the queue holds, the tray and chats don't (52).
@@ -117,7 +133,6 @@
 **k. after** (55). "that's the room. the three of you are set. if anyone moves out down the line, tell me and i'll start from here." the household persists as standing supply; the annual ping is [traffic] (§12.6, §23.11). maya paid nothing.
 
 **where maya's lane can turn.**
-
 - her link expired before she opened it: yuval resends from the household card (6c, 43).
 - she corrects the household read: "not quite" opens the one-line correction (6c).
 - she and omer go silent on the tray: the household version of the hanging-verdict nudge, no penalty (40).
@@ -155,7 +170,7 @@
 
 **n. the call** (10 mar, 32b). twenty minutes with maya, in russian, inside kasa.
 
-**o. the scout visit** (11 mar). the founder visits for her, films the walkthrough she asked for, checks each listing claim, and sends the visit report on whatsapp that evening: the video, each claim checked, one honest line ("quiet street, the stairs are a real climb"). when the team marks it sent, her verdict opens: the sheet is the verdict only (37, §11.2). "and the big question - you want it?" - let's do it. the card moves to _pending their answer_, locked.
+**o. the scout visit** (11 mar). the founder visits for her, films the walkthrough she asked for, checks each listing claim, and sends the visit report on whatsapp that evening: the video, each claim checked, one honest line ("quiet street, the stairs are a real climb"). when the team marks it sent, her verdict opens: the sheet is the verdict only (37, §11.2). "and the big question - you want it?" - let's do it. the card moves to *pending their answer*, locked.
 
 **p. waiting** (12 mar, 18). "waiting on the household · 1 day." no false hold, no countdown (§8.1).
 
@@ -166,7 +181,6 @@
 **s. landing and after** (25 mar, 8 apr, 8 may). she lands, stays with her friend, moves in on 8 april. on 8 may, whatsapp: "settled in? how's the apartment treating you?" she replies in the thread; that's the outcome record (§12.6). 90 days later, one more.
 
 **where lena's lane can turn.**
-
 - nothing fits before her start date: the parking line stands alone until the 9th (8c).
 - the reveals run thin after the first session: the honest empty state, no coaching in mvp (19).
 - she passes a run of flats over one price line: the cluster ask, once (15b).
@@ -180,21 +194,20 @@
 
 the six paired moments (§19), as they land in this story.
 
-| moment                    | panel | date      | finder side                 | host side                      |
-| ------------------------- | ----- | --------- | --------------------------- | ------------------------------ |
-| interest                  | p1    | 6 mar     | lena: interested, intro     | yuval: her card, remote marked |
-| mutual match, chat opens  | p2    | 7 mar     | slots inline, chat          | the household's thread         |
-| booking, address and call | p3    | 7 mar     | address, call unlocked      | scout visit marked             |
-| post-viewing              | p4    | 11 mar    | verdict opens on the report | scout and household confirm    |
-| the verdict               | p5    | 11-13 mar | let's do it                 | maya: invite them in           |
-| match-confirmed           | p6    | 13 mar    | maya and omer's numbers     | lena's number; yuval leaves    |
+| moment | panel | date | finder side | host side |
+|---|---|---|---|---|
+| interest | p1 | 6 mar | lena: interested, intro | yuval: her card, remote marked |
+| mutual match, chat opens | p2 | 7 mar | slots inline, chat | the household's thread |
+| booking, address and call | p3 | 7 mar | address, call unlocked | scout visit marked |
+| post-viewing | p4 | 11 mar | verdict opens on the report | scout and household confirm |
+| the verdict | p5 | 11-13 mar | let's do it | maya: invite them in |
+| match-confirmed | p6 | 13 mar | maya and omer's numbers | lena's number; yuval leaves |
 
 ---
 
 ## what this story tests
 
 the two riskiest assumptions in the v0 slice (working state §2c):
-
 1. **hosts will use a sorting tool.** yuval pasted the link and sorted 19 applicants instead of reading forty messages. measured: hosts using the link, applicants per listing, newcomer share per host, days to fill against the last fill.
 2. **newcomers abroad will pay for a scout.** lena paid ₪690 before she'd seen a single room. measured: the 15-person pre-sale.
 
