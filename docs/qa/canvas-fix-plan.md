@@ -32,7 +32,7 @@ the page "after the viewing" needs no fix: everything it shows is right. its gap
 
 why first: about a third of the findings are sample data that contradicts itself (dates, walking times, card states). the design chats can't fix that one page at a time without a single story to follow. the build needs the same story as its fixture data anyway.
 
-this assumes you agree that the canvas is the source of truth until v0 ships and the code after that, with the canvas frozen as a record. that's my recommendation. if you don't agree, delete that line from the prompt.
+this assumes you agree that the canvas is always the source of truth: a design change goes to the canvas first, is re-exported into the repo, and only then goes into code. **(replaced 16 december 2026, here and in the prompt below. the 13 december version said the canvas was the source of truth until v0 ships, then the code, with the canvas frozen as a record.)** that's my recommendation. if you don't agree, delete that line from the prompt.
 
 paste this:
 
@@ -60,7 +60,7 @@ every finding in `claude/prototype_qa` typed "continuity" must be resolved by th
 - §19 screen 33: the calendar opens from a "your viewings" line on the shortlist (only when a viewing is booked), the host dashboard's viewings line, and the booked line in the chat thread.
 - add a "what changed in v3.2" block at the top.
 
-3. update `working state`: a new stage 6c "the canvas fix pass" in the work plan table, pointing to `claude/canvas_fix_plan`; and this rule under the [traffic] rule: "the canvas is the source of truth until v0 ships. after that the code is, and the canvas is frozen as a record."
+3. update `working state`: a new stage 6c "the canvas fix pass" in the work plan table, pointing to `claude/canvas_fix_plan`; and this rule under the [traffic] rule: "the canvas is always the source of truth for what screens show and say. a design change goes to the canvas first, is re-exported into the repo, and only then goes into code."
 then add a short block at the top of `claude/mvp_journey_map` mapping its names and dates to the canvas cast and `claude/seed_story`.
 
 house style: all lowercase, no em dashes. list any contradiction you find and ask me before resolving it.

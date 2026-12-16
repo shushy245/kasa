@@ -457,7 +457,7 @@ blockers first on each page. the workplan phase is **set after the canvas pass**
 ### still open
 
 1. who writes the bible's "you're in their tray" exception, and when?
-2. is the canvas the source of truth until v0 ships, and the code after that, with the canvas frozen as a record?
+2. is the canvas the source of truth until v0 ships, and the code after that, with the canvas frozen as a record? **answered 16 december 2026: no, the canvas is always the source of truth.** a design change goes to the canvas first, is re-exported into the repo, and only then goes into code (`working state` §1).
 
 ---
 

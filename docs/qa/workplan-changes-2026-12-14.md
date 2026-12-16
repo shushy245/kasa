@@ -55,7 +55,7 @@ the same list is in `workplan.md` §1b, numbered the same.
 7. **the 30-day check-in can come before move-in** (bible §12.6 keys it off match-confirmed).
 8. **lines written without a seed source** (qa §7.4) need shalev's check before the phase that builds each.
 9. **a far anchor** (tau 1h 35 on foot): walking only, or a transit time?
-10. **canvas or code.** `CLAUDE.md` says the design is final, fixes in code; the fix pass ran on "the canvas is the source of truth until v0 ships" (qa §4, still open). which governs a gap found in the build?
+10. **canvas or code.** `CLAUDE.md` says the design is final, fixes in code; the fix pass ran on "the canvas is the source of truth until v0 ships" (qa §4, still open). which governs a gap found in the build? **answered 16 december 2026: the canvas, always (`docs/product/working-state.md` §1).**
 11. **the report entry before its sheet.** behind a flag from 2.6 until 4.1 (proposed), or pull 29's sheet into 2.6, since bible §13 says never absent?
 12. **the names.** yuval to noam, maya to rotem, omer to tomer, mapped by role; the journey map's mapping block wasn't an input.
 13. **the leaver never shown to a finder.** the new boundary comes from the seed story and qa-056; confirm it's a bible rule.
