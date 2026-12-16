@@ -11,14 +11,14 @@ each line: where · what · why (qa id).
 - §1b (new) · "design changes from the canvas fix pass (13 december 2026)": a table of every change and its phase, 14 open questions, notes on 0.1 and 0.3b, the repo copies to refresh · task item 3
 - §2 principles 2, 7, 10 · the allergy check now first serves 1.4's link intake; 0.7 builds the seed story's cast · qa-007, qa-038
 - §3 · the allergy check is asked first in 1.4 · qa-007
-- §6 boundaries · two added: the leaver is never shown to a finder; the leaver can't decide the tray, refused at the database · qa-056, qa-011
+- §6 boundaries · two added: the leaver is never shown as a roommate on a household profile or card (reworded 16 december, question 13); the leaver can't decide the tray, refused at the database · qa-056, qa-011
 - §7 definition of done · ui phases build every canvas state, reachable by tapping; test data from the seed fixtures · qa-050, qa-038
 - 0.4 · the model holds one account that finds and hosts, role rights (the leaver can't decide), card resolution by any member's pass with its reason · qa-003, qa-011, qa-012, qa-034
 - 1.2a · 28's pings listed with their words; the approved ping added; the sender stays message-agnostic, each ping wired in its trigger's phase · qa-035
 - 0.10 · the link intake is the check's first caller; the labelled set includes intake answers · qa-007
 - 0.7 · covers and done-when now the seed story: fake clock at tue 1 dec 2026, 08:00, story rules, 050-000-00xx numbers, alternates as named scenarios, walks not asserted · qa-038, task item 1
 - 0.9 · the seed's walks are estimates, the engine wins; the far-anchor question noted · seed §2.2, §9 item 4
-- 0.11 · five new components, the four-tab variant and fourteen extended ones; bracketed defaults never shown; hebrew 48b and 51 fixed in code · qa-001, 003, 005, 021, 026, 034, run 2 §2
+- 0.11 · five new components, the four-tab variant and fourteen extended ones; a test guards that no bracketed default is ever shown · qa-001, 003, 005, 021, 026, 034, run 2 §2
 - 1.1 · vouch path, failed phone code, invite states, member-since and voucher, approved ping, share-text switch · qa-017, 037, 018, 019, 035
 - 1.2b · 28 "pings off" tied to opt-in · qa-035
 - 1.3 · the leaver's order, "no stayers left", 45 step 3 (dealbreakers) moved here, 6c language chain, background and "not quite", sorting once the first stayer is done; done-when renamed and extended · qa-049, 037, 047, 006
@@ -42,26 +42,28 @@ each line: where · what · why (qa id).
 - 4.2 · the founder's actions behind 30b · qa-037
 - 4.4 · 32b's four states, ringing added · qa-037
 
-## open questions
+## the questions, answered 16 december 2026
 
-the same list is in `workplan.md` §1b, numbered the same.
+the same list is in `workplan.md` §1b, numbered the same, with each answer placed in its phase.
 
-1. **the host's tabs before their screens.** hosting appears at link live (1.4), but the host chat list is 3.1 and the dashboard 3.4. proposed: host profile in 1.4, the dashboard's quiet row in 1.5. open: what the chats tab shows before 3.1, and whether 51's shell moves up.
-2. **an agreed time with no published slots** (old north). who turns it into a booking, and does it go through the exclusion constraint?
-3. **the finder's undo.** does the household hear a finder's pass (14b) only after its toast, like qa-016's host rule?
-4. **a finder's own overlap.** should the database refuse one finder holding two viewings at once (qa-031 was fixed as data)?
-5. **25's "the full picture"** expander has no content anywhere.
-6. **hebrew host screens.** 48b.he and 51.he are in english, and no hebrew host tab labels exist. who writes them, code or canvas?
-7. **the 30-day check-in can come before move-in** (bible §12.6 keys it off match-confirmed).
-8. **lines written without a seed source** (qa §7.4) need shalev's check before the phase that builds each.
-9. **a far anchor** (tau 1h 35 on foot): walking only, or a transit time?
-10. **canvas or code.** `CLAUDE.md` says the design is final, fixes in code; the fix pass ran on "the canvas is the source of truth until v0 ships" (qa §4, still open). which governs a gap found in the build? **answered 16 december 2026: the canvas, always (`docs/product/working-state.md` §1).**
-11. **the report entry before its sheet.** behind a flag from 2.6 until 4.1 (proposed), or pull 29's sheet into 2.6, since bible §13 says never absent?
-12. **the names.** yuval to noam, maya to rotem, omer to tomer, mapped by role; the journey map's mapping block wasn't an input.
-13. **the leaver never shown to a finder.** the new boundary comes from the seed story and qa-056; confirm it's a bible rule.
-14. **1.4c.** confirm the third split, or accept a longer 1.4a.
+1. **the host's tabs before their screens.** hosting appears at link live (1.4), but the host chat list is 3.1 and the dashboard 3.4. proposed: host profile in 1.4, the dashboard's quiet row in 1.5. open: what the chats tab shows before 3.1, and whether 51's shell moves up. **answered: the chats tab shows only the pinned kasa chat, built in 1.4c; 51's shell with its quiet row is built in 1.4c too.**
+2. **an agreed time with no published slots** (old north). who turns it into a booking, and does it go through the exclusion constraint? **answered: the host saves it as a booking, through the same constraint (3.2).**
+3. **the finder's undo.** does the household hear a finder's pass (14b) only after its toast, like qa-016's host rule? **answered: yes (2.4).**
+4. **a finder's own overlap.** should the database refuse one finder holding two viewings at once (qa-031 was fixed as data)? **answered: yes, a second exclusion constraint on the finder (3.2).**
+5. **25's "the full picture"** expander has no content anywhere. **answered: drawn on the canvas first and re-exported before 2.6.**
+6. **hebrew host screens.** 48b.he and 51.he are in english, and no hebrew host tab labels exist. who writes them, code or canvas? **closed 16 december 2026: fixed on the canvas (1797382953-54b9); no code work.**
+7. **the 30-day check-in can come before move-in** (bible §12.6 keys it off match-confirmed). **answered: the check-ins count from the move-in date; shalev updates the bible (3.5).**
+8. **lines written without a seed source** (qa §7.4) need a check before the phase that builds each. **answered: claude checks them at `/story-start` and brings shalev only facts and rule breaks.**
+9. **a far anchor** (tau 1h 35 on foot): walking only, or a transit time? **answered: walking only in the mvp; later, walks over 20 minutes also show an approximate transit time (a [traffic] line for the bible).**
+10. **canvas or code.** which governs a gap found in the build? **answered 16 december 2026: the canvas, always. a design change goes to the canvas first, is re-exported into `docs/design/`, and only then goes into code (`CLAUDE.md`, `docs/product/working-state.md` §1).**
+11. **the report entry before its sheet.** behind a flag from 2.6 until 4.1 (proposed), or pull 29's sheet into 2.6, since bible §13 says never absent? **answered: keep the flag.**
+12. **the names.** yuval to noam, maya to rotem, omer to tomer, mapped by role; the journey map's mapping block wasn't an input. **answered: confirmed against that block.**
+13. **the leaver never shown to a finder.** the new boundary comes from the seed story and qa-056; confirm it's a bible rule. **answered: reworded to the bible (§9.1): never shown as a roommate on a household profile or card; in the shared chat the leaver appears as themselves.**
+14. **1.4c.** confirm the third split, or accept a longer 1.4a. **answered: 1.4c confirmed.**
 
 ## noted, not changed
 
 - the brief names `prototype_qa.md`, but its §7 run 2 exists only in `prototype_qa_v2.md` in the same folder; i read run 2 there. the repo should get the v2 file.
 - 41's canvas phone numbers look real; the fixtures use 050-000-00xx (0.7).
+- `docs/design/README.md` says the §4.11 fixes are "applied in code, not here". the file is hashed in `SHA256SUMS`, so it changes on the canvas and in a re-export, not in the repo. new wording: "`docs/product/working-state.md` §4.11 lists only what has no place on a canvas: real data in place of seed values, and the real device's status bar."
+- the project's bible needs two changes from shalev: §12.6's check-ins count from the move-in date (question 7), and a [traffic] line for an approximate transit time on walks over 20 minutes (question 9).
