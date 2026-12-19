@@ -75,5 +75,34 @@
       "**/schema/**"
     ],
     "adr": 7
+  },
+  {
+    "id": "0.4-schema-shape",
+    "phase": "0.4",
+    "title": "the schema shape for members, households and their roles",
+    "globs": [
+      "packages/db/src/schema/**",
+      "**/migrations/**"
+    ],
+    "adr": 8
+  },
+  {
+    "id": "0.4-rls-model",
+    "phase": "0.4",
+    "title": "the rls model: how a request carries who you are, and through which roles",
+    "globs": [
+      "apps/api/src/database/**",
+      "packages/db/src/rls/**"
+    ],
+    "adr": null
+  },
+  {
+    "id": "0.4-city-scoping",
+    "phase": "0.4",
+    "title": "how the city is scoped",
+    "globs": [
+      "packages/db/src/schema/**"
+    ],
+    "adr": null
   }
 ]
