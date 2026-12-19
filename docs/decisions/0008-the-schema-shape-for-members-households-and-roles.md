@@ -68,7 +68,7 @@ shalev asked for a `/deliberate` run. this is a record of the debate, not the de
 option 1, the membership table (shalev, 19 december 2026: "1 makes sense then, all downsides considered. roles and ownership hold enough weight to be managed on its own table, and it would prevent foreign data from being stored and maintained, such as person data on household table").
 
 - **my role:** "i didn't fully own this decision but i made the final call. i delegated responisiblity to the deliberation because i felt lost" (shalev, 19 december 2026)
-- **the single criterion that tipped it:**
+- **the single criterion that tipped it:** "roles and ownership hold enough weight to be managed on its own table" (shalev, 19 december 2026)
 - **the bad consequences i accept:**
 
 ## what would change my mind (mine)
