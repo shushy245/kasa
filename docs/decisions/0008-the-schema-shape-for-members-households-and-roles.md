@@ -74,7 +74,7 @@ option 1, the membership table (shalev, 19 december 2026: "1 makes sense then, a
 
 ## what would change my mind (mine)
 
-_written by me._
+"if the join it requires takes a visibly long time in the frontend and there's no way to avoid it" (shalev, 19 december 2026)
 
 ## claude's view (only if i ask, after my decision)
 
