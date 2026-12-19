@@ -58,7 +58,7 @@ this file is the thing to follow. if you're ever lost, come back here: §1 says 
 | 0.2 | docker compose, observability, feature flags | m0 | done | 0004, 0005 |
 | 0.3 | backend framework, orm, ids | m0 | done | 0006, 0007 |
 | 0.3b | the walking skeleton | m0 | done | 19 december 2026 |
-| 0.4 | the domain model and data boundaries | m0 | not started | - |
+| 0.4 | the domain model and data boundaries | m0 | in progress | - |
 | 0.5 | events, the outbox and privacy by design | m0 | not started | - |
 | 0.6 | the broker and the python worker, on the skeleton | m0 | not started | - |
 | 1.2a | whatsapp, sending reliably (runs here, after 0.6) | m1 | not started | - |
