@@ -69,7 +69,8 @@ option 1, the membership table (shalev, 19 december 2026: "1 makes sense then, a
 
 - **my role:** "i didn't fully own this decision but i made the final call. i delegated responisiblity to the deliberation because i felt lost" (shalev, 19 december 2026)
 - **the single criterion that tipped it:** "roles and ownership hold enough weight to be managed on its own table" (shalev, 19 december 2026)
-- **the bad consequences i accept:**
+- **the bad consequences i accept:** "it's an extra table which always feels avoidable, we would prefer to find a way to avoid joins since they are expensive and take long at the most crucial time for the user. we would also need to design it in a way that leaves little empty fields as the data is pretty arelational. i might go for the anchor approach of a kind of discriminatory union type where each entry holds and enum 'role' and a json, formatted according to it, enforced at the backend layer rather than the db itself" (shalev, 19 december 2026)
+  - agreed refinement (claude's wording, shalev: "go ahead"): what the database enforces stays a real column (the role, the seat, the leaver's refusal); only role-specific details no rule reads go in the json, validated by zod in the backend. the join's real cost is measured in 0.4's numbers.
 
 ## what would change my mind (mine)
 
