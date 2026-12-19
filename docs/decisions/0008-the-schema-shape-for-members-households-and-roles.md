@@ -50,6 +50,19 @@ kasa at full size in tel aviv means thousands of households, not millions, so ev
 
 writing the leaver's refusal so it holds for every write path, not only the one the api uses today.
 
+## deliberation (claude and marcus reid, 19 december 2026)
+
+shalev asked for a `/deliberate` run. this is a record of the debate, not the decision: the decision below stays shalev's.
+
+- **opening (claude):** option 1, no copies of person details, because rls already does an indexed membership lookup on every read, so copies only add tables that each need a policy.
+- **marcus, round 1:** option 1 too, but the reason was the weak one. a copy does remove the person join. the real reason is that kasa reveals a person in stages (first name early, full name and contacts at the handoff) and rls works on rows, so a copy freezes one stage for every reader. he dropped option 2 (every membership check becomes a union across tables) and option 3 (no foreign keys into an array, and a concurrent edit rewrites the whole array). he named three traps: a trigger that counts stayers races under read committed (fix: a `slot` column 1-3 with `unique(household_id, slot)`), a policy on the membership table that queries itself recurses, and rls answers "not allowed" with silent empty rows.
+- **claude, round 2:** conceded the reason and adopted the slot, one place for the membership check, the reverse index and projections rebuilt from source. pushed back that a `security definer` function reads past rls. asked whether person data should split into tables or use column grants or views.
+- **marcus, round 2:** "am i in this household" needs no definer: a policy that shows each caller only their own membership rows, and per-command policies with `with check`, so the leaver's invite or pass is refused on write. the only definer is one zero-parameter `my_household_ids()` for seeing co-members, owned by a `nologin` role with `force row level security` and a pinned `search_path`. person data splits by audience, not by field. column grants can't vary per viewer with one app role, and views skip rls unless `security_invoker`. that gives three audiences fixed by the bible: self only, shown with a reveal, shown at the handoff. every rls test runs as the app role, never the owner. nothing durable gets a foreign key to a membership row, so the leaver's row can be deleted at match-confirmed.
+- **claude, round 3:** facts. the api currently connects as the table owner (slice 1 fixes this). only the poster can invite (§9.1), so a household with no poster is stuck. held one point: membership writes through definer sql functions would move business rules out of tested typescript. countered with narrow insert and delete policies that encode each allowed change.
+- **marcus, round 3:** conceded. the counter leaks in three places he gave fixes for: a write blocked by rls changes zero rows with no error (check the row count), "an unused stayer link" needs `unique(joined_via_link_id)`, and match-confirmed's writes about other people must be gated on a match-confirmed row inserted first in the same transaction.
+- **where it landed:** option 1, a membership table with a `slot` column. person data in tables per audience, each with its own policy, and no copies in this phase. policies say who may do what to whom, and typescript says when and why. one zero-parameter definer for the roster.
+- **open for shalev (a product question, not settled here):** who becomes the poster when the leaver who posted leaves at match-confirmed. the bible is silent.
+
 ## decision (mine)
 
 _written by me, in my own words. until this is filled, the status stays proposed._
