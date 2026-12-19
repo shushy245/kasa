@@ -65,7 +65,7 @@ shalev asked for a `/deliberate` run. this is a record of the debate, not the de
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+option 1, the membership table (shalev, 19 december 2026: "1 makes sense then, all downsides considered. roles and ownership hold enough weight to be managed on its own table, and it would prevent foreign data from being stored and maintained, such as person data on household table").
 
 - **my role:**
 - **the single criterion that tipped it:**
