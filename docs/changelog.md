@@ -2,6 +2,13 @@
 
 newest first. one entry per closed phase.
 
+## 0.3b the walking skeleton (19 december 2026)
+
+- **pain:** every layer existed alone, but nothing proved one request could travel page → api → database → event → worker → whatsapp and be followed as one story.
+- **fix:** one throwaway ping path through every layer, with named stand-ins for the outbox, the broker and the python worker, each tagged with the phase that replaces it, and the trace carried inside the event.
+- **trade-off:** the path is synchronous until 0.5, so a failed send after the row is written stays visible on purpose (the dual-write gap the outbox fixes).
+- **result:** one click makes one connected trace of 12 spans (27.65 ms on the server, measured in tempo); the stand-ins cost under 1 ms together; 38 new tests (vitest); review found no bug to fix now, and the challenger showed the outbox will need a reshaped publish step in 0.5.
+
 ## 0.3 backend framework, orm, ids (10 december 2026)
 
 - **pain:** kasa had a database but no api: nothing to answer a request, check its input, shape its errors, or say which request a log line came from.
