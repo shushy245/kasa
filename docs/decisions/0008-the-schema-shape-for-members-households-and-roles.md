@@ -1,7 +1,7 @@
 # 0008 - the schema shape for members, households and their roles
 
-- **status:** proposed
-- **date:** 2026-12-19 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-19 (accepted: 2026-12-19)
 - **workplan phase:** 0.4
 - **bible sections and screens:** §6.1 (roles), §9.1 (the poster, stayers, the leaver), §10.1 (the household), §20 (member, household, listing, link applicant); qa-003, qa-011, qa-012
 - **interview question it maps to:** walk me through your data model. how do you model one person holding several roles? how do you enforce a role's permissions in the database, not only in the api?
