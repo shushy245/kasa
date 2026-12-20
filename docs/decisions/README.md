@@ -56,7 +56,7 @@ example: `- [0001](0001-the-broker.md) · the broker · proposed · - · phase 1
 - [0006](0006-the-backend-framework.md) · the backend framework · accepted · 2026-12-08 · phase 0.3
 - [0007](0007-the-orm-and-migrations.md) · the orm and migration tool · accepted · 2026-12-08 · phase 0.3
 - [0008](0008-the-schema-shape-for-members-households-and-roles.md) · the schema shape for members, households and their roles · accepted · 2026-12-19 · phase 0.4
-- [0009](0009-how-a-request-carries-who-you-are-into-postgres.md) · how a request carries who you are into postgres · proposed · - · phase 0.4
+- [0009](0009-how-a-request-carries-who-you-are-into-postgres.md) · how a request carries who you are into postgres · accepted · 2026-12-20 · phase 0.4
 
 ## the hook
 

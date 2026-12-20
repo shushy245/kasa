@@ -1,7 +1,7 @@
 # 0009 - how a request carries who you are into postgres
 
-- **status:** proposed
-- **date:** 2026-12-20 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-20 (accepted: 2026-12-20)
 - **workplan phase:** 0.4
 - **bible sections and screens:** §6 boundaries (workplan §6 register), §12.1 sealed reviews, §13 reports
 - **interview question it maps to:** how do you do multi-tenant isolation in postgres? how does row-level security know who the user is behind a connection pool?
