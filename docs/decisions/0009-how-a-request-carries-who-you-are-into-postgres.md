@@ -55,7 +55,7 @@ option 1, a transaction-local setting (shalev, 20 december 2026: "1 seems right"
 
 - **my role:** "broke it down, thought about the queries, worked my way via elimination from the naive solution" (shalev, 20 december 2026)
 - **the single criterion that tipped it:** "the backend layer is more suited for deciphering tokens than the db layer" (shalev, 20 december 2026)
-- **the bad consequences i accept:**
+- **the bad consequences i accept:** "things could be unsecure between the api and db layer, but it's also risky to cross the street and we cannot always be paranoid" (shalev, 20 december 2026)
 
 ## what would change my mind (mine)
 
