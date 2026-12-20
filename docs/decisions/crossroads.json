@@ -103,6 +103,6 @@
     "globs": [
       "packages/db/src/schema/**"
     ],
-    "adr": null
+    "adr": 10
   }
 ]
