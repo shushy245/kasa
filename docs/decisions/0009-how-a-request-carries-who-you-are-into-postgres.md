@@ -59,7 +59,7 @@ option 1, a transaction-local setting (shalev, 20 december 2026: "1 seems right"
 
 ## what would change my mind (mine)
 
-_written by me._
+"a real api bug" (shalev, 20 december 2026, picked from options claude offered: a real api bug that once set the wrong member id and leaked rows)
 
 ## claude's view (only if i ask, after my decision)
 
