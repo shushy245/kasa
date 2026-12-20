@@ -94,7 +94,7 @@
       "apps/api/src/database/**",
       "packages/db/src/rls/**"
     ],
-    "adr": null
+    "adr": 9
   },
   {
     "id": "0.4-city-scoping",
