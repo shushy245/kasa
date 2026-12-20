@@ -54,7 +54,7 @@ making it impossible, not just unlikely, for code to reach the database without 
 option 1, a transaction-local setting (shalev, 20 december 2026: "1 seems right"; why: "the backend layer is more suited for deciphering tokens than the db layer, and that would be an extra layer to make the token travel through unnecessarily").
 
 - **my role:** "broke it down, thought about the queries, worked my way via elimination from the naive solution" (shalev, 20 december 2026)
-- **the single criterion that tipped it:**
+- **the single criterion that tipped it:** "the backend layer is more suited for deciphering tokens than the db layer" (shalev, 20 december 2026)
 - **the bad consequences i accept:**
 
 ## what would change my mind (mine)
