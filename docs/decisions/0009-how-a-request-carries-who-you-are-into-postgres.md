@@ -51,7 +51,7 @@ making it impossible, not just unlikely, for code to reach the database without 
 
 ## decision (mine)
 
-_written by me, in my own words. until this is filled, the status stays proposed._
+option 1, a transaction-local setting (shalev, 20 december 2026: "1 seems right"; why: "the backend layer is more suited for deciphering tokens than the db layer, and that would be an extra layer to make the token travel through unnecessarily").
 
 - **my role:**
 - **the single criterion that tipped it:**
