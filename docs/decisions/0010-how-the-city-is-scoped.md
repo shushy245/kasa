@@ -1,7 +1,7 @@
 # 0010 - how the city is scoped
 
-- **status:** proposed
-- **date:** 2026-12-20 (accepted: -)
+- **status:** accepted
+- **date:** 2026-12-20 (accepted: 2026-12-23)
 - **workplan phase:** 0.4
 - **bible sections and screens:** §15 (hard city isolation, beersheba architected from day one), workplan §6 ("a member sees exactly one city")
 - **interview question it maps to:** how do you isolate tenants in one database? row-level tenancy, schema per tenant, or database per tenant?
