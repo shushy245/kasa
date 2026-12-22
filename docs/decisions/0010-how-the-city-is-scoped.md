@@ -50,7 +50,7 @@ keeping isolation true for every table added in later phases, not just the ones 
 option 1, a city column on every city-scoped table (shalev, 23 december 2026: "space is cheap , adding a city_id on everything costs nothing, add it to everything where it fits. it's much harder to retrofit"). on the pool model over bridge and silo: "silo is overkill, bridge is maybe applicable if there's vastly different *kinds* of landmarks altogether between cities (i find it hard to even find an example, but maybe if the mere concept of walkability or proximity to places or public transport is not even comparable between cities, which i think is not the case), so i go with the pool option".
 
 - **my role:** "learned the industry standard, then picked by elimination, owned it fully" (shalev, 23 december 2026)
-- **the single criterion that tipped it:**
+- **the single criterion that tipped it:** "silo&bridge being overkill for the pool choice, and the fact that space is cheap along with the price of retrofit for where to include the city_id" (shalev, 23 december 2026)
 - **the bad consequences i accept:**
 
 ## what would change my mind (mine)
