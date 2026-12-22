@@ -55,7 +55,7 @@ option 1, a city column on every city-scoped table (shalev, 23 december 2026: "s
 
 ## what would change my mind (mine)
 
-_written by me._
+"if the whole shape and concept of landmarks or the like would differ enough between cities so that one city's entry would look different enough from another's so merit a different table" (shalev, 23 december 2026)
 
 ## claude's view (only if i ask, after my decision)
 
