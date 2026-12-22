@@ -51,7 +51,7 @@ option 1, a city column on every city-scoped table (shalev, 23 december 2026: "s
 
 - **my role:** "learned the industry standard, then picked by elimination, owned it fully" (shalev, 23 december 2026)
 - **the single criterion that tipped it:** "silo&bridge being overkill for the pool choice, and the fact that space is cheap along with the price of retrofit for where to include the city_id" (shalev, 23 december 2026)
-- **the bad consequences i accept:**
+- **the bad consequences i accept:** "all 3. the last one sucks but silo is not worth the hassle" (shalev, 23 december 2026). the three, as claude listed them: every new table in every later phase must add `city_id` and its policy, or it leaks across cities; every copy needs a composite foreign key to its parent so it cannot disagree; all cities share one database, so heavy load in one slows the others.
 
 ## what would change my mind (mine)
 
