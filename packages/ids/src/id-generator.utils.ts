@@ -67,3 +67,15 @@ export const makeIdGenerator = ({ now, randomBytes }: IdGeneratorDeps): ((prefix
         return `${prefix}-${encodeTime(parts.ms)}${parts.random}`;
     };
 };
+
+const isIdDigit = (character: string): boolean => alphabet.includes(character);
+
+// whether a value has the exact shape of an id made with this prefix. it lives beside the generator, so the format has
+// one home and nobody writes it out again as a pattern.
+export const isUniqueId = ({ prefix, value }: { prefix: string; value: string }): boolean => {
+    const start = `${prefix}-`;
+    if (!value.startsWith(start)) return false;
+    const digits = [...value.slice(start.length)];
+
+    return digits.length === timeWidth + randomWidth && digits.every(isIdDigit);
+};
