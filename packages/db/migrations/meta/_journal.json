@@ -50,6 +50,13 @@
       "when": 1798028855399,
       "tag": "0006_drop_ping",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798044498965,
+      "tag": "0007_viewing",
+      "breakpoints": true
     }
   ]
 }

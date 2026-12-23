@@ -7,11 +7,13 @@ import { findUnguardedTables } from './testkit/unguarded-tables.js';
 import type { ScratchDatabase } from './testkit/scratch-database.js';
 import { createScratchDatabase } from './testkit/scratch-database.js';
 
-type MemberTable = 'member' | 'household' | 'household_member';
+type MemberTable = 'member' | 'household' | 'household_member' | 'viewing';
 
 type Caller = string | undefined;
 
 type Row = { household: string; member: string; role: 'stayer' | 'leaver'; seat: number | undefined };
+
+type Viewing = { viewing: string; household: string; finder: string };
 
 type Statement = { text: string; values: (string | number | boolean | undefined)[] };
 
@@ -25,6 +27,7 @@ export type RowRulesDriver = {
         // the poster is the leaver, so all three seats stay free.
         householdOf: (request: { household: string; poster: string }) => Promise<void>;
         stayer: (request: { household: string; member: string; seat: number }) => Promise<void>;
+        viewing: (request: Viewing) => Promise<void>;
         movedToAnotherCity: (member: string) => Promise<void>;
         forgottenTable: () => Promise<void>;
         forgottenTableWithRuleButNoCity: () => Promise<void>;
@@ -36,9 +39,11 @@ export type RowRulesDriver = {
         createsHouseholdInAnotherCity: (request: { caller: Caller; household: string }) => Promise<void>;
         addsPoster: (request: { caller: Caller; household: string; member: string }) => Promise<void>;
         addsSelfAsStayer: (request: { caller: string; household: string }) => Promise<void>;
+        addsViewing: (request: Viewing & { caller: string }) => Promise<void>;
         triesToChangeOrDeleteEveryRow: (caller: string) => Promise<void>;
         rowStored: (row: Row) => Promise<void>;
         rowStoredWithAnotherCity: (request: { household: string; member: string }) => Promise<void>;
+        viewingStoredWithAnotherCity: (request: Viewing) => Promise<void>;
     };
     assert: {
         saw: (names: string[]) => void;
@@ -46,6 +51,7 @@ export type RowRulesDriver = {
         accepted: () => void;
         refusedByRowRule: () => void;
         refusedBy: (constraint: string) => void;
+        lackedPermission: () => void;
         everyAttemptLackedPermission: () => void;
         unguardedTables: (expected: string[]) => Promise<void>;
     };
@@ -53,13 +59,14 @@ export type RowRulesDriver = {
     stop: () => Promise<void>;
 };
 
-const memberTables: MemberTable[] = ['member', 'household', 'household_member'];
+const memberTables: MemberTable[] = ['member', 'household', 'household_member', 'viewing'];
 
 // the column that says whose row it is.
 const nameColumnMap: Record<MemberTable, string> = {
     member: 'id',
     household: 'id',
     household_member: 'member_id',
+    viewing: 'id',
 };
 
 // postgres's code for both "no grant" and "a row rule said no"; the message tells them apart.
@@ -166,6 +173,16 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
         values: [id, cityId],
     });
 
+    const viewing = ({
+        viewing: id,
+        household: householdId,
+        finder,
+        cityId,
+    }: Viewing & { cityId: string }): Statement => ({
+        text: 'insert into viewing (id, household_id, finder_id, city_id) values ($1, $2, $3, $4)',
+        values: [id, householdId, finder, cityId],
+    });
+
     const cityOf = async (member: string): Promise<string> => {
         const { rows } = await owner().query('select city_id as name from member where id = $1', [member]);
         const [row] = nameRowsSchema.parse(rows);
@@ -218,6 +235,9 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
             },
             stayer: async (row) => {
                 await store(membership({ ...row, role: 'stayer', isPoster: false, cityId: homeCity }));
+            },
+            viewing: async (row) => {
+                await store(viewing({ ...row, cityId: homeCity }));
             },
             movedToAnotherCity: async (member) => {
                 await owner().query('update member set city_id = $2 where id = $1', [member, otherCity]);
@@ -273,6 +293,9 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
                     }),
                 });
             },
+            addsViewing: async ({ caller, ...row }) => {
+                await attemptAs({ caller, statement: viewing({ ...row, cityId: homeCity }) });
+            },
             triesToChangeOrDeleteEveryRow: async (caller) => {
                 for (const table of memberTables) {
                     await attemptAs({
@@ -289,6 +312,9 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
                 await record(async () =>
                     store(membership({ ...row, role: 'stayer', seat: 1, isPoster: false, cityId: otherCity })),
                 );
+            },
+            viewingStoredWithAnotherCity: async (row) => {
+                await record(async () => store(viewing({ ...row, cityId: otherCity })));
             },
         },
         assert: {
@@ -307,6 +333,13 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
             refusedBy: (constraint) => {
                 expect(lastOutcome()).toMatchObject({ kind: 'refused', constraint });
             },
+            lackedPermission: () => {
+                expect(lastOutcome()).toEqual({
+                    kind: 'refused',
+                    code: insufficientPrivilege,
+                    constraint: undefined,
+                });
+            },
             everyAttemptLackedPermission: () => {
                 expect(state.outcomes).toEqual(
                     memberTables.flatMap(() =>
@@ -324,7 +357,7 @@ export const makeRowRulesDriver = (): RowRulesDriver => {
         },
         reset: async () => {
             await owner().query('drop table if exists forgotten');
-            await owner().query('truncate household_member, household, member, city');
+            await owner().query('truncate viewing, household_member, household, member, city');
             state.seen = [];
             state.outcomes = [];
         },

@@ -29,8 +29,9 @@ describe('what postgres shows and accepts from one member', () => {
     });
 
     it('shows nothing to a request that never said who is asking', async () => {
-        await given.members(['dana']);
+        await given.members(['dana', 'noam']);
         await given.householdOf({ household: 'florentin', poster: 'dana' });
+        await given.viewing({ viewing: 'tuesday', household: 'florentin', finder: 'noam' });
 
         await when.readsEveryMemberTableAnonymously();
 
@@ -161,6 +162,59 @@ describe('what postgres shows and accepts from one member', () => {
         assert.refusedByRowRule();
     });
 
+    it('shows a viewing to its finder and not to another finder', async () => {
+        await given.members(['dana', 'noam', 'yael']);
+        await given.householdOf({ household: 'florentin', poster: 'dana' });
+        await given.viewing({ viewing: 'noam’s visit', household: 'florentin', finder: 'noam' });
+        await given.viewing({ viewing: 'yael’s visit', household: 'florentin', finder: 'yael' });
+
+        await when.reads({ caller: 'noam', table: 'viewing' });
+
+        assert.saw(['noam’s visit']);
+    });
+
+    it('shows a household’s viewings to a stayer who posted nothing', async () => {
+        await given.members(['dana', 'avi', 'noam']);
+        await given.householdOf({ household: 'florentin', poster: 'dana' });
+        await given.stayer({ household: 'florentin', member: 'avi', seat: 1 });
+        await given.viewing({ viewing: 'noam’s visit', household: 'florentin', finder: 'noam' });
+
+        await when.reads({ caller: 'avi', table: 'viewing' });
+
+        assert.saw(['noam’s visit']);
+    });
+
+    it('hides a viewing from someone who lives in another household', async () => {
+        await given.members(['dana', 'noam', 'yael']);
+        await given.householdOf({ household: 'florentin', poster: 'dana' });
+        await given.householdOf({ household: 'neve tzedek', poster: 'yael' });
+        await given.viewing({ viewing: 'noam’s visit', household: 'florentin', finder: 'noam' });
+
+        await when.reads({ caller: 'yael', table: 'viewing' });
+
+        assert.saw([]);
+    });
+
+    it('hides the old city’s viewing from a finder who moved city', async () => {
+        await given.members(['dana', 'noam']);
+        await given.householdOf({ household: 'florentin', poster: 'dana' });
+        await given.viewing({ viewing: 'noam’s visit', household: 'florentin', finder: 'noam' });
+        await given.movedToAnotherCity('noam');
+
+        await when.reads({ caller: 'noam', table: 'viewing' });
+
+        assert.saw([]);
+    });
+
+    it('lets nobody make up a viewing, because booking doesn’t exist yet', async () => {
+        await given.members(['dana', 'noam']);
+        await given.householdOf({ household: 'florentin', poster: 'dana' });
+
+        await when.addsViewing({ caller: 'noam', viewing: 'made up', household: 'florentin', finder: 'noam' });
+
+        assert.lackedPermission();
+    });
+
     it('lets nobody change or delete a row yet', async () => {
         await given.members(['dana']);
         await given.householdOf({ household: 'florentin', poster: 'dana' });
@@ -245,6 +299,15 @@ describe('what a household can hold', () => {
         await when.rowStoredWithAnotherCity({ household: 'florentin', member: 'one' });
 
         assert.refusedBy('household_member_household_city_fk');
+    });
+
+    it('refuses a viewing whose city isn’t its household’s', async () => {
+        await given.members(['noam']);
+        await given.emptyHousehold('florentin');
+
+        await when.viewingStoredWithAnotherCity({ viewing: 'tuesday', household: 'florentin', finder: 'noam' });
+
+        assert.refusedBy('viewing_household_city_fk');
     });
 });
 
