@@ -18,12 +18,12 @@ describe('the migration history', () => {
         await assert.hasTables(['feature_flags', 'r_feature_flags']);
     });
 
-    it('builds the walking skeleton’s ping table on an empty database', async () => {
+    it('leaves no trace of the walking skeleton’s throwaway ping table', async () => {
         await given.emptyDatabase();
 
         await when.migrated();
 
-        await assert.hasTables(['ping']);
+        await assert.hasNoTable('ping');
     });
 
     it('creates the api’s own database user, which can’t bypass row rules and owns nothing', async () => {

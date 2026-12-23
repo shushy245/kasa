@@ -21,6 +21,7 @@ export type MigrationsDriver = {
     assert: {
         sameSchemaAsFromEmpty: () => Promise<void>;
         hasTables: (names: string[]) => Promise<void>;
+        hasNoTable: (name: string) => Promise<void>;
         readTableHolds: (key: string) => Promise<void>;
         apiUserIsPowerless: () => Promise<void>;
         apiUserOwnsNothing: () => Promise<void>;
@@ -47,6 +48,15 @@ export const makeMigrationsDriver = (): MigrationsDriver => {
         await runMigrations({ pool: reference.pool, folder: migrationsFolder });
 
         return takeSchemaSnapshot(reference.pool);
+    };
+
+    const tableNames = async (): Promise<string[]> => {
+        const { pool } = current();
+        const { rows } = await pool.query<{ table_name: string }>(
+            `select table_name from information_schema.tables where table_schema = 'public'`,
+        );
+
+        return rows.map((row) => row.table_name);
     };
 
     return {
@@ -94,11 +104,10 @@ export const makeMigrationsDriver = (): MigrationsDriver => {
                 expect(actual).toEqual(await fromEmptySnapshot());
             },
             hasTables: async (names) => {
-                const { pool } = current();
-                const result = await pool.query<{ table_name: string }>(
-                    `select table_name from information_schema.tables where table_schema = 'public'`,
-                );
-                expect(result.rows.map((row) => row.table_name)).toEqual(expect.arrayContaining(names));
+                expect(await tableNames()).toEqual(expect.arrayContaining(names));
+            },
+            hasNoTable: async (name) => {
+                expect(await tableNames()).not.toContain(name);
             },
             readTableHolds: async (key) => {
                 const { pool } = current();

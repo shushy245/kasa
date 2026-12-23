@@ -43,6 +43,13 @@
       "when": 1798025575794,
       "tag": "0005_members_and_households",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798028855399,
+      "tag": "0006_drop_ping",
+      "breakpoints": true
     }
   ]
 }

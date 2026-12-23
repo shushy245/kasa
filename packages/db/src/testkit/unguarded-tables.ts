@@ -7,7 +7,6 @@ const noRowRulesReasonMap: Record<string, string> = {
     city: 'the same list for everyone',
     feature_flags: 'nothing about members, and kasa_api has no access to it',
     r_feature_flags: 'nothing about members, and kasa_api has no access to it',
-    ping: 'a throwaway that goes in step 6, and kasa_api has no access to it',
 };
 
 const noCityCheckReasonMap: Record<string, string> = {
@@ -49,7 +48,6 @@ const describeProblems = (table: Table): string[] => {
         .map((rule) => `${table.name}: rule "${rule.name}" has no city check`);
 };
 
-// one line per hole. adr 0010's hardest part is keeping isolation true for tables later phases add: this finds the
 // one that forgot.
 export const findUnguardedTables = async (pool: Pool): Promise<string[]> => {
     const { rows } = await pool.query(tablesQuery);
