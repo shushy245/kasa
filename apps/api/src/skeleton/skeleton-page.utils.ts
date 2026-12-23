@@ -1,5 +1,10 @@
-// the walking skeleton's throwaway page (phase 0.3b): one text box, one button, the answer and the round-trip time.
-// served by the api itself, so it posts to /pings on the same origin. 0.11's real frontend replaces it.
+import { localMemberId } from '@kasa/db';
+
+import { callerHeader } from '../identity/header-caller-identity.js';
+
+// the walking skeleton's throwaway page (phase 0.3b): who is asking, their role, one button, the answer and the
+// round-trip time. served by the api itself, so it posts to /households on the same origin. it starts with the member
+// db:seed-local adds. 0.11's real frontend replaces it.
 export const skeletonPage = `<!doctype html>
 <html lang="en">
 <head>
@@ -18,36 +23,43 @@ export const skeletonPage = `<!doctype html>
   p { margin: 0; color: var(--muted); }
   form { display: flex; flex-direction: column; gap: 12px; }
   label { font-weight: 600; }
-  textarea { width: 100%; min-height: 6rem; padding: 12px; font: inherit; color: inherit; background: transparent;
-    border: 1px solid var(--line); border-radius: 8px; resize: vertical; }
+  input, select { width: 100%; min-height: 48px; padding: 0 12px; font: inherit; color: var(--fg);
+    background: var(--bg); border: 1px solid var(--muted); border-radius: 8px; }
   button { min-height: 48px; padding: 0 20px; font: inherit; font-weight: 600; color: var(--bg);
     background: var(--accent); border: 0; border-radius: 8px; cursor: pointer; }
   button:disabled { opacity: 0.5; cursor: progress; }
   output { display: block; min-height: 3rem; padding: 12px; border: 1px dashed var(--line); border-radius: 8px;
     overflow-wrap: anywhere; }
   output.failed { color: var(--error); border-color: var(--error); }
-  @media (min-width: 768px) { main { padding-top: 64px; } form { flex-direction: row; align-items: flex-end; }
-    form > div { flex: 1; } }
+  @media (min-width: 768px) { main { padding-top: 64px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>walking skeleton</h1>
-  <p>one ping goes through the api, postgres, the stand-ins and the fake whatsapp sender, and back.</p>
-  <form id="ping-form">
+  <p>one household goes through the api, postgres, the stand-ins and the fake whatsapp sender, and back.</p>
+  <form id="household-form">
     <div>
-      <label for="ping-text">ping text</label>
-      <textarea id="ping-text" name="text" maxlength="4096" required>hello from the skeleton</textarea>
+      <label for="member-id">member id</label>
+      <input id="member-id" value="${localMemberId}" autocomplete="off" spellcheck="false" required>
     </div>
-    <button id="ping-send" type="submit">send ping</button>
+    <div>
+      <label for="poster-role">their role</label>
+      <select id="poster-role">
+        <option value="leaver">leaver</option>
+        <option value="stayer">stayer</option>
+      </select>
+    </div>
+    <button id="household-send" type="submit">create household</button>
   </form>
-  <output id="ping-result" aria-live="polite">nothing sent yet.</output>
+  <output id="household-result" aria-live="polite">nothing sent yet.</output>
 </main>
 <script>
-  const form = document.getElementById('ping-form');
-  const button = document.getElementById('ping-send');
-  const result = document.getElementById('ping-result');
-  const text = document.getElementById('ping-text');
+  const form = document.getElementById('household-form');
+  const button = document.getElementById('household-send');
+  const result = document.getElementById('household-result');
+  const memberId = document.getElementById('member-id');
+  const posterRole = document.getElementById('poster-role');
 
   const show = ({ message, failed }) => {
     result.textContent = message;
@@ -60,10 +72,10 @@ export const skeletonPage = `<!doctype html>
     show({ message: 'sending…', failed: false });
     const started = performance.now();
     try {
-      const response = await fetch('/pings', {
+      const response = await fetch('/households', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text: text.value }),
+        headers: { 'content-type': 'application/json', '${callerHeader}': memberId.value },
+        body: JSON.stringify({ posterRole: posterRole.value }),
       });
       const body = await response.json();
       const elapsed = Math.round(performance.now() - started);

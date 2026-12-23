@@ -18,6 +18,8 @@ export type MemberDatabase = {
     }) => Promise<Result>;
 };
 
+export const MEMBER_DATABASE = Symbol('MemberDatabase');
+
 const logger = new Logger('MemberDatabase');
 
 const toError = (error: unknown): Error => (error instanceof Error ? error : new Error(String(error)));

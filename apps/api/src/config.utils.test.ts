@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { toApiPoolConfig, toApiPort, toWhatsappSenderKind, WhatsappSenderKind } from './config.utils.js';
+import {
+    CallerIdentityKind,
+    toApiPoolConfig,
+    toApiPort,
+    toCallerIdentityKind,
+    toWhatsappSenderKind,
+    WhatsappSenderKind,
+} from './config.utils.js';
 
 describe('toApiPort', () => {
     it('listens on 3030 when API_PORT is not set', () => {
@@ -17,20 +24,28 @@ describe('toApiPort', () => {
 });
 
 describe('toApiPoolConfig', () => {
+    it('logs in as the api’s own user, so row rules apply to it', () => {
+        expect(toApiPoolConfig({ POSTGRES_API_PASSWORD: 'secret' })).toMatchObject({ user: 'kasa_api' });
+    });
+
+    it('doesn’t fall back to the owner’s password', () => {
+        expect(() => toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toThrow(/POSTGRES_API_PASSWORD/);
+    });
+
     it('has postgres stop a query after five seconds, so a slow one fails the request instead of hanging it', () => {
-        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ statement_timeout: 5000 });
+        expect(toApiPoolConfig({ POSTGRES_API_PASSWORD: 'secret' })).toMatchObject({ statement_timeout: 5000 });
     });
 
     it('stops waiting itself half a second later, for a database that went silent and can’t stop anything', () => {
-        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ query_timeout: 5500 });
+        expect(toApiPoolConfig({ POSTGRES_API_PASSWORD: 'secret' })).toMatchObject({ query_timeout: 5500 });
     });
 
     it('keeps idle connections alive at the tcp level, so a dead peer is noticed', () => {
-        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ keepAlive: true });
+        expect(toApiPoolConfig({ POSTGRES_API_PASSWORD: 'secret' })).toMatchObject({ keepAlive: true });
     });
 
     it('names itself to postgres as the api', () => {
-        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ application_name: 'kasa-api' });
+        expect(toApiPoolConfig({ POSTGRES_API_PASSWORD: 'secret' })).toMatchObject({ application_name: 'kasa-api' });
     });
 });
 
@@ -55,5 +70,22 @@ describe('toWhatsappSenderKind', () => {
 
     it('refuses an environment it doesn’t know', () => {
         expect(() => toWhatsappSenderKind({ KASA_ENV: 'staging' })).toThrow(/toWhatsappSenderKind: invalid/);
+    });
+});
+
+describe('toCallerIdentityKind', () => {
+    it('uses the stand-in header locally, until sign-in exists', () => {
+        expect(toCallerIdentityKind({})).toBe(CallerIdentityKind.Header);
+        expect(toCallerIdentityKind({ KASA_ENV: 'local' })).toBe(CallerIdentityKind.Header);
+    });
+
+    it('refuses to boot in production, where anyone could name themselves anyone', () => {
+        expect(() => toCallerIdentityKind({ KASA_ENV: 'production' })).toThrow(
+            /toCallerIdentityKind: the stand-in caller identity can't run in production/,
+        );
+    });
+
+    it('refuses an environment it doesn’t know', () => {
+        expect(() => toCallerIdentityKind({ KASA_ENV: 'staging' })).toThrow(/toCallerIdentityKind: invalid/);
     });
 });

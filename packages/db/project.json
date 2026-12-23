@@ -42,6 +42,16 @@
         "cwd": "packages/db"
       }
     },
+    "seed-local": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "command": "node --env-file-if-exists=../../.env dist/seed/main.js",
+        "cwd": "packages/db"
+      }
+    },
     "generate": {
       "executor": "nx:run-commands",
       "options": {

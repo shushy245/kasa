@@ -3,9 +3,9 @@ import { SpanKind, SpanStatusCode } from '@opentelemetry/api';
 
 import { replacedByAttribute } from '../tracing/stand-in.utils.js';
 
-// pure helpers behind the pings driver: reading one request's trace out of the recorded spans.
+// pure helpers behind the households driver: reading one request's trace out of the recorded spans.
 
-export type SpanSummary = { name: string; replacedBy: unknown; pingId: unknown; failed: boolean };
+export type SpanSummary = { name: string; replacedBy: unknown; householdId: unknown; failed: boolean };
 
 const isServerSpan = (span: ReadableSpan): boolean => span.kind === SpanKind.SERVER;
 
@@ -39,7 +39,7 @@ const isDescendantOf = ({
 const summarize = ({ name, attributes, status }: ReadableSpan): SpanSummary => ({
     name,
     replacedBy: attributes[replacedByAttribute],
-    pingId: attributes['kasa.ping_id'],
+    householdId: attributes['kasa.household_id'],
     failed: status.code === SpanStatusCode.ERROR,
 });
 

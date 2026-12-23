@@ -5,7 +5,7 @@ import { sql } from 'drizzle-orm';
 import type { PoolConfig } from 'pg';
 import { generateUniqueId } from '@kasa/ids';
 import { setTimeout } from 'node:timers/promises';
-import { household, member, toApiUserPoolConfig, toPoolConfig } from '@kasa/db';
+import { household, member, toPoolConfig } from '@kasa/db';
 
 import { toApiPoolConfig } from '../config.utils.js';
 import { makeMemberDatabase } from './member-database.js';
@@ -50,10 +50,9 @@ const connectionSchema = z.object({ pid: z.number(), identity: z.string().nullab
 
 const pidRowsSchema = z.array(z.object({ pid: z.number() })).length(1);
 
-// the api's real settings, logged in as its own user, on a single connection.
+// the api's real settings, on a single connection.
 const initialPoolConfig = (): PoolConfig => ({
     ...toApiPoolConfig(process.env),
-    ...toApiUserPoolConfig(process.env),
     max: 1,
 });
 

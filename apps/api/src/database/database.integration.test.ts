@@ -20,4 +20,14 @@ describe('the database pool', () => {
 
         assert.status(200);
     });
+
+    it('logs the running app in as kasa_api, never as the owner that row rules skip', async () => {
+        given.liveDatabase();
+        await given.appStarted();
+
+        await get.path('/health');
+
+        assert.status(200);
+        await assert.connectedToPostgresOnlyAs('kasa_api');
+    });
 });

@@ -12,12 +12,14 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 
 import { setUpApp } from './app.setup.js';
 import { AppModule } from './app.module.js';
+import { toApiPoolConfig } from './config.utils.js';
 import type { Thing } from './testkit/test-routes.module.js';
 import { DATABASE_PROBE } from './health/database-probe.port.js';
 import type { DatabaseProbe } from './health/database-probe.port.js';
 import { correlationIdHeader } from './logging/correlation-id.utils.js';
 import { makeFakeDatabaseProbe } from './testkit/fake-database-probe.js';
 import { makeFakeWhatsappSender } from './whatsapp/fake-whatsapp-sender.js';
+import { makeHeaderCallerIdentity } from './identity/header-caller-identity.js';
 import { bodyOfBytes, pinoErrorLevel, jsonBodyLimitBytes } from './app.driver.utils.js';
 import { secretFailureDetail, TestRoutesModule } from './testkit/test-routes.module.js';
 
@@ -84,6 +86,7 @@ export type AppDriver = {
         noHeader: (name: string) => void;
         contentType: (expected: RegExp) => void;
         bodyContains: (text: string) => void;
+        connectedToPostgresOnlyAs: (user: string) => Promise<void>;
     };
     stop: () => Promise<void>;
 };
@@ -128,6 +131,15 @@ export const makeAppDriver = (): AppDriver => {
         return state.response;
     };
 
+    // one question about this run's own connections, asked as the owner: only a superuser sees everyone's.
+    const asOwner = async (question: string): Promise<pg.QueryResult> => {
+        const owner = new pg.Pool(toPoolConfig(process.env));
+        const result = await owner.query(question, [testApplicationName]);
+        await owner.end();
+
+        return result;
+    };
+
     const postThingOfBytes = async (bytes: number): Promise<void> => {
         state.response = await request(requireApp().getHttpServer())
             .post('/test/things')
@@ -140,6 +152,7 @@ export const makeAppDriver = (): AppDriver => {
             poolConfig: state.poolConfig,
             logDestination,
             whatsappSender: makeFakeWhatsappSender(),
+            callerIdentity: makeHeaderCallerIdentity(),
         });
         const builder = Test.createTestingModule({
             imports: [appModule, ...state.extraModules],
@@ -165,7 +178,7 @@ export const makeAppDriver = (): AppDriver => {
                 state.probe = makeFakeDatabaseProbe({ reachable: true, delaysMs });
             },
             liveDatabase: () => {
-                state.poolConfig = { ...toPoolConfig(process.env), application_name: testApplicationName };
+                state.poolConfig = { ...toApiPoolConfig(process.env), application_name: testApplicationName };
             },
             testRoutes: () => {
                 state.extraModules = [...state.extraModules, TestRoutesModule.register({ recorder })];
@@ -179,12 +192,7 @@ export const makeAppDriver = (): AppDriver => {
         when: {
             // what a postgres restart or failover does to the api's idle pooled connections.
             databaseDroppedConnections: async () => {
-                const admin = new pg.Pool(toPoolConfig(process.env));
-                await admin.query(
-                    'select pg_terminate_backend(pid) from pg_stat_activity where application_name = $1',
-                    [testApplicationName],
-                );
-                await admin.end();
+                await asOwner('select pg_terminate_backend(pid) from pg_stat_activity where application_name = $1');
             },
         },
         get: {
@@ -279,6 +287,12 @@ export const makeAppDriver = (): AppDriver => {
             },
             bodyContains: (text) => {
                 expect(requireResponse().text).toContain(text);
+            },
+            connectedToPostgresOnlyAs: async (user) => {
+                const { rows } = await asOwner(
+                    'select distinct usename as user from pg_stat_activity where application_name = $1',
+                );
+                expect(rows).toEqual([{ user }]);
             },
         },
         stop: async () => {
