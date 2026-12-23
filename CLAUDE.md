@@ -107,5 +107,6 @@ the docs under `docs/product/` and `docs/design/` are copies of the project's do
 - the finished mvp design is in `docs/design/`. read its `README.md` first.
 - ui work follows the canvas files (`docs/design/canvas/`) and `docs/design/system/tokens.json` for look and copy, and `docs/product/mvp-screens-spec.md` and the bible for behaviour. where they disagree, the bible wins.
 - the canvas is the source of truth for what screens show and say. any design change goes to the canvas first, is re-exported into `docs/design/`, and only then goes into code. never edit the design files in the repo by hand.
+- before any ui work, check that the live canvas on claude.ai (the artifact titled "kasa mvp") is the version `docs/design/README.md` records. `list_artifacts` or `get_artifact` returns the version id. if they differ, stop and tell me.
 - `sha256sum -c SHA256SUMS`, run inside `docs/design/`, must pass. if it fails, something changed a design file.
 - both checks in `docs/design/checks/` run in the frontend lint. `props_check.py` runs in ci, because most copy is passed as props.
