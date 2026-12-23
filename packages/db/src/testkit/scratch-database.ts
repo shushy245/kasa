@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 
 import { toPoolConfig } from '../postgres-config.utils.js';
 
-export type ScratchDatabase = { pool: pg.Pool; drop: () => Promise<void> };
+export type ScratchDatabase = { name: string; pool: pg.Pool; drop: () => Promise<void> };
 
 // a fresh, empty database on the compose postgres, dropped after the test.
 export const createScratchDatabase = async (): Promise<ScratchDatabase> => {
@@ -14,10 +14,13 @@ export const createScratchDatabase = async (): Promise<ScratchDatabase> => {
     const pool = new pg.Pool({ ...config, database: name });
 
     return {
+        name,
         pool,
         drop: async () => {
             await pool.end();
-            await admin.query(`drop database ${name} with (force)`);
+            // no `with (force)`: end() resolves while postgres is still closing the connections, and force would kill
+            // them mid-close, an error nobody is left to catch. a plain drop waits up to five seconds for them.
+            await admin.query(`drop database ${name}`);
             await admin.end();
         },
     };

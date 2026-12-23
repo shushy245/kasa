@@ -26,6 +26,33 @@ describe('the migration history', () => {
         await assert.hasTables(['ping']);
     });
 
+    it('creates the api’s own database user, which can’t bypass row rules and owns nothing', async () => {
+        await given.emptyDatabase();
+
+        await when.migrated();
+
+        await assert.apiUserIsPowerless();
+        await assert.apiUserOwnsNothing();
+    });
+
+    it('migrates two databases at the same moment, though they share one api user', async () => {
+        await given.emptyDatabase();
+        await given.emptyDatabase();
+
+        await when.allMigratedAtOnce();
+
+        await assert.apiUserIsPowerless();
+    });
+
+    it('lets the api’s user log in with the password from the environment, as itself', async () => {
+        await given.emptyDatabase();
+        await when.migrated();
+
+        await when.apiLoginAllowed();
+
+        await assert.apiUserLogsInAsItself();
+    });
+
     it('keeps the read table in step with every saved flag version', async () => {
         await given.emptyDatabase();
         await when.migrated();
