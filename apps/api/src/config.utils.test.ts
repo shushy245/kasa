@@ -17,8 +17,12 @@ describe('toApiPort', () => {
 });
 
 describe('toApiPoolConfig', () => {
-    it('cuts off a query after five seconds, so a database that goes silent fails the request instead of hanging it', () => {
-        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ query_timeout: 5000 });
+    it('has postgres stop a query after five seconds, so a slow one fails the request instead of hanging it', () => {
+        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ statement_timeout: 5000 });
+    });
+
+    it('stops waiting itself half a second later, for a database that went silent and can’t stop anything', () => {
+        expect(toApiPoolConfig({ POSTGRES_PASSWORD: 'secret' })).toMatchObject({ query_timeout: 5500 });
     });
 
     it('keeps idle connections alive at the tcp level, so a dead peer is noticed', () => {

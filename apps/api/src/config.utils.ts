@@ -16,14 +16,17 @@ export const toApiPort = (environ: Record<string, string | undefined>): number =
     return data.API_PORT;
 };
 
-// the api's pool on top of the shared connection settings. the timeout is the api's own: connectionTimeoutMillis only
-// covers opening a connection, so a database that stops answering on an open one would hang a request for minutes.
+// the api's pool on top of the shared connection settings. the timeouts are the api's own: connectionTimeoutMillis only
+// covers opening a connection. postgres stops a slow statement first, which leaves the connection usable. the client's
+// own limit sits just behind it, for a database that went silent and can't stop anything.
 // the migrator keeps no timeout, because a long migration is allowed to run long.
-const apiQueryTimeoutMillis = 5000;
+const apiStatementTimeoutMillis = 5000;
+const apiQueryTimeoutMillis = 5500;
 
 export const toApiPoolConfig = (environ: Record<string, string | undefined>): PoolConfig => ({
     ...toPoolConfig(environ),
     application_name: 'kasa-api',
+    statement_timeout: apiStatementTimeoutMillis,
     query_timeout: apiQueryTimeoutMillis,
     keepAlive: true,
 });

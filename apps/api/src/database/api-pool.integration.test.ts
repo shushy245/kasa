@@ -10,9 +10,9 @@ describe("the api's database pool", () => {
         await driver.stop();
     });
 
-    it('cuts off a query that runs past its timeout instead of waiting for it', async () => {
+    it('has postgres itself stop a query that runs too long, so it doesn’t keep running with nobody waiting', async () => {
         await when.querySleptFor(8);
 
-        assert.queryCutOffWithin(6500);
+        assert.postgresStoppedQueryWithin(5500);
     });
 });
