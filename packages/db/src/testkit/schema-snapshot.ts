@@ -23,6 +23,18 @@ const snapshotQueries = {
                 where p.pronamespace = 'public'::regnamespace
                   and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
                 order by 1`,
+    enums: `select t.typname || ' ' || string_agg(e.enumlabel, ',' order by e.enumsortorder)
+            from pg_type t join pg_enum e on e.enumtypid = t.oid
+            where t.typnamespace = 'public'::regnamespace group by t.typname order by 1`,
+    // rules can exist on a table whose row security is off, and then they do nothing: both are compared.
+    rowSecurity: `select c.relname || ' ' || c.relrowsecurity || ' ' || c.relforcerowsecurity
+                  from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r', 'p')
+                  order by 1`,
+    rowRules: `select concat_ws(' ', tablename, policyname, permissive, roles::text, cmd, qual, with_check)
+               from pg_policies where schemaname = 'public' order by 1`,
+    grants: `select c.relname || ' ' || a.grantee::regrole || ' ' || a.privilege_type
+             from pg_class c, aclexplode(c.relacl) a
+             where c.relnamespace = 'public'::regnamespace and a.grantee <> 0 order by 1`,
 };
 
 export type SchemaSnapshot = Record<keyof typeof snapshotQueries, string[]>;
@@ -41,4 +53,8 @@ export const takeSchemaSnapshot = async (pool: Pool): Promise<SchemaSnapshot> =>
     indexes: await readColumn({ pool, query: snapshotQueries.indexes }),
     triggers: await readColumn({ pool, query: snapshotQueries.triggers }),
     functions: await readColumn({ pool, query: snapshotQueries.functions }),
+    enums: await readColumn({ pool, query: snapshotQueries.enums }),
+    rowSecurity: await readColumn({ pool, query: snapshotQueries.rowSecurity }),
+    rowRules: await readColumn({ pool, query: snapshotQueries.rowRules }),
+    grants: await readColumn({ pool, query: snapshotQueries.grants }),
 });
