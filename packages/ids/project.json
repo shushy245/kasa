@@ -5,7 +5,7 @@
   "targets": {
     "lint": {
       "executor": "nx:run-commands",
-      "options": { "command": "eslint packages/ids" }
+      "options": { "command": "eslint packages/ids --max-warnings 0" }
     },
     "typecheck": {
       "executor": "nx:run-commands",
